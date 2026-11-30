@@ -16,7 +16,7 @@ namespace SilksongCoop;
 /// </summary>
 internal sealed class Coop : IDisposable
 {
-    private readonly List<Module> _modules;
+    private readonly List<Module> _modules = [];
     private readonly HashSet<MessageType> _oversized = [];
     private bool _hostedOnStart;
 
@@ -25,23 +25,17 @@ internal sealed class Coop : IDisposable
         Plugin = plugin;
         Config = config;
         Log = log;
-        Rooms = new Rooms(this);
-        Heroes = new HeroSync(this);
-        Enemies = new EnemySync(this);
-        Downed = new DownedState(this);
-        Pulls = new Pulls(this);
-        World = new WorldSync(this);
+        // Construction order is the update order; Rooms must precede modules that hook Rooms.Entered.
         Joining = new JoinFlow(this);
-        Pause = new PauseSync(this);
+        Rooms = new Rooms(this);
+        World = new WorldSync(this);
+        Preload = new AssetPreload(this);
+        Heroes = new HeroSync(this);
+        Tools = new ToolReplicas(this);
         HeroAudio = new HeroAudioSync(this);
         ClipAudio = new ClipAudioSync(this);
         Dialogue = new DialogueSync(this);
-        Preload = new AssetPreload(this);
-        Tools = new ToolReplicas(this);
-        Pickups = new PickupSync(this);
-        Shops = new ShopSync(this);
-        Spending = new SpendLog(this);
-        Tolls = new TollSync(this);
+        Enemies = new EnemySync(this);
         Platforms = new PlatformSync(this);
         Breakables = new BreakableSync(this);
         Memories = new MemorySync(this);
@@ -50,18 +44,21 @@ internal sealed class Coop : IDisposable
         Persistent = new PersistentSync(this);
         Levers = new LeverSync(this);
         Plates = new PlateSync(this);
-        BellBeast = new BellBeastSync(this);
         Waits = new PartnerWaits(this);
+        BellBeast = new BellBeastSync(this);
+        Downed = new DownedState(this);
+        Pulls = new Pulls(this);
+        Pause = new PauseSync(this);
+        Pickups = new PickupSync(this);
+        Shops = new ShopSync(this);
+        Spending = new SpendLog(this);
+        Tolls = new TollSync(this);
         Pointer = new PartnerPointer(this);
         Dev = new DevTools(this);
-        _modules =
-        [
-            Joining, Rooms, World, Preload, Heroes, Tools, HeroAudio, ClipAudio, Dialogue, Enemies, Platforms,
-            Breakables, Memories, HitResponses, Replays, Persistent, Levers, Plates, Waits, BellBeast, Downed,
-            Pulls, Pause, Pickups, Shops, Spending, Tolls, Pointer, Dev,
-        ];
         Current = this;
     }
+
+    internal void AddModule(Module module) => _modules.Add(module);
 
     public static Coop? Current { get; private set; }
 

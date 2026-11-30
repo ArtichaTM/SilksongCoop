@@ -3,9 +3,15 @@ using SilksongCoop.Net;
 namespace SilksongCoop.Game;
 
 /// <summary>One coop feature. The hub calls these on the main thread in a fixed order.</summary>
-internal abstract class Module(Coop coop)
+internal abstract class Module
 {
-    protected Coop Coop { get; } = coop;
+    protected Module(Coop coop)
+    {
+        Coop = coop;
+        coop.AddModule(this);
+    }
+
+    protected Coop Coop { get; }
 
     protected Session? Session => Coop.Session;
 
