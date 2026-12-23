@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -132,12 +133,45 @@ internal static class EnemyPatches
         return ownDeath || InCoop?.Enemies.IsMirrored(__instance) != true;
     }
 
+    private static readonly FieldInfo? LegacyCorpses =
+        AccessTools.Field(typeof(EnemyDeathEffects), "instantiatedCorpses");
+
+    private static readonly FieldInfo? CorpseSets =
+        AccessTools.Field(typeof(EnemyDeathEffects), "corpseSets");
+
+    private static FieldInfo? _setCorpses;
+
     /// <summary>Corpses wait under their enemy and move to the scene root on death (2.37).</summary>
     [HarmonyPostfix]
     [HarmonyPatch(typeof(EnemyDeathEffects), nameof(EnemyDeathEffects.PreInstantiate))]
     private static void CorpsesMade(EnemyDeathEffects __instance)
     {
-        foreach (GameObject corpse in __instance.instantiatedCorpses ?? [])
+        if (LegacyCorpses?.GetValue(__instance) is GameObject[] legacy)
+        {
+            KeepCorpses(legacy);
+            return;
+        }
+        if (CorpseSets?.GetValue(__instance) is not IDictionary sets)
+        {
+            return;
+        }
+        foreach (object? set in sets.Values)
+        {
+            if (set is null)
+            {
+                continue;
+            }
+            _setCorpses ??= AccessTools.Field(set.GetType(), "instantiatedCorpses");
+            if (_setCorpses?.GetValue(set) is GameObject[] corpses)
+            {
+                KeepCorpses(corpses);
+            }
+        }
+    }
+
+    private static void KeepCorpses(GameObject[] corpses)
+    {
+        foreach (GameObject corpse in corpses)
         {
             if (corpse)
             {

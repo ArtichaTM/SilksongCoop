@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Reflection;
 using GlobalEnums;
 using HarmonyLib;
 using UnityEngine;
@@ -30,16 +31,6 @@ internal static class HeroPatches
     }
 
     [HarmonyPrefix]
-    [HarmonyPatch(
-        nameof(HeroController.TakeDamage),
-        [
-            typeof(GameObject), typeof(CollisionSide), typeof(int),
-            typeof(HazardType), typeof(DamagePropertyFlags),
-        ]
-    )]
-    private static bool TakeDamage() => !IsDown;
-
-    [HarmonyPrefix]
     [HarmonyPatch(nameof(HeroController.CheckDeathCatch))]
     private static bool CheckDeathCatch() => !IsDown;
 
@@ -51,4 +42,31 @@ internal static class HeroPatches
     [HarmonyPostfix]
     [HarmonyPatch(nameof(HeroController.CocoonBroken), [typeof(bool), typeof(bool)])]
     private static void CocoonBroken() => Coop.Current?.Downed.OnCocoonBroken();
+}
+
+/// <summary>Matches TakeDamage with or without the trailing playWoundAudio parameter.</summary>
+[HarmonyPatch]
+internal static class HeroTakeDamagePatch
+{
+    private static MethodBase? TargetMethod()
+    {
+        return AccessTools.Method(
+            typeof(HeroController),
+            nameof(HeroController.TakeDamage),
+            [
+                typeof(GameObject), typeof(CollisionSide), typeof(int),
+                typeof(HazardType), typeof(DamagePropertyFlags), typeof(bool),
+            ]
+        )
+        ?? AccessTools.Method(
+            typeof(HeroController),
+            nameof(HeroController.TakeDamage),
+            [
+                typeof(GameObject), typeof(CollisionSide), typeof(int),
+                typeof(HazardType), typeof(DamagePropertyFlags),
+            ]
+        );
+    }
+
+    private static bool Prefix() => Coop.Current?.Downed.IsDown != true;
 }
