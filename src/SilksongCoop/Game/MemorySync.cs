@@ -18,6 +18,7 @@ internal sealed class MemorySync : Module
     private const string OrbFsm = "Control";
     private const string TakeState = "Take Control";
     private const string TouchEvent = "TOUCH";
+    private const string InteractEvent = "INTERACT";
     private const float GrantGrace = 3f;
 
     private string? _orbScene;
@@ -82,10 +83,13 @@ internal sealed class MemorySync : Module
 
     private void Touch(PlayMakerFSM orb)
     {
+        string ev = orb.Fsm.ActiveState?.Transitions.Any(t => t.EventName == InteractEvent) == true
+            ? InteractEvent
+            : TouchEvent;
         _applying = true;
         try
         {
-            orb.SendEvent(TouchEvent);
+            orb.SendEvent(ev);
         }
         finally
         {
@@ -93,11 +97,14 @@ internal sealed class MemorySync : Module
         }
     }
 
-    /// <summary>A memory orb takes a touch in Idle, a Silk Heart in all its float and bob states.</summary>
+    /// <summary>A memory orb takes TOUCH or INTERACT (memory_orb_inspect, 10.29), Silk Heart TOUCH.</summary>
     private static bool Touchable(Fsm fsm) => fsm.ActiveState?.Transitions.Any(IsTouch) == true;
 
-    private static bool IsTouch(FsmTransition transition) =>
-        transition.EventName == TouchEvent && transition.ToState == TakeState;
+    private static bool IsTouch(FsmTransition transition)
+    {
+        bool trigger = transition.EventName == TouchEvent || transition.EventName == InteractEvent;
+        return trigger && transition.ToState == TakeState;
+    }
 
     private bool IsOrb(Fsm fsm)
     {

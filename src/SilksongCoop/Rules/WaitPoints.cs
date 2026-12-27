@@ -38,6 +38,21 @@ internal static class WaitPoints
         ("Lace NPC Blasted Bridge", "Control", "Dormant", "ENTER"),
         ("Wake Scene", "Control", "Idle", "ENTER"),
         ("Lace NPC Citadel Meet", "Control", "Dormant", "ENTER"),
+        ("thread_memory", "FSM", "Burst? Hold.", "TRUE"),
+        ("Mapper Spar NPC", "Dialogue", "Ask", "YES"),
+        ("Seth", "Control", "Dormant", "ENTER"),
+        ("Seth", "Control", "Rest Idle", "WAKE"),
+        ("Pinstress Boss", "Control", "Idle", "START BATTLE"),
+        ("Song Knight BattleEncounter", "Control", "Sleeping", "INTERACT"),
+        ("DJ Get Sequence", "DJ Get Sequence", "Playing Wait", "FINISHED"),
+        ("Mapper Master NPC", "Dialogue", "Idle", "INTERACT"),
+        ("Boss Scene", "Control", "In Range", "NEEDOLIN"),
+        ("Enclave Caretaker FirstMeet", "Dialogue", "Meet Ready", "ENTER"),
+        ("door_cutsceneEndLaceTower", "Travel Control", "Pause", "FINISHED"),
+        ("Doctor Fly", "Dialogue", "Idle", "ENTER"),
+        ("Travel Sequence Control", "Sequence", "Idle", "FAKE BENCH SIT"),
+        ("entrance_door", "FSM", "Wait For Trigger", "ENTER"),
+        ("explode_floor_battle", "Control", "Idle", "STRIKE"),
     ];
 
     public static bool Waits(string objectName, string fsm, string state, string fsmEvent) =>

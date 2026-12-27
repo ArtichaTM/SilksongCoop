@@ -38,6 +38,13 @@ internal static class SyncedObjects
         ("March Group Control", "Control"),
         ("March Groups", "Control"),
         ("Spear", "Control"),
+        ("Zaza Beckon NPC", "Control"),
+        ("Lava_Waterfall Set", "Control"),
+        ("Exhaust Column Timer", "Control"),
+        ("Steam Column Timer", "Control"),
+        ("steam_vent", "Control"),
+        ("pontoon", "bobbing_platform"),
+        ("DF Lava Rock", "Control"),
     ];
 
     /// <summary>
@@ -71,6 +78,13 @@ internal static class SyncedObjects
         ("March Group Control", "Control"),
         ("March Groups", "Control"),
         ("Spear", "Control"),
+        ("Zaza Beckon NPC", "Control"),
+        ("Lava_Waterfall Set", "Control"),
+        ("Exhaust Column Timer", "Control"),
+        ("Steam Column Timer", "Control"),
+        ("steam_vent", "Control"),
+        ("pontoon", "bobbing_platform"),
+        ("DF Lava Rock", "Control"),
     ];
 
     /// <summary>
@@ -177,6 +191,22 @@ internal static class SyncedObjects
         new("Lace NPC Citadel Meet", "Control", "Take Control"),
         new("Vine", "Vine Cut", "Destroy"),
         new("song_tower_right_gate", "Control", "Open"),
+        new("Dock Bomber Ambush", "Control", "Explode"),
+        new("Fake Bench Collapser", "Control", "Break", "Activate"),
+        new("Weaver Speed Challenge", "Completion", "Completed"),
+        new("Weaver Speed Challenge", "Completion", "Completed Max"),
+        new("memory_font", "Control", "Wake Cloud"),
+        new("Mapper Spar NPC", "Dialogue", "Start Battle"),
+        new("DJ Get Sequence", "DJ Get Sequence", "Needolin Lock"),
+        new("Mapper Master NPC", "Dialogue", "Playing Needolin"),
+        new("Gourmand Servant", "Dialogue", "Gourmand Scene Start"),
+        new("Enclave Caretaker FirstMeet", "Dialogue", "Call Pause"),
+        new("Wood Witch", "Dialogue", "Grab"),
+        new("Doctor Fly", "Dialogue", "Cinematic"),
+        new("Gramaphone Interact", "Dialogue", "Set Travel"),
+        new("Travel Sequence Control", "Sequence", "Wait"),
+        new("explode_floor_battle", "Control", "Strike"),
+        new("entrance_door", "FSM", "Complete"),
     ];
 
     /// <summary>FSM pickups (name prefix) and the state a take enters: one take per world (7.3).</summary>
@@ -194,6 +224,8 @@ internal static class SyncedObjects
     private static readonly (string Prefix, string Fsm)[] LocalUiFsms =
     [
         ("Needolin Memory", "Needolin Msg"),
+        ("Challenge Region", "Challenge"),
+        ("TrapBench", "Control"),
     ];
 
     /// <summary>
@@ -220,6 +252,8 @@ internal static class SyncedObjects
         "Camera Control",
         "Shield Collider",
         "Suck Objects",
+        "Silk Suck",
+        "Take Silk",
     ];
 
     public static bool IsHeroWounder(string fsm) => HeroWounders.Contains(fsm);

@@ -88,3 +88,11 @@ internal static class ShopPatches
 {
     private static void Postfix() => Coop.Current?.Shops.OnLocalPurchase();
 }
+
+/// <summary>Eva's Hunter crest upgrades (11.62) unlock for both players while loadout stays local.</summary>
+[HarmonyPatch(typeof(ToolCrest), nameof(ToolCrest.Unlock))]
+internal static class CrestUnlockPatches
+{
+    private static void Postfix(ToolCrest __instance) =>
+        Coop.Current?.World.OnLocalCrestUnlocked(__instance.name);
+}

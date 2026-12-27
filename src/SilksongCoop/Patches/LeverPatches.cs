@@ -1,4 +1,6 @@
 using HarmonyLib;
+using SilksongCoop.Game;
+using UnityEngine;
 
 namespace SilksongCoop.Patches;
 
@@ -60,5 +62,22 @@ internal static class ItemReceptaclePatches
         {
             coop.Levers.OnLocalReceptacle(__instance);
         }
+    }
+}
+
+/// <summary>Flip bridge direction (13.22): use partner's side when partner hit the lever.</summary>
+[HarmonyPatch(typeof(TrapBridgeFlip), "IsHeroOnLeft")]
+internal static class TrapBridgeFlipPatches
+{
+    private static void Postfix(TrapBridgeFlip __instance, ref bool __result)
+    {
+        if (!LeverSync.UsePartnerFlipSide(__instance)
+            || Coop.Current?.Heroes.PartnerTransform is not { } partner)
+        {
+            return;
+        }
+        float originX = __instance.transform.TransformPoint(new Vector3(__instance.originXOffset, 0f, 0f)).x;
+        bool left = partner.position.x < originX;
+        __result = __instance.transform.lossyScale.x < 0f ? !left : left;
     }
 }

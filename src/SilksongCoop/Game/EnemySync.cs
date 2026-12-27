@@ -780,8 +780,14 @@ internal sealed class EnemySync : Module
         }
         if (go.GetComponentInParent<NPCControlBase>(true))
         {
-            // D30: talk stays local; a synced conversation drags the partner into it.
-            return FsmMode.None;
+            // D30: talk stays local; optional NPC bosses (Shakra 8.38, Pinstress 10.36) still sync combat.
+            bool npcBossCombat = go.GetComponent<HealthManager>()
+                && fsm.Name != "Dialogue"
+                && fsm.Name != "NPC Control";
+            if (!npcBossCombat)
+            {
+                return FsmMode.None;
+            }
         }
         bool local = SyncedObjects.IsHeroWounder(fsm.Name) || IsMultiWounder(fsm)
             || SyncedObjects.IsLocalOnly(fsm.Name);
@@ -940,6 +946,11 @@ internal sealed class EnemySync : Module
         }
         if (Mirroring && ModeOf(component.Fsm) != FsmMode.None && !_localGates.Contains(component.Fsm))
         {
+            if (component.name.StartsWith("Slab Fly Large Cage") && state == "Catch Start")
+            {
+                // 7.012: keep the grab local to the caught hero so the free partner can rescue them.
+                return;
+            }
             if (placed)
             {
                 Transform body = component.transform;

@@ -41,6 +41,11 @@ internal static class FieldRules
         "mapZone", "extraRestZone", "hazardRespawnFacing", "PreMemoryState", "HasStoredMemoryState",
         "currentArea", "currentInvPane", "mapKeyPref", "environmentType", "previousDarkness",
         "dreamReturnScene", "bossReturnEntryGate",
+        "FisherWalkerTimer", "FisherWalkerDirection", "FisherWalkerIdleTimeLeft",
+        "MazeEntranceScene", "MazeEntranceDoor", "MazeEntranceInitialScene", "MazeEntranceInitialDoor",
+        "PreviousMazeTargetDoor", "PreviousMazeScene", "PreviousMazeDoor",
+        "CorrectMazeDoorsEntered", "IncorrectMazeDoorsEntered",
+        "EnteredMazeRestScene", "DidEnterPreviousMazeDoor",
     ];
 
     /// <summary>What the players carry; the host checks the friend's copy and corrects drift.</summary>

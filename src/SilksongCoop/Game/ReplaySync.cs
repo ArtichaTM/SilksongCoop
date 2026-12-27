@@ -28,6 +28,10 @@ internal sealed class ReplaySync : Module
         session.On(MessageType.StateReplayed, OnReplayed);
         session.On(MessageType.PlatformCut, OnPartnerCut);
         session.On(MessageType.CrankCompleted, OnPartnerCrank);
+        session.On(MessageType.TickerTick, OnTickerTick);
+        session.On(MessageType.SequenceCompleted, OnSequenceCompleted);
+        session.On(MessageType.MemoryOrbCollected, OnMemoryOrbCollected);
+        session.On(MessageType.SilkRationBought, OnSilkRationBought);
     }
 
     public override void Dispose() => Coop.Rooms.Entered -= OnEntered;
@@ -71,6 +75,59 @@ internal sealed class ReplaySync : Module
         int room = Coop.Rooms.CurrentHash;
         int id = EnemySync.IdOf(plat.gameObject);
         Session?.Send(MessageType.CrankCompleted, w => w.Int(room).Int(id));
+    }
+
+    public bool BlocksLocalTicker(TimedTicker ticker)
+    {
+        bool mirror = !ticker.parentTicker && Coop.Rooms.PartnerHere && !Coop.Rooms.LocalOwns;
+        return mirror && Coop.Rooms.Holds(ticker.gameObject.scene);
+    }
+
+    public void OnOwnerTicker(TimedTicker ticker)
+    {
+        if (_applying || ticker.parentTicker || !Coop.Rooms.LocalOwns
+            || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(ticker.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(ticker.gameObject);
+        Session?.Send(MessageType.TickerTick, w => w.Int(room).Int(id));
+    }
+
+    public void OnLocalSequenceComplete(HitSequence sequence)
+    {
+        if (_applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(sequence.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(sequence.gameObject);
+        Session?.Send(MessageType.SequenceCompleted, w => w.Int(room).Int(id));
+    }
+
+    public void OnLocalMemoryOrb(MemoryOrb orb)
+    {
+        if (_applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(orb.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(orb.gameObject);
+        Session?.Send(MessageType.MemoryOrbCollected, w => w.Int(room).Int(id));
+    }
+
+    public void OnLocalSilkRation(SilkRationMachine machine)
+    {
+        if (_applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(machine.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(machine.gameObject);
+        int count = machine.purchasedRationsCount;
+        bool jammed = machine.isJammed;
+        Session?.Send(MessageType.SilkRationBought, w => w.Int(room).Int(id).Int(count).Bool(jammed));
     }
 
     private void OnEntered(string scene)
@@ -150,6 +207,104 @@ internal sealed class ReplaySync : Module
         finally
         {
             _applying = false;
+        }
+    }
+
+    private void OnTickerTick(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        if (room != Coop.Rooms.CurrentHash || Coop.Rooms.LocalOwns)
+        {
+            return;
+        }
+        TimedTicker? ticker = Object.FindObjectsByType<TimedTicker>(FindObjectsSortMode.None)
+            .FirstOrDefault(t => !t.parentTicker && EnemySync.IdOf(t.gameObject) == id);
+        if (ticker is null)
+        {
+            return;
+        }
+        _applying = true;
+        try
+        {
+            ticker.Tick();
+        }
+        finally
+        {
+            _applying = false;
+        }
+    }
+
+    private void OnSequenceCompleted(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        HitSequence? seq = Object.FindObjectsByType<HitSequence>(FindObjectsSortMode.None)
+            .FirstOrDefault(s => !s.isComplete && EnemySync.IdOf(s.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || seq is null)
+        {
+            return;
+        }
+        _applying = true;
+        try
+        {
+            seq.isComplete = true;
+            seq.StartCoroutine(seq.CompleteDelayed());
+        }
+        finally
+        {
+            _applying = false;
+        }
+    }
+
+    private void OnMemoryOrbCollected(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        MemoryOrb? orb = Object.FindObjectsByType<MemoryOrb>(FindObjectsSortMode.None)
+            .FirstOrDefault(o => !o.collected && EnemySync.IdOf(o.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || orb is null)
+        {
+            return;
+        }
+        _applying = true;
+        try
+        {
+            orb.active = true;
+            orb.collectableTime = 0;
+            orb.Collect();
+        }
+        finally
+        {
+            _applying = false;
+        }
+    }
+
+    private void OnSilkRationBought(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        int count = reader.Int();
+        bool jammed = reader.Bool();
+        SilkRationMachine? machine = Object.FindObjectsByType<SilkRationMachine>(FindObjectsSortMode.None)
+            .FirstOrDefault(m => EnemySync.IdOf(m.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || machine is null)
+        {
+            return;
+        }
+        machine.purchasedRationsCount = count;
+        int remain = Mathf.Max(0, machine.startCount - count);
+        for (int i = machine.startCount - 1; i >= remain && i < machine.rationObjects.Count; i++)
+        {
+            machine.rationObjects[i].gameObject.SetActive(false);
+        }
+        if (jammed && !machine.isJammed)
+        {
+            machine.isJammed = true;
+            if (machine.jammedBreakable)
+            {
+                machine.jammedBreakable.SetActive(true);
+            }
         }
     }
 }

@@ -63,6 +63,38 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
         session.On(MessageType.InventoryCheck, OnInventoryCheck);
         session.On(MessageType.SaveRequest, reader => OnSaveRequest(reader.Bool()));
         session.On(MessageType.TimePasses, _ => OnTimePasses());
+        session.On(MessageType.CrestUnlocked, OnCrestUnlocked);
+    }
+
+    private bool _applyingCrest;
+
+    /// <summary>Eva's Hunter upgrades (11.62): shared so binding Eva never locks the partner out.</summary>
+    public void OnLocalCrestUnlocked(string crestName)
+    {
+        bool evaUpgrade = crestName is "Hunter_v2" or "Hunter_v3";
+        if (!_applyingCrest && evaUpgrade && Running && Coop.InCoop)
+        {
+            Session?.Send(MessageType.CrestUnlocked, w => w.String(crestName));
+        }
+    }
+
+    private void OnCrestUnlocked(PacketReader reader) => UnlockCrest(reader.String());
+
+    private void UnlockCrest(string crestName)
+    {
+        if (!SameSave() || ToolItemManager.GetCrestByName(crestName) is not { IsUnlocked: false } crest)
+        {
+            return;
+        }
+        _applyingCrest = true;
+        try
+        {
+            crest.Unlock();
+        }
+        finally
+        {
+            _applyingCrest = false;
+        }
     }
 
     /// <summary>
@@ -374,6 +406,11 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
         }
         JToken? merged = JsonLeaves.Apply(token, change, additive: Coop.IsHost);
         field.SetValue(PlayerData.instance, merged?.ToObject(field.FieldType, Json));
+        if (name == nameof(PlayerData.HasBoundCrestUpgrader) && PlayerData.instance.HasBoundCrestUpgrader)
+        {
+            UnlockCrest("Hunter_v2");
+            UnlockCrest("Hunter_v3");
+        }
         RefreshInventory();
         ShowCurrency(name, field);
         if (!Coop.IsHost)

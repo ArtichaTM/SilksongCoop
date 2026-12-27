@@ -80,6 +80,62 @@ internal static class EnemyPatches
         return false;
     }
 
+    /// <summary>
+    /// Hunter Trap Cage (7.072): when springing from a partner's trigger, only snap the local hero if they
+    /// are actually inside Capture Range; a distant partner stays free to break the cage open.
+    /// </summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(SetPositionToObject), nameof(SetPositionToObject.OnEnter))]
+    private static bool HunterCageSnap(SetPositionToObject __instance)
+    {
+        Fsm? fsm = __instance.Fsm;
+        bool cageCapture = EnemySync.Applying
+            && fsm?.ActiveStateName == "Capture"
+            && fsm.GameObject is { } go
+            && go.name.StartsWith("Hunter Trap Cage");
+        if (!cageCapture || GameRefs.Hero is not { } hero)
+        {
+            return true;
+        }
+        AlertRange? range = AlertRange.Find(fsm!.GameObject, "Capture Range");
+        if (range && range.IsHeroInRange())
+        {
+            return true;
+        }
+        if (__instance.Fsm.GetOwnerDefaultTarget(__instance.gameObject) == hero.gameObject)
+        {
+            __instance.Finish();
+            return false;
+        }
+        return true;
+    }
+
+    /// <summary>Song Knight (13.13): mirror does not double-increment songChevalierEncounters.</summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(PlayerDataIntAdd), nameof(PlayerDataIntAdd.OnEnter))]
+    private static bool MirrorEncounterCount(PlayerDataIntAdd __instance)
+    {
+        if (EnemySync.Applying && __instance.intName?.Value == "songChevalierEncounters")
+        {
+            __instance.Finish();
+            return false;
+        }
+        return true;
+    }
+
+    /// <summary>Seth Offer (9.24): only the room owner answers DialogueYesNo; mirror follows state.</summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(DialogueYesNo), nameof(DialogueYesNo.OnEnter))]
+    private static bool MirrorYesNo(DialogueYesNo __instance)
+    {
+        if (EnemySync.Applying)
+        {
+            __instance.Finish();
+            return false;
+        }
+        return true;
+    }
+
     /// <summary>A synced FSM's random child (Charge Drillers, Zap Core, Stals): the owner's pick.</summary>
     [HarmonyPrefix]
     [HarmonyPatch(typeof(GetRandomChild), nameof(GetRandomChild.OnEnter))]

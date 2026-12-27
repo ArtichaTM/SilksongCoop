@@ -257,11 +257,21 @@ internal sealed class LeverSync : Module
         }
     }
 
+    private static readonly Dictionary<TrapBridgeFlip, float> RemoteFlipUntil = [];
+
+    /// <summary>Partner hit this flip bridge's lever recently: orient flip from partner's side.</summary>
+    public static bool UsePartnerFlipSide(TrapBridgeFlip bridge) =>
+        RemoteFlipUntil.TryGetValue(bridge, out float until) && Time.unscaledTime < until;
+
     private static void Pull(Lever lever, bool live)
     {
         Applying = true;
         try
         {
+            if (live && lever.GetComponentInParent<TrapBridgeFlip>(true) is { } flip)
+            {
+                RemoteFlipUntil[flip] = Time.unscaledTime + 1.5f;
+            }
             if (!live)
             {
                 lever.SetActivated(fromStart: true);

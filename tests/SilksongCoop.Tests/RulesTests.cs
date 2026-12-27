@@ -322,4 +322,31 @@ public class RulesTests
     [InlineData("March Groups", "Control", "State 3", false)]
     public void ArrivalStatesMatchNonHpRoomSetupFsms(string obj, string fsm, string state, bool expected) =>
         Assert.Equal(expected, SyncedObjects.IsArrivalState(obj, fsm, state));
+
+    [Fact]
+    public void FinalizedDesignRulesMatchExpectedObjectsAndFields()
+    {
+        Assert.Equal(FieldScope.PerPlayer, FieldRules.Of("FisherWalkerTimer"));
+        Assert.Equal(FieldScope.PerPlayer, FieldRules.Of("CorrectMazeDoorsEntered"));
+        Assert.Equal(FieldScope.PerPlayer, FieldRules.Of("PreviousMazeScene"));
+        Assert.True(SyncedObjects.IsOwnerRun("Zaza Beckon NPC", "Control"));
+        Assert.True(SyncedObjects.IsOwnerRun("Lava_Waterfall Set (1)", "Control"));
+        Assert.True(SyncedObjects.IsOwnerRun("Exhaust Column Timer", "Control"));
+        Assert.True(SyncedObjects.IsOwnerRun("Steam Column Timer", "Control"));
+        Assert.True(SyncedObjects.IsOwnerRun("steam_vent (1)", "Control"));
+        Assert.True(SyncedObjects.IsOwnerRun("pontoon", "bobbing_platform"));
+        Assert.True(SyncedObjects.IsOwnerRun("DF Lava Rock", "Control"));
+        Assert.True(SyncedObjects.IsLocalOnly("Silk Suck"));
+        Assert.True(SyncedObjects.IsLocalOnly("Take Silk"));
+        Assert.True(SyncedObjects.IsLocalUiFsm("TrapBench", "Control"));
+        Assert.True(SyncedObjects.IsLocalUiFsm("Challenge Region", "Challenge"));
+        Assert.True(SyncedObjects.IsReplayed("Dock Bomber Ambush", "Control", "Explode"));
+        string? partner = SyncedObjects.ReplayedPartnerState("Fake Bench Collapser", "Control", "Break");
+        Assert.Equal("Activate", partner);
+        Assert.True(SyncedObjects.IsReplayed("Weaver Speed Challenge", "Completion", "Completed"));
+        Assert.True(SyncedObjects.IsReplayed("Gourmand Servant", "Dialogue", "Gourmand Scene Start"));
+        Assert.True(WaitPoints.Waits("thread_memory", "FSM", "Burst? Hold.", "TRUE"));
+        Assert.True(WaitPoints.Waits("Mapper Spar NPC", "Dialogue", "Ask", "YES"));
+        Assert.True(WaitPoints.Waits("door_cutsceneEndLaceTower", "Travel Control", "Pause", "FINISHED"));
+    }
 }

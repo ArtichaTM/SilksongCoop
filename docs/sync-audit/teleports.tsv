@@ -743,3 +743,995 @@ id	row	element	scene	load	door	path	x	y
 07.102	Bone_East_Weavehome.7	weaver_speed_panel ×11	Bone_East_Weavehome	Bone_East_Weavehome	left1	Weaver Speed Challenge/Speed_Panels/weaver_speed_panel	112.8	92.3
 07.102	Bone_East_Weavehome.7	weaver_speed_panel ×11	Bone_East_Weavehome	Bone_East_Weavehome	left1	Weaver Speed Challenge/Speed_Panels/weaver_speed_panel	118.1	92.3
 07.103	Bone_East_Weavehome.8	weaver_lift_power_chamber (1) ×3	Bone_East_Weavehome	Bone_East_Weavehome	left1	weaver_lift_power_chamber (1)	102.5	65.9
+08.01	Greymoor_01.2	Bell Chain Plat	Greymoor_01	Greymoor_01	right3	Bell Chain Plat	112.2	14.8
+08.02	Greymoor_01.4	crows - inactive if court in session	Greymoor_01	Greymoor_01	right3	crows - inactive if court in session	0.0	0.0
+08.02	Greymoor_15.1	crow enemies, crow juror enemies, crowcourt_rag_set ×7	Greymoor_15	Greymoor_15	left3	crow enemies	0.0	0.0
+08.02	Greymoor_15.1	crow enemies, crow juror enemies, crowcourt_rag_set ×7	Greymoor_15	Greymoor_15	left3	crow juror enemies	0.0	0.0
+08.02	Greymoor_15.1	crow enemies, crow juror enemies, crowcourt_rag_set ×7	Greymoor_15	Greymoor_15	left3	crowcourt_rag_set	50.5	71.2
+08.03	Greymoor_01.5	Crow ×3 (HP 20)	Greymoor_01	Greymoor_01	right3	crows - inactive if court in session/Crow	35.7	29.4
+08.03	Greymoor_01.5	Crow ×3 (HP 20)	Greymoor_01	Greymoor_01	right3	crows - inactive if court in session/Crow (1)	73.4	33.4
+08.03	Greymoor_01.5	Crow ×3 (HP 20)	Greymoor_01	Greymoor_01	right3	crows - inactive if court in session/Crow (2)	61.3	38.5
+08.03	Greymoor_01.6	Crow ×3	Greymoor_01	Greymoor_01	right3	crows - inactive if court in session/Crow	35.7	29.4
+08.04	Greymoor_01.7	Floor Control Scene	Greymoor_01	Greymoor_01	right3	Floor Control Scene	0.0	0.0
+08.05	Greymoor_01.9	Mite (1) ×N (HP 15)	Greymoor_01	Greymoor_01	right3	Mite (1)	100.1	30.2
+08.06	Greymoor_01.11	rosary_string_machine ×4	Greymoor_01	Greymoor_01	right3	rosary_stringer/Art/rosary_string_machine	16.7	5.0
+08.07	Greymoor_02.1	Crowman ×8, Crowman Dagger ×7 (HP 50, Normal and Black Thread variants)	Greymoor_02	Greymoor_02	left2	Black Thread States Thread Only Variant/Black Thread World/Crowman	52.9	125.6
+08.07	Greymoor_02.1	Crowman ×8, Crowman Dagger ×7 (HP 50, Normal and Black Thread variants)	Greymoor_02	Greymoor_02	left2	Black Thread States Thread Only Variant/Normal World/Crowman	52.1	81.8
+08.07	Greymoor_02.1	Crowman ×8, Crowman Dagger ×7 (HP 50, Normal and Black Thread variants)	Greymoor_02	Greymoor_02	left2	Black Thread States Thread Only Variant/Black Thread World/Crowman Dagger	40.5	136.8
+08.07	Greymoor_02.1	Crowman ×8, Crowman Dagger ×7 (HP 50, Normal and Black Thread variants)	Greymoor_02	Greymoor_02	left2	Black Thread States Thread Only Variant/Normal World/Crowman Dagger (1)	49.3	99.7
+08.08	Greymoor_02.3	Seth Sit NPC Greymoor	Greymoor_02	Greymoor_02	left2	Seth Sit NPC Greymoor	62.5	6.2
+08.08	Greymoor_02.4	Seth Sit NPC Greymoor (1)	Greymoor_02	Greymoor_02	left2	Seth Sit NPC Greymoor	62.5	6.2
+08.09	Greymoor_02.5	Greymoor Crane - EDITED	Greymoor_02	Greymoor_02	left2	Greymoor Crane - EDITED	61.5	41.2
+08.10	Greymoor_02.8	greymoor_balloon ×N (82 uses)	Greymoor_02	Greymoor_02	left2	greymoor_balloon_mid (1)	54.6	37.8
+08.11	Greymoor_03.1	Mitefly ×N (HP 15, Normal and Thread variants)	Greymoor_03	Greymoor_03	right5	Black Thread States Thread Only Variant/Normal World/Mitefly	44.1	58.5
+08.11	Greymoor_03.1	Mitefly ×N (HP 15, Normal and Thread variants)	Greymoor_03	Greymoor_03	right5	Black Thread States Thread Only Variant/Normal World/Mitefly (4)	39.4	95.9
+08.11	Greymoor_03.1	Mitefly ×N (HP 15, Normal and Thread variants)	Greymoor_03	Greymoor_03	right5	Mitefly (1)	63.4	67.2
+08.11	Greymoor_03.1	Mitefly ×N (HP 15, Normal and Thread variants)	Greymoor_03	Greymoor_03	right5	Mitefly (3)	46.9	91.3
+08.11	Greymoor_03.1	Mitefly ×N (HP 15, Normal and Thread variants)	Greymoor_03	Greymoor_03	right5	Mitefly (5)	24.8	101.6
+08.11	Greymoor_03.1	Mitefly ×N (HP 15, Normal and Thread variants)	Greymoor_03	Greymoor_03	right5	Mitefly (6)	46.3	115.0
+08.12	Greymoor_03.3	Nuu Control	Greymoor_03	Greymoor_03	right5	Nuu Control	0.0	0.0
+08.12	Halfway_01.4	Hunter Fan Control	Halfway_01	Halfway_01	right1	_NPCs/Hunter Fan Control	0.0	0.0
+08.13	Greymoor_03.7	Hornet_cage_rect_lift_greymoor ×7	Greymoor_03	Greymoor_03	right5	Hornet_cage_rect_lift_greymoor	27.6	14.6
+08.14	Greymoor_04.1	grey_lever_gate ×4	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Gates - never close/grey_lever_gate	36.6	12.5
+08.14	Greymoor_04.1	grey_lever_gate ×4	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Gates - never close/grey_lever_gate (1)	3.4	12.5
+08.14	Greymoor_04.1	grey_lever_gate ×4	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Normal World/Battle Scene/Gates/grey_lever_gate	36.6	12.5
+08.14	Greymoor_04.1	grey_lever_gate ×4	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Normal World/Battle Scene/Gates/grey_lever_gate (1)	3.4	12.5
+08.14	Greymoor_04.2	Black Thread Battle Gate ×14	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Gates/Black Thread Battle Gate	38.5	11.0
+08.14	Greymoor_04.2	Black Thread Battle Gate ×14	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Gates/Black Thread Battle Gate (1)	1.5	13.8
+08.14	Greymoor_04.2	Black Thread Battle Gate ×14	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Gates/Black Thread Battle Gate (2)	20.6	51.5
+08.15	Greymoor_04.3	Roachfeeder Short ×16 (HP 40)	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Wave 2/Roachfeeder Short	12.6	17.9
+08.15	Greymoor_04.4	Farmer Centipede ×7 (HP 50)	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Wave 3/Farmer Centipede	27.2	13.3
+08.15	Greymoor_04.4	Farmer Centipede ×7 (HP 50)	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Black Thread World/Black Thread Battle Scene/Wave 3/Farmer Centipede (1)	13.2	13.3
+08.15	Greymoor_04.4	Farmer Centipede ×7 (HP 50)	Greymoor_04	Greymoor_04	left2	Black Thread States Thread Only Variant/Normal World/Battle Scene/Wave 2/Farmer Centipede	25.4	13.3
+08.16	Greymoor_04.5	Farmer Scissors ×11	Greymoor_04	Greymoor_04	left2	Farmer Scissors	7.9	84.2
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (1)	19.6	39.4
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (2)	32.6	68.5
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (3)	22.0	87.5
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (4)	26.3	113.7
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (1)/lever/Control Lever	14.7	37.2
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (2)/lever/Control Lever	32.4	63.7
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (3)/lever/Control Lever	21.5	84.6
+08.17	Greymoor_04.6	propeller ×6 (lever/Control Lever)	Greymoor_04	Greymoor_04	left2	propeller (4)/lever/Control Lever	27.5	109.2
+08.18	Greymoor_05.1	Garmond Sleep NPC ×2	Greymoor_05	Greymoor_05	right2	Garmond Scene/Garmond Sleep NPC	16.3	52.1
+08.19	Greymoor_05.3	greymoor_breakable_plat ×6	Greymoor_05	Greymoor_05	right2	greymoor_breakable_plat	27.0	23.5
+08.19	Greymoor_05.3	greymoor_breakable_plat ×6	Greymoor_05	Greymoor_05	right2	greymoor_breakable_plat (1)	18.4	20.5
+08.19	Greymoor_05.3	greymoor_breakable_plat ×6	Greymoor_05	Greymoor_05	right2	greymoor_breakable_plat (2)	18.3	32.5
+08.19	Greymoor_05.3	greymoor_breakable_plat ×6	Greymoor_05	Greymoor_05	right2	greymoor_breakable_plat (3)	11.9	38.4
+08.19	Greymoor_05.3	greymoor_breakable_plat ×6	Greymoor_05	Greymoor_05	right2	greymoor_breakable_plat (4)	82.0	46.4
+08.19	Greymoor_05.3	greymoor_breakable_plat ×6	Greymoor_05	Greymoor_05	right2	greymoor_breakable_plat (5)	85.8	54.9
+08.19	Greymoor_08.4	grey_wood_chain_plat_mid_breakable	Greymoor_08	Greymoor_08	right1	grey_wood_chain_plat_mid_breakable	120.9	6.8
+08.20	Greymoor_05.4	Scene Control	Greymoor_05	Greymoor_05	right2	Scene Control	0.0	0.0
+08.21	Greymoor_05.5	Vampire Gnat Roosting	Greymoor_05	Greymoor_05	right2	Scene Control/Vampire Gnat Roosting	39.6	14.1
+08.22	Greymoor_05_boss.1	Vampire Gnat Boss Scene	Greymoor_05_boss	Greymoor_05	right2	Vampire Gnat Boss Scene	0.0	0.0
+08.22	Greymoor_08_boss.2	Vampire Gnat Scene	Greymoor_08_boss	Greymoor_08	right1	Vampire Gnat Scene	0.0	0.0
+08.23	Greymoor_05_boss.2	Vampire Gnat (HP boss)	Greymoor_05_boss	Greymoor_05	right2	Vampire Gnat Boss Scene/Vampire Gnat	50.7	41.6
+08.24	Greymoor_05_boss.4	Slash Collider ×12	Greymoor_05_boss	Greymoor_05	right2	Vampire Gnat Boss Scene/Vampire Gnat/Slash Collider	50.5	42.2
+08.25	Greymoor_05_boss.5	Vampire Gnat Corpse(Clone)	Greymoor_05_boss	Greymoor_05	right2	Vampire Gnat Boss Scene/Vampire Gnat/Vampire Gnat Corpse(Clone)	50.7	41.4
+08.26	Greymoor_06.1	belltown_lever_drop_plat	Greymoor_06	Greymoor_06	right4	belltown_lever_drop_plat	14.5	137.0
+08.27	Greymoor_07.1	Garmond Scene	Greymoor_07	Greymoor_07	right2	Black Thread States Thread Only Variant/Normal World/Garmond Scene	0.0	0.0
+08.27	Greymoor_07.3	Vampire Gnat Scene	Greymoor_07	Greymoor_07	right2	Black Thread States Thread Only Variant/Normal World/Vampire Gnat Scene	0.0	0.0
+08.28	Greymoor_07.2	Garmond Aid NPC ×3	Greymoor_07	Greymoor_07	right2	Black Thread States Thread Only Variant/Normal World/Garmond Scene/Garmond Present/Garmond Aid NPC	55.0	4.8
+08.29	Greymoor_07.4	Vampire Gnat Swoop	Greymoor_07	Greymoor_07	right2	Black Thread States Thread Only Variant/Normal World/Vampire Gnat Scene/Vampire Gnat Swoop	45.7	48.4
+08.30	Greymoor_07.6	greymoor_lever_simple	Greymoor_07	Greymoor_07	right2	greymoor_lever_simple	64.6	26.5
+08.31	Greymoor_08.1	Shakra Guard Scene / Scene Folder	Greymoor_08	Greymoor_08	right1	Black Thread States Thread Only Variant/Black Thread World/Shakra Guard Scene/Scene Folder	0.0	0.0
+08.32	Greymoor_08.2	Mapper StandGuard NPC	Greymoor_08	Greymoor_08	right1	Black Thread States Thread Only Variant/Black Thread World/Shakra Guard Scene/Scene Folder/Mapper StandGuard NPC	30.5	5.8
+08.32	Ant_Merchant.1	Ant Merchant	Ant_Merchant	Ant_Merchant	right1	_NPCs/Ant Merchant States/Ant Merchant	15.4	16.9
+08.33	Greymoor_08.3	Mapper StandGuard NPC	Greymoor_08	Greymoor_08	right1	Black Thread States Thread Only Variant/Black Thread World/Shakra Guard Scene/Scene Folder/Mapper StandGuard NPC	30.5	5.8
+08.34	Greymoor_08.5	greymoor_drop_propeller	Greymoor_08	Greymoor_08	right1	drop plat group/greymoor_drop_propeller	133.3	27.0
+08.34	Greymoor_16.3	greystore_floor_shortcut (1)	Greymoor_16	Greymoor_16	left1	greystore_floor_shortcut (1)	97.7	40.1
+08.35	Greymoor_08_boss.1	Send Gate Hide Event	Greymoor_08_boss	Greymoor_08	right1	Send Gate Hide Event	0.0	0.0
+08.36	Greymoor_08_caravan.1	Caravan Lech Wounded ×2	Greymoor_08_caravan	Greymoor_08_caravan	door1	Caravan/Caravan Lech/Caravan Lech Wounded	73.7	3.6
+08.36	Greymoor_08_caravan.2	Caravan Troup Member Short ×3	Greymoor_08_caravan	Greymoor_08_caravan	door1	Caravan/Caravan Troup Member Short Greymoor	29.7	4.4
+08.36	Greymoor_08_caravan.3	Caravan Troupe Leader Greymoor NPC	Greymoor_08_caravan	Greymoor_08_caravan	door1	Caravan/Caravan Troupe Leader Greymoor NPC	38.0	5.0
+08.37	Greymoor_08_caravan.4	door_caravanTravelEnd ×3	Greymoor_08_caravan	Greymoor_08_caravan	door1	Caravan/door_caravanTravelEnd	40.8	4.0
+08.38	Greymoor_08_mapper.1	Mapper Spar NPC	Greymoor_08_mapper	Greymoor_08	right1	Mapper Spar NPC	33.3	5.7
+08.38	Greymoor_08_mapper.2	Mapper Spar NPC	Greymoor_08_mapper	Greymoor_08	right1	Mapper Spar NPC	33.3	5.7
+08.39	Greymoor_13.1	Pilgrim Bellthrower Fly ×N (Thread Only)	Greymoor_13	Greymoor_13	left1	Black Thread States Thread Only Variant/Black Thread World/Pilgrim Bellthrower Fly	69.0	12.5
+08.39	Greymoor_15.2	Crowman Juror Tiny Variant - Wild ×3 (HP 50)	Greymoor_15	Greymoor_15	left3	crow juror enemies/Crowman Juror Tiny Variant - Wild	58.1	14.6
+08.39	Greymoor_15.2	Crowman Juror Tiny Variant - Wild ×3 (HP 50)	Greymoor_15	Greymoor_15	left3	crow juror enemies/Crowman Juror Tiny Variant - Wild (1)	38.9	14.3
+08.39	Greymoor_15.2	Crowman Juror Tiny Variant - Wild ×3 (HP 50)	Greymoor_15	Greymoor_15	left3	crow juror enemies/Crowman Juror Tiny Variant - Wild (2)	37.6	48.4
+08.39	Greymoor_16.1	Gnat Giant ×3 (HP 60)	Greymoor_16	Greymoor_16	left1	Gnat Giant	93.2	9.5
+08.39	Greymoor_16.1	Gnat Giant ×3 (HP 60)	Greymoor_16	Greymoor_16	left1	Gnat Giant (1)	122.7	22.5
+08.39	Greymoor_16.1	Gnat Giant ×3 (HP 60)	Greymoor_16	Greymoor_16	left1	Gnat Giant (2)	131.3	43.6
+08.40	Greymoor_15b.1	memory_font (Memory Orb Challenge)	Greymoor_15b	Greymoor_15b	top1	Memory Orb Challenge/memory_font	150.6	128.7
+08.41	Greymoor_20b.1	Chapel Door Control / Door DoClose	Greymoor_20b	Greymoor_20b	door1	Chapel Door Control/Door DoClose	16.7	13.4
+08.41	Ant_20.2	Chapel Door Control / Door DoClose	Ant_20	Ant_20	left1	Chapel Door Control/Door DoClose	183.3	43.1
+08.42	Greymoor_20c.1	Battle Scene / Detector	Greymoor_20c	Greymoor_20c	left1	Battle Scene/Detector	37.4	36.9
+08.42	Greymoor_20c.2	drop bridge	Greymoor_20c	Greymoor_20c	left1	Battle Scene/Gates/drop bridge	35.9	37.1
+08.43	Greymoor_24.1	Caravan Lech (Black Thread World)	Greymoor_24	Greymoor_24	left1	Black Thread States/Black Thread World/Caravan Lech	76.1	12.4
+08.44	Greymoor_24.2	Caravan Lech Strung Up	Greymoor_24	Greymoor_24	left1	Black Thread States/Normal World/Caravan Lech Strung Up	76.1	15.7
+08.45	Halfway_01.1	HH Bartender	Halfway_01	Halfway_01	right1	_NPCs/HH Bartender	31.3	6.0
+08.45	Halfway_01.5	Nuu	Halfway_01	Halfway_01	right1	_NPCs/Hunter Fan Control/Nuu	25.2	20.9
+08.46	Halfway_01.8	cellar trapdoor set	Halfway_01	Halfway_01	right1	cellar trapdoor set	27.5	4.2
+08.47	Ant_02.1	Battle Scene	Ant_02	Ant_02	left1	Battle Scene	0.0	0.0
+08.47	Ant_02.2	Battle Gate Ant ×10	Ant_02	Ant_02	left1	Battle Scene/Gates/Battle Gate Ant	60.7	6.0
+08.47	Ant_21.3	Battle Scene Control / Battle Scene Extra, Battle Scene Init	Ant_21	Ant_21	right1	Battle Scene Control/Battle Scene Extra	56.9	22.4
+08.47	Ant_21.3	Battle Scene Control / Battle Scene Extra, Battle Scene Init	Ant_21	Ant_21	right1	Battle Scene Control/Battle Scene Init	56.9	22.4
+08.48	Ant_02.5	Ant Region (13), Ant Region (15)	Ant_02	Ant_02	left1	Ant Region (13)	78.4	3.3
+08.49	Ant_04_mid.1	Mapper NPC	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Mapper NPC	193.5	13.6
+08.49	Ant_04_mid.3	Return Scene	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Return Scene	0.0	0.0
+08.49	Ant_05b.1	Return Scene / Scene	Ant_05b	Ant_05b	right1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Return Scene/Scene	0.0	0.0
+08.50	Ant_04_mid.2	Mapper NPC	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Mapper NPC	193.5	13.6
+08.51	Ant_04_mid.4	Bone Hunter Child (Return) ×2	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Return Scene/Group 3/Bone Hunter Child (Return)	191.6	12.4
+08.51	Ant_04_mid.4	Bone Hunter Child (Return) ×2	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Return Scene/Group 3/Bone Hunter Child (Return) (1)	193.9	12.4
+08.51	Ant_05b.2	Bone Hunter Child (Wave 1)	Ant_05b	Ant_05b	right1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Wave 1/Bone Hunter Child	42.9	7.5
+08.52	Ant_04_mid.5	Shakra Fighter ×2	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Shakra Fighter	193.5	13.6
+08.52	Ant_04_mid.6	Shakra Fighter ×3	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Shakra Fighter	193.5	13.6
+08.53	Ant_04_mid.8	Shakra Fighter / Victory NPC ×2	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Shakra Fighter/Victory NPC	193.5	13.6
+08.54	Ant_04_mid.9	Wave 2 - Call Ally / Call Ally	Ant_04_mid	Ant_04_mid	left1	Black Thread States Thread Only Variant/Normal World/Battle Scene/Wave 2 - Call Ally/Call Ally	-28.0	0.0
+08.55	Ant_08.1	BattleStart Inspect Region	Ant_08	Ant_08	top1	Battle Scene/BattleStart Inspect Region	45.0	26.3
+08.55	Ant_08.3	Wall Chunk - Plat, Wall Chunk A, B, C	Ant_08	Ant_08	top1	Battle Scene/Wall Chunk - Plat	0.0	0.0
+08.55	Ant_08.3	Wall Chunk - Plat, Wall Chunk A, B, C	Ant_08	Ant_08	top1	Battle Scene/Wall Chunk A	0.0	0.0
+08.55	Ant_08.3	Wall Chunk - Plat, Wall Chunk A, B, C	Ant_08	Ant_08	top1	Battle Scene/Wall Chunk B	89.5	-10.2
+08.55	Ant_08.3	Wall Chunk - Plat, Wall Chunk A, B, C	Ant_08	Ant_08	top1	Battle Scene/Wall Chunk C	0.0	-19.2
+08.55	Ant_08.4	Wave 2 Starter / Wave Starter	Ant_08	Ant_08	top1	Battle Scene/Wave 2 Starter/Wave Starter	0.0	0.0
+08.56	Ant_08.2	End Scene	Ant_08	Ant_08	top1	Battle Scene/End Scene	0.0	0.0
+08.57	Ant_17.1	Trap Scene / RestBench	Ant_17	Ant_17	right1	Trap Scene/RestBench	29.0	5.9
+08.58	Ant_19.1	Boss Scene	Ant_19	Ant_19	left1	Boss Control/Boss Scene	0.0	0.0
+08.58	Ant_19.3	Corpse Giant Bone Flyer(Clone)	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Bone Flyer Giant/Corpse Giant Bone Flyer(Clone)	45.0	36.9
+08.59	Ant_19.4	Enemy Summon Cage ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Cages/Enemy Summon Cage (1)	48.6	53.2
+08.59	Ant_19.4	Enemy Summon Cage ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Cages/Enemy Summon Cage (2)	62.9	53.2
+08.60	Ant_19.5	Bone Circler Vicious Smn, Bone Crawler Smn ×2, Bone Flyer Smn ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Enemies/Bone Circler Vicious Smn	13.5	4.1
+08.60	Ant_19.5	Bone Circler Vicious Smn, Bone Crawler Smn ×2, Bone Flyer Smn ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Enemies/Bone Crawler Smn	13.9	5.4
+08.60	Ant_19.5	Bone Circler Vicious Smn, Bone Crawler Smn ×2, Bone Flyer Smn ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Enemies/Bone Crawler Smn (1)	13.9	5.4
+08.60	Ant_19.5	Bone Circler Vicious Smn, Bone Crawler Smn ×2, Bone Flyer Smn ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Enemies/Bone Flyer Smn	11.8	4.4
+08.60	Ant_19.5	Bone Circler Vicious Smn, Bone Crawler Smn ×2, Bone Flyer Smn ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Enemies/Bone Flyer Smn (1)	11.8	4.4
+08.60	Ant_19.6	Bone Flyer Smn ×2	Ant_19	Ant_19	left1	Boss Control/Boss Scene/Summon Enemies/Bone Flyer Smn	11.8	4.4
+08.61	Ant_20.3	Enemy Break Cage (2) / Corpse Pilgrim Fly	Ant_20	Ant_20	left1	Enemy Break Cage (2)/Corpse/Corpse Pilgrim Fly	147.5	13.5
+08.62	Ant_21.1	ant_item_string	Ant_21	Ant_21	right1	ant_item_string	44.8	76.9
+08.62	Ant_21.2	ant_item_string	Ant_21	Ant_21	right1	ant_item_string	44.8	76.9
+08.63	Ant_Queen.1	Memory Group	Ant_Queen	Ant_Queen	left1	Memory Group	0.0	0.0
+08.63	Ant_Queen.2	door_wakeOnGround ×6	Ant_Queen	Ant_Queen	left1	Memory Group/door_wakeOnGround	27.8	20.3
+08.64	Ant_Queen.3	Ant Queen BG NPC	Ant_Queen	Ant_Queen	left1	Memory Group/here/Ant Queen BG NPC	29.0	22.7
+09.01	Shellwood_01.1	Pilgrim Fisher Enemy ×3 (normal and Black Thread variants)	Shellwood_01	Shellwood_01	right1	Black Thread States/Black Thread World/Shakra Guard Scene/Scene Folder/Enemy Group A/Pilgrim Fisher Enemy BT	101.1	9.8
+09.01	Shellwood_01.1	Pilgrim Fisher Enemy ×3 (normal and Black Thread variants)	Shellwood_01	Shellwood_01	right1	Black Thread States/Black Thread World/Shakra Guard Scene/Scene Folder/Enemy Group B/Pilgrim Fisher Enemy BT (1)	101.1	9.8
+09.01	Shellwood_01.1	Pilgrim Fisher Enemy ×3 (normal and Black Thread variants)	Shellwood_01	Shellwood_01	right1	Black Thread States/Normal World/Pilgrim Fisher Enemy (1)	55.2	13.4
+09.02	Shellwood_01.2	Shellwood Goomba ×3	Shellwood_01	Shellwood_01	right1	Black Thread States/Normal World/Shellwood Goomba (6)	115.7	24.0
+09.02	Shellwood_01.2	Shellwood Goomba ×3	Shellwood_01	Shellwood_01	right1	Shellwood Goomba	25.9	25.1
+09.02	Shellwood_01.2	Shellwood Goomba ×3	Shellwood_01	Shellwood_01	right1	Shellwood Goomba (2)	29.4	53.0
+09.02	Shellwood_01.9	Shellwood Wasp ×13 (free and hive)	Shellwood_01	Shellwood_01	right1	purple_flower_set/Wasps/Shellwood Wasp (1)	98.0	85.2
+09.02	Shellwood_01.9	Shellwood Wasp ×13 (free and hive)	Shellwood_01	Shellwood_01	right1	purple_flower_set/Wasps/Shellwood Wasp (2)	95.3	80.0
+09.02	Shellwood_01.9	Shellwood Wasp ×13 (free and hive)	Shellwood_01	Shellwood_01	right1	Wasp Scene/Hive Scene/Shellwood Hive/Control/Dead Wasps/Shellwood Wasp	160.2	49.8
+09.02	Shellwood_01.9	Shellwood Wasp ×13 (free and hive)	Shellwood_01	Shellwood_01	right1	Wasp Scene/Hive Scene/Shellwood Hive/Control/Dead Wasps/Shellwood Wasp (1)	160.2	49.8
+09.02	Shellwood_01.9	Shellwood Wasp ×13 (free and hive)	Shellwood_01	Shellwood_01	right1	Wasp Scene/Hive Scene/Shellwood Hive/Control/Dead Wasps/Shellwood Wasp (2)	160.2	49.8
+09.03	Shellwood_01.3	Pilgrim Fisher NPC Walker	Shellwood_01	Shellwood_01	right1	Pilgrim Fisher NPC Walker	109.5	-20.4
+09.04	Shellwood_01.7	Big Flower	Shellwood_01	Shellwood_01	right1	purple_flower_set/Big Flower	92.3	84.7
+09.05	Shellwood_01.8	Nectar Pickup	Shellwood_01	Shellwood_01	right1	purple_flower_set/Big Flower/Nectar Pickup	92.6	83.3
+09.06	Shellwood_01.10	Shell Shard Fossil Shellwood ×2	Shellwood_01	Shellwood_01	right1	Shell Shard Fossil Shellwood	52.4	43.2
+09.06	Shellwood_01.10	Shell Shard Fossil Shellwood ×2	Shellwood_01	Shellwood_01	right1	Shell Shard Fossil Shellwood (1)	5.1	47.9
+09.07	Shellwood_01.12	Shellwood Hive	Shellwood_01	Shellwood_01	right1	Wasp Scene/Hive Scene/Shellwood Hive	127.6	37.2
+09.07	Shellwood_01.12	Shellwood Hive	Shellwood_01	Shellwood_01	right1	Wasp Scene/Hive Scene/Shellwood Hive/Control	127.6	37.2
+09.08	Shellwood_01b.1	Battle Gate Shellwood ×3	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Gates/Battle Gate Shellwood	10.9	4.8
+09.08	Shellwood_01b.1	Battle Gate Shellwood ×3	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Gates/Battle Gate Shellwood (1)	28.2	-9.5
+09.08	Shellwood_01b.1	Battle Gate Shellwood ×3	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Gates/Battle Gate Shellwood (2)	28.5	17.1
+09.09	Shellwood_01b.2	Flower Drifter ×29 (waves 1 and 3)	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 1/Flower Drifter	14.2	6.7
+09.09	Shellwood_01b.2	Flower Drifter ×29 (waves 1 and 3)	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 1/Flower Drifter (1)	41.6	6.8
+09.09	Shellwood_01b.2	Flower Drifter ×29 (waves 1 and 3)	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 3/Flower Drifter	29.0	11.6
+09.09	Shellwood_01b.2	Flower Drifter ×29 (waves 1 and 3)	Shellwood_01b	Shellwood_01b	right1	Flower Drifter (3)	22.8	103.4
+09.09	Shellwood_01b.3	Stick Insect ×4 and Stick Insect Charger ×2	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 2/Stick Insect	37.9	4.8
+09.09	Shellwood_01b.3	Stick Insect ×4 and Stick Insect Charger ×2	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 2/Stick Insect Charger	19.9	4.8
+09.09	Shellwood_01b.3	Stick Insect ×4 and Stick Insect Charger ×2	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 3/Stick Insect	17.3	4.8
+09.09	Shellwood_01b.3	Stick Insect ×4 and Stick Insect Charger ×2	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave 3/Stick Insect Charger	39.7	4.8
+09.09	Shellwood_01b.3	Stick Insect ×4 and Stick Insect Charger ×2	Shellwood_01b	Shellwood_01b	right1	Battle Scene/Wave not used/Stick Insect	28.0	4.8
+09.09	Shellwood_01b.5	Bloom Puncher ×16	Shellwood_01b	Shellwood_01b	right1	Bloom Puncher	14.9	84.1
+09.09	Shellwood_01b.5	Bloom Puncher ×16	Shellwood_01b	Shellwood_01b	right1	Bloom Puncher (1)	19.5	63.5
+09.09	Shellwood_01b.5	Bloom Puncher ×16	Shellwood_01b	Shellwood_01b	right1	Bloom Puncher (3)	43.8	64.4
+09.09	Shellwood_01b.5	Bloom Puncher ×16	Shellwood_01b	Shellwood_01b	right1	Bloom Puncher (5)	44.0	75.3
+09.09	Shellwood_01b.5	Bloom Puncher ×16	Shellwood_01b	Shellwood_01b	right1	Bloom Puncher (3)/Lift Range	44.0	64.0
+09.09	Shellwood_01b.5	Bloom Puncher ×16	Shellwood_01b	Shellwood_01b	right1	Bloom Puncher (5)/Lift Range	44.0	75.3
+09.09	Shellwood_03.1	Bloom Shooter ×11	Shellwood_03	Shellwood_03	left1	Bloom Shooter (1)	36.0	49.1
+09.09	Shellwood_03.1	Bloom Shooter ×11	Shellwood_03	Shellwood_03	left1	Bloom Shooter (2)	35.6	81.1
+09.09	Shellwood_03.1	Bloom Shooter ×11	Shellwood_03	Shellwood_03	left1	Bloom Shooter (5)	24.1	74.2
+09.09	Shellwood_03.1	Bloom Shooter ×11	Shellwood_03	Shellwood_03	left1	Bloom Shooter (6)	24.1	94.9
+09.09	Shellwood_03.1	Bloom Shooter ×11	Shellwood_03	Shellwood_03	left1	Bloom Shooter (8)	23.9	58.9
+09.10	Shellwood_04b.1	Barrel Plat Lift Thin ×22 (and Barrel Plat Lift)	Shellwood_04b	Shellwood_04b	right1	Barrel Plat Lift Thin	60.9	21.7
+09.11	Shellwood_04b.3	Shellwood Twig Wall (1) ×2	Shellwood_04b	Shellwood_04b	right1	Shellwood Twig Wall (1)	29.6	8.7
+09.12	Shellwood_11b_Memory.1	Boss Scene	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene	0.0	0.0
+09.12	Shellwood_11b_Memory.2	Boss Scene	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene	0.0	0.0
+09.13	Shellwood_11b_Memory.3	Flower Queen Boss	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Flower Queen Boss	10.0	110.4
+09.13	Shellwood_11b_Memory.4	Corpse Flower Queen(Clone)	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Flower Queen Boss/Corpse Flower Queen(Clone)	10.0	110.2
+09.14	Shellwood_11b_Memory.5	NPC (on the Flower Queen corpse)	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Flower Queen Boss/Corpse Flower Queen(Clone)/NPC	10.4	111.9
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls	18.5	86.7
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls P1	18.1	90.3
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls P1/Flower Queen Spike	18.5	90.7
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls P1/Flower Queen Spike (1)	12.5	90.7
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls P1/Flower Queen Spike (2)	24.5	90.7
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls/Flower Queen Spike	18.5	85.1
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls/Flower Queen Spike (1)	12.5	85.1
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls/Flower Queen Spike (2)	24.5	85.1
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls/Flower Queen Spike (3)	15.5	85.1
+09.15	Shellwood_11b_Memory.7	Spike Balls, Spike Balls P1 and Flower Queen Spike ×8	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Spike Balls/Flower Queen Spike (4)	21.5	85.1
+09.15	Shellwood_11b_Memory.9	Wall Spike L and Wall Spike R	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Wall Spike L	-0.3	0.0
+09.15	Shellwood_11b_Memory.9	Wall Spike L and Wall Spike R	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	Boss Scene/Wall Spike R	37.4	0.0
+09.16	Shellwood_11b_Memory.10	door_wakeInMemory ×5	Shellwood_11b_Memory	Shellwood_11b_Memory	door_wakeInMemory	door_wakeInMemory	99.5	148.5
+09.17	Shellwood_14.1	Ambush Scene	Shellwood_14	Shellwood_14	left1	Ambush Scene	0.0	0.0
+09.18	Shellwood_18.1	Boss Return Scene (Bud Control, Bud 1, Bud 2, Bud 3)	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Return Scene	0.0	0.0
+09.18	Shellwood_18.1	Boss Return Scene (Bud Control, Bud 1, Bud 2, Bud 3)	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Return Scene/Bud 1	46.2	8.4
+09.18	Shellwood_18.1	Boss Return Scene (Bud Control, Bud 1, Bud 2, Bud 3)	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Return Scene/Bud 2	46.1	8.4
+09.18	Shellwood_18.1	Boss Return Scene (Bud Control, Bud 1, Bud 2, Bud 3)	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Return Scene/Bud 3	46.1	8.3
+09.19	Shellwood_18.3	Boss Scene	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene	0.0	0.0
+09.20	Shellwood_18.4	Approaches	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches	0.0	0.0
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike	24.7	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (1)	22.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (2)	24.6	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (3)	21.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (4)	20.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (5)	22.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (6)	23.7	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (7)	21.5	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike	30.5	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (1)	27.9	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (2)	31.2	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (3)	26.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (4)	25.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (5)	28.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (6)	29.2	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (7)	27.1	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike	60.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (1)	63.1	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (2)	59.8	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (3)	64.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (4)	65.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (5)	62.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (6)	61.7	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (7)	63.9	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike	60.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (1)	63.1	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (2)	59.8	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (3)	64.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (4)	65.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (5)	62.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (6)	61.7	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (7)	63.9	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike	16.1	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (1)	14.0	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (2)	16.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (3)	13.0	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (4)	12.0	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (5)	13.9	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (6)	15.4	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (7)	13.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike	60.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (1)	63.1	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (2)	60.7	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (3)	64.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (4)	65.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (5)	62.3	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (6)	61.7	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (7)	63.9	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike	66.6	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (1)	69.0	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (2)	66.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (3)	70.1	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (4)	71.1	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (5)	69.2	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (6)	67.6	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (7)	69.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike	30.5	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (1)	27.9	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (2)	31.2	12.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (3)	26.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (4)	25.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (5)	28.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (6)	29.2	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (7)	27.1	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike	30.5	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (1)	27.9	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (2)	30.5	12.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (3)	26.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (4)	25.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (5)	28.8	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (6)	29.2	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (7)	27.1	12.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike	72.6	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (1)	75.0	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (2)	72.8	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (3)	76.1	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (4)	77.1	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (5)	75.2	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (6)	73.6	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (7)	75.8	12.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (1)/RoofShaker Idle	22.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (2)/RoofShaker Idle	24.5	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (3)/RoofShaker Idle	21.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (4)/RoofShaker Idle	20.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (5)/RoofShaker Idle	22.1	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (6)/RoofShaker Idle	23.6	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike (7)/RoofShaker Idle	21.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger (1)/Splinter Queen Gate Spike/RoofShaker Idle	24.6	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (1)/RoofShaker Idle	27.8	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (2)/RoofShaker Idle	31.1	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (3)/RoofShaker Idle	26.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (4)/RoofShaker Idle	25.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (5)/RoofShaker Idle	28.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (6)/RoofShaker Idle	29.1	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike (7)/RoofShaker Idle	27.0	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger L/Splinter Queen Gate Spike/RoofShaker Idle	30.4	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (1)/RoofShaker Idle	63.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (2)/RoofShaker Idle	59.8	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (3)/RoofShaker Idle	64.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (4)/RoofShaker Idle	65.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (5)/RoofShaker Idle	62.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (6)/RoofShaker Idle	61.8	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike (7)/RoofShaker Idle	64.0	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R Rematch/Splinter Queen Gate Spike/RoofShaker Idle	60.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (1)/RoofShaker Idle	63.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (2)/RoofShaker Idle	59.9	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (3)/RoofShaker Idle	64.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (4)/RoofShaker Idle	65.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (5)/RoofShaker Idle	62.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (6)/RoofShaker Idle	61.8	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike (7)/RoofShaker Idle	64.0	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger R/Splinter Queen Gate Spike/RoofShaker Idle	60.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (1)/RoofShaker Idle	13.9	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (2)/RoofShaker Idle	16.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (3)/RoofShaker Idle	12.9	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (4)/RoofShaker Idle	11.9	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (5)/RoofShaker Idle	13.8	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (6)/RoofShaker Idle	15.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike (7)/RoofShaker Idle	13.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach L/Gate Trigger/Splinter Queen Gate Spike/RoofShaker Idle	16.0	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (1)/RoofShaker Idle	63.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (2)/RoofShaker Idle	60.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (3)/RoofShaker Idle	64.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (4)/RoofShaker Idle	65.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (5)/RoofShaker Idle	62.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (6)/RoofShaker Idle	61.8	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike (7)/RoofShaker Idle	64.0	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (1)/Splinter Queen Gate Spike/RoofShaker Idle	60.4	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (1)/RoofShaker Idle	69.1	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (2)/RoofShaker Idle	66.9	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (3)/RoofShaker Idle	70.2	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (4)/RoofShaker Idle	71.2	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (5)/RoofShaker Idle	69.3	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (6)/RoofShaker Idle	67.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike (7)/RoofShaker Idle	69.9	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger (2)/Splinter Queen Gate Spike/RoofShaker Idle	66.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (1)/RoofShaker Idle	27.8	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (2)/RoofShaker Idle	31.3	20.4
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (3)/RoofShaker Idle	26.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (4)/RoofShaker Idle	25.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (5)/RoofShaker Idle	28.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (6)/RoofShaker Idle	29.1	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike (7)/RoofShaker Idle	27.0	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L Rematch/Splinter Queen Gate Spike/RoofShaker Idle	30.4	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (1)/RoofShaker Idle	27.8	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (2)/RoofShaker Idle	30.8	20.4
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (3)/RoofShaker Idle	26.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (4)/RoofShaker Idle	25.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (5)/RoofShaker Idle	28.7	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (6)/RoofShaker Idle	29.1	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike (7)/RoofShaker Idle	27.0	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger L/Splinter Queen Gate Spike/RoofShaker Idle	30.4	20.3
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (1)/RoofShaker Idle	75.1	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (2)/RoofShaker Idle	72.9	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (3)/RoofShaker Idle	76.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (4)/RoofShaker Idle	77.2	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (5)/RoofShaker Idle	75.3	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (6)/RoofShaker Idle	73.7	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike (7)/RoofShaker Idle	75.9	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Approaches/Approach R/Gate Trigger/Splinter Queen Gate Spike/RoofShaker Idle	72.7	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (1)/RoofShaker Idle	39.6	20.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (2)/RoofShaker Idle	43.6	20.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (3)/RoofShaker Idle	47.6	20.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (4)/RoofShaker Idle	51.6	20.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (5)/RoofShaker Idle	55.6	20.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike/RoofShaker Idle	35.6	20.9
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Splinter Queen/RoofShaker Idle	46.0	19.8
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Summons/Stick Insect Flyer (1)/RoofShaker Idle	54.4	22.4
+09.20	Shellwood_18.5	Splinter Queen Gate Spike ×80 and RoofShaker Idle ×89	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Summons/Stick Insect Flyer/RoofShaker Idle	36.7	22.4
+09.21	Shellwood_18.7	Splinter Queen Spike ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike	35.5	13.4
+09.21	Shellwood_18.7	Splinter Queen Spike ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (1)	39.5	13.4
+09.21	Shellwood_18.7	Splinter Queen Spike ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (2)	43.5	13.4
+09.21	Shellwood_18.7	Splinter Queen Spike ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (3)	47.5	13.4
+09.21	Shellwood_18.7	Splinter Queen Spike ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (4)	51.5	13.4
+09.21	Shellwood_18.7	Splinter Queen Spike ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Spikes/Splinter Queen Spike (5)	55.5	13.4
+09.21	Shellwood_18.10	Stick Insect Flyer ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Summons/Stick Insect Flyer	36.7	22.4
+09.21	Shellwood_18.10	Stick Insect Flyer ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Summons/Stick Insect Flyer (1)	54.4	22.4
+09.21	Shellwood_18.10	Stick Insect Flyer ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Summons/Stick Insect Flyer (1)/Spin Collider	54.4	22.4
+09.21	Shellwood_18.10	Stick Insect Flyer ×6	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Summons/Stick Insect Flyer/Spin Collider	36.7	22.4
+09.22	Shellwood_18.8	Splinter Queen	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Splinter Queen	46.0	16.9
+09.22	Shellwood_18.9	Corpse Splinter Queen(Clone)	Shellwood_18	Shellwood_18	left1	Boss Scene Parent/Boss Scene/Splinter Queen/Corpse Splinter Queen(Clone)	46.0	16.9
+09.23	Shellwood_22.1	Flower Gate ×2 (Boss Scene and Group)	Shellwood_22	Shellwood_22	door1	Boss Scene/Flower Gate	70.0	0.0
+09.23	Shellwood_22.1	Flower Gate ×2 (Boss Scene and Group)	Shellwood_22	Shellwood_22	door1	Group/Flower Gate	70.0	0.0
+09.24	Shellwood_22.2	Seth	Shellwood_22	Shellwood_22	door1	Boss Scene/Seth	104.8	6.8
+09.25	Shellwood_22.3	Seth	Shellwood_22	Shellwood_22	door1	Boss Scene/Seth	104.8	6.8
+09.26	Shellwood_22.4	Seth	Shellwood_22	Shellwood_22	door1	Boss Scene/Seth	104.8	6.8
+09.27	Shellwood_22.5	Corpse Seth(Clone)	Shellwood_22	Shellwood_22	door1	Boss Scene/Seth/Corpse Seth(Clone)	104.8	6.6
+09.28	Shellwood_22.6	Shield Projectile	Shellwood_22	Shellwood_22	door1	Boss Scene/Seth/Shield Projectile	101.4	6.4
+09.29	Shellwood_25.3	Witch_Cluster_Vine ×3	Shellwood_25	Shellwood_25	left1	Witch_Cluster_Vine	79.8	28.9
+09.29	Shellwood_25.3	Witch_Cluster_Vine ×3	Shellwood_25	Shellwood_25	left1	Witch_Cluster_Vine (1)	245.2	13.8
+09.29	Shellwood_25.3	Witch_Cluster_Vine ×3	Shellwood_25	Shellwood_25	left1	Witch_Cluster_Vine (2)	67.1	7.5
+09.30	Shellwood_25b.2	door_curseSequenceEnd	Shellwood_25b	Shellwood_25b	left1	door_curseSequenceEnd	20.2	5.4
+09.31	Room_Caravan_Interior_Travel.2	_SceneManager	Room_Caravan_Interior_Travel	Room_Caravan_Interior	right1	_SceneManager	0.0	0.0
+09.32	Room_Caravan_Spa.2	left1	Room_Caravan_Spa	Room_Caravan_Spa	left1	left1	12.0	8.5
+09.33	Room_CrowCourt.2	Balloon Raiser and CamLock Balloon	Room_CrowCourt	Room_CrowCourt	bot1	Battle Scene/Balloon Raiser	24.2	47.9
+09.33	Room_CrowCourt.2	Balloon Raiser and CamLock Balloon	Room_CrowCourt	Room_CrowCourt	bot1	Battle Scene/Balloon Raiser/CamLock Balloon	25.7	42.4
+09.34	Room_CrowCourt.3	greymoor_flip_bridge_BG	Room_CrowCourt	Room_CrowCourt	bot1	Battle Scene/Gates/greymoor_flip_bridge_BG	28.5	55.5
+09.35	Room_CrowCourt.4	court_door	Room_CrowCourt	Room_CrowCourt	bot1	court_door	52.1	10.8
+09.36	Room_CrowCourt_02.2	Battle Start	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Battle Start	33.1	27.0
+09.37	Room_CrowCourt_02.3	Court Floor	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Court Floor	33.6	20.0
+09.38	Room_CrowCourt_02.4	Crowman Dagger Juror ×4	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Crow Summons/Dagger/Crowman Dagger Juror	95.1	75.0
+09.38	Room_CrowCourt_02.4	Crowman Dagger Juror ×4	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 1/Crowman Dagger Juror	26.7	28.1
+09.38	Room_CrowCourt_02.4	Crowman Dagger Juror ×4	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 3/Crowman Dagger Juror	39.8	29.0
+09.38	Room_CrowCourt_02.4	Crowman Dagger Juror ×4	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 3/Crowman Dagger Juror (1)	22.7	28.3
+09.38	Room_CrowCourt_02.5	Crowman Juror ×4 (pin wielder)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Crow Summons/Pin Wielder/Crowman Juror	95.3	75.3
+09.38	Room_CrowCourt_02.5	Crowman Juror ×4 (pin wielder)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 1/Crowman Juror	42.5	28.5
+09.38	Room_CrowCourt_02.5	Crowman Juror ×4 (pin wielder)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 5/Crowman Juror (1)	25.3	26.1
+09.38	Room_CrowCourt_02.5	Crowman Juror ×4 (pin wielder)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 5/Crowman Juror (2)	37.1	30.1
+09.38	Room_CrowCourt_02.6	Crowman Juror Tiny ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Crow Summons/Tinies/Crowman Juror Tiny	95.7	74.4
+09.38	Room_CrowCourt_02.6	Crowman Juror Tiny ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Crow Summons/Tinies/Crowman Juror Tiny (1)	95.7	74.4
+09.38	Room_CrowCourt_02.6	Crowman Juror Tiny ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 2/Crowman Juror Tiny	41.2	30.4
+09.38	Room_CrowCourt_02.6	Crowman Juror Tiny ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 2/Crowman Juror Tiny (1)	25.8	30.5
+09.38	Room_CrowCourt_02.6	Crowman Juror Tiny ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 4/Crowman Juror Tiny	41.2	30.4
+09.38	Room_CrowCourt_02.6	Crowman Juror Tiny ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 4/Crowman Juror Tiny (1)	25.8	30.5
+09.39	Room_CrowCourt_02.7	Wave Starter ×3 (waves 1, 3, 5)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 1/Wave Starter	26.7	28.1
+09.39	Room_CrowCourt_02.7	Wave Starter ×3 (waves 1, 3, 5)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 3/Wave Starter	26.7	28.1
+09.39	Room_CrowCourt_02.7	Wave Starter ×3 (waves 1, 3, 5)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 5/Wave Starter	26.7	28.1
+09.40	Room_CrowCourt_02.8	Crawfather	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather	32.4	28.9
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain	34.1	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (1)	34.1	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (2)	34.1	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (3)	30.1	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (4)	30.1	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (5)	30.1	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (1)/Damager	37.6	23.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (2)/Damager	37.5	35.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (3)/Damager	23.2	29.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (4)/Damager	26.7	35.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain (5)/Damager	26.6	23.5
+09.41	Room_CrowCourt_02.9	Crawfather Attack Chain ×6	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Chains/Crawfather Attack Chain/Damager	41.0	29.5
+09.42	Room_CrowCourt_02.10	Corpse Crawfather(Clone)	Room_CrowCourt_02	Room_CrowCourt_02	top1	Battle Scene/Wave 6/Crawfather/Corpse Crawfather(Clone)	32.4	30.9
+09.43	Room_Diving_Bell.1	Travel Sequence Control	Room_Diving_Bell	Room_Diving_Bell	left1	Travel Sequence Control	0.0	0.0
+09.44	Room_Diving_Bell.2	Gramaphone Interact ×2	Room_Diving_Bell	Room_Diving_Bell	left1	Travel Sequence Control/Gramaphone Interact	28.6	6.1
+09.45	Room_Diving_Bell_Abyss.1	Wake Up Scene	Room_Diving_Bell_Abyss	Room_Diving_Bell_Abyss	left1	Wake Up Scene	0.0	0.0
+09.46	Room_Forge.1	Forge Daughter	Room_Forge	Room_Forge	right1	_NPCs/Forge Daughter	114.2	34.5
+09.47	Room_Forge.4	Forge Worker	Room_Forge	Room_Forge	right1	_NPCs/Forge Worker	128.4	29.8
+09.48	Room_Forge.5	Extra Scene Doors	Room_Forge	Room_Forge	right1	Battle Scene/Extra Scene Doors	0.0	0.0
+09.49	Room_Forge.6	song_knight_lock	Room_Forge	Room_Forge	right1	dock_sealed_gate/song_knight_lock	133.3	14.3
+09.50	Room_Huntress.1	Huntress Runt	Room_Huntress	Room_Huntress	left1	scene/Huntress_set/post/Incompleted/Huntress Runt	21.7	9.0
+09.51	Room_Pinstress.3	Pinstress Interior Ground Sit	Room_Pinstress	Room_Pinstress	left1	Pinstress States/Ground Sitting/Pinstress Interior Ground Sit	30.7	7.3
+09.52	Room_Pinstress.4	Inspect Region	Room_Pinstress	Room_Pinstress	left1	Pinstress States/Room Regular Parent/Peak_Summons/Inspect Region	25.7	8.6
+09.53	Room_Witch.2	Wood Witch	Room_Witch	Room_Witch	left1	Wood Witch	16.8	8.4
+10.01	Belltown.1	Couriers Quest Giver	Belltown	Belltown	door4	Couriers States/Here/Couriers Quest Giver	44.7	21.3
+10.02	Belltown.4	Crawbell (1)	Belltown	Belltown	door4	Hornet House States/Full/Crawbell (1)	58.3	40.6
+10.03	Belltown.6	Mapper Rest NPC	Belltown	Belltown	door4	Mapper Control/Black Thread World/Mapper Rest NPC	104.0	22.7
+10.04	Belltown.10	Belltown Shop NPC	Belltown	Belltown	door4	Town States/Spinner Defeated/Bagpipers Not Here/Belltown Shop NPC	55.4	7.9
+10.05	Belltown.12	Bagpipers Leader	Belltown	Belltown	door4	Town States/Spinner Defeated/Bagpipers/Leader	63.2	8.2
+10.06	Belltown.15	Webbed Hero	Belltown	Belltown	door4	Webbed Hero	69.3	14.0
+10.07	Belltown.16	Cutscene Loader	Belltown	Belltown	door4	Cutscene Loader	0.0	0.0
+10.07	Belltown_cutscene.1	Cinematic Player	Belltown_cutscene	Belltown	door4	Cinematic Player	0.0	0.0
+10.08	Belltown.19	Extender Plat Platform(Clone) ×2	Belltown	Belltown	door4	belltown_extender_plats_long (1)/Arm Root/Link/Arm/Link/Arm/Link/Arm/Link/Arm/Link/Arm/Link/Arm/Link/Arm/Link/Platform Spawner/Extender Plat Platform(Clone)	30.6	16.5
+10.09	Belltown_04.1	Bell Fly ×3	Belltown_04	Belltown_04	left2	Bell Fly	46.2	47.0
+10.09	Belltown_04.1	Bell Fly ×3	Belltown_04	Belltown_04	left2	Bell Fly (1)	46.2	65.7
+10.09	Belltown_04.1	Bell Fly ×3	Belltown_04	Belltown_04	left2	Bell Fly (2)	46.2	6.0
+10.10	Belltown_04.3	Bell Wall Flea / Flea Rescue Generic	Belltown_04	Belltown_04	left2	Bell Wall Flea/Flea Rescue Generic	10.9	89.7
+10.11	Belltown_04.4	Drop Bell ×10	Belltown_04	Belltown_04	left2	Drop Bell	23.9	94.2
+10.11	Belltown_04.4	Drop Bell ×10	Belltown_04	Belltown_04	left2	Drop Bell (1)	32.4	15.3
+10.11	Belltown_04.4	Drop Bell ×10	Belltown_04	Belltown_04	left2	Drop Bell (2)	34.8	15.1
+10.11	Belltown_04.4	Drop Bell ×10	Belltown_04	Belltown_04	left2	Drop Bell (3)	79.1	30.6
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper	70.0	24.5
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper (1)	65.0	12.6
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper (2)	31.6	35.1
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper (3)	74.0	53.1
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper (4)	64.8	70.3
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper (5)	18.5	93.6
+10.12	Belltown_04.5	Quest Bell Dropper ×14	Belltown_04	Belltown_04	left2	Quest Bell Dropper (6)	13.2	79.1
+10.13	Belltown_04.6	rosary_cache_bell_ground/flung_bell ×6	Belltown_04	Belltown_04	left2	rosary_cache_bell_ground/flung_bell	77.2	48.0
+10.13	Belltown_04.6	rosary_cache_bell_ground/flung_bell ×6	Belltown_04	Belltown_04	left2	rosary_cache_bell_ground	76.9	47.6
+10.14	Belltown_06.1	Lift Delay	Belltown_06	Belltown_06	left3	Lift Control/Lift Delay	0.0	0.0
+10.15	Belltown_08.2	Battle Gate Swamp ×5	Belltown_08	Belltown_08	right1	Boss Scene/Battle Gates/Battle Gate Swamp	77.0	12.4
+10.16	Belltown_08.4	Wisp Pyre Effigy	Belltown_08	Belltown_08	right1	Boss Scene/Wisp Pyre Effigy	56.1	11.5
+10.17	Belltown_08.6	Wisp Pyre Effigy (core)	Belltown_08	Belltown_08	right1	Boss Scene/Wisp Pyre Effigy	56.1	11.5
+10.17	Belltown_08.7	Brazier Arm BL, BR, TL, TR	Belltown_08	Belltown_08	right1	Boss Scene/Wisp Pyre Effigy/Brazier Arm BL	53.6	23.4
+10.17	Belltown_08.7	Brazier Arm BL, BR, TL, TR	Belltown_08	Belltown_08	right1	Boss Scene/Wisp Pyre Effigy/Brazier Arm BR	58.2	23.7
+10.17	Belltown_08.7	Brazier Arm BL, BR, TL, TR	Belltown_08	Belltown_08	right1	Boss Scene/Wisp Pyre Effigy/Brazier Arm TL	53.5	26.6
+10.17	Belltown_08.7	Brazier Arm BL, BR, TL, TR	Belltown_08	Belltown_08	right1	Boss Scene/Wisp Pyre Effigy/Brazier Arm TR	58.0	27.0
+10.18	Belltown_basement_03.1	Collapser Small_Bell_Type ×3	Belltown_basement_03	Belltown_basement_03	top1	Collapser Small_Bell_Type	62.7	37.1
+10.18	Belltown_basement_03.1	Collapser Small_Bell_Type ×3	Belltown_basement_03	Belltown_basement_03	top1	Collapser Small_Bell_Type (1)	94.5	37.1
+10.18	Belltown_basement_03.1	Collapser Small_Bell_Type ×3	Belltown_basement_03	Belltown_basement_03	top1	Collapser Small_Bell_Type (2)	81.4	24.1
+10.18	Belltown_basement_03.3	One Way Wall (1), (4) / Activate On Break	Belltown_basement_03	Belltown_basement_03	top1	One Way Wall (1)/Activate On Break	111.5	88.5
+10.18	Belltown_basement_03.3	One Way Wall (1), (4) / Activate On Break	Belltown_basement_03	Belltown_basement_03	top1	One Way Wall (4)/Activate On Break	109.5	40.6
+10.19	Belltown_Room_doctor.2	Doctor Fly	Belltown_Room_doctor	Belltown_Room_doctor	left1	Doctor Fly Scene/Doctor Fly	25.9	10.3
+10.20	Belltown_Room_pinsmith.1	Plinney Inside	Belltown_Room_pinsmith	Belltown_Room_pinsmith	left1	Plinney Inside	25.8	8.4
+10.21	Belltown_Room_Relic.2	Relic Dealer NPC	Belltown_Room_Relic	Belltown_Room_Relic	left1	relic_dealer/Relic Dealer NPC	26.3	9.3
+10.22	Belltown_Room_Spare.1	Farsight Cinematic Player	Belltown_Room_Spare	Belltown_Room_Spare	left1	Farsight Cinematic Player	0.0	0.0
+10.23	Belltown_Shrine.1	Boss Scene	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene	60.8	16.9
+10.24	Belltown_Shrine.3	Bench Appear Sequence	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Bellshrine Sequence Bellhart/Bench Appear Sequence	52.8	21.1
+10.25	Belltown_Shrine.4	Hanging Bell	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Bellshrine Sequence Bellhart/Hanging Bell	52.4	22.9
+10.26	Belltown_Shrine.5	Challenge Region	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Challenge Region	55.5	8.8
+10.26	Belltown_Shrine.9	Speak Region	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Speak Region	53.6	8.7
+10.27	Belltown_Shrine.6	Battle Gate (2)	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Gates/Battle Gate (2)	52.1	24.9
+10.28	Belltown_Shrine.8	HarpShots, Spinner BellShot 1, 2	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/HarpShots	60.8	16.9
+10.28	Belltown_Shrine.8	HarpShots, Spinner BellShot 1, 2	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/HarpShots/Spinner BellShot 1	47.9	12.6
+10.28	Belltown_Shrine.8	HarpShots, Spinner BellShot 1, 2	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/HarpShots/Spinner BellShot 2	43.8	12.6
+10.29	Belltown_Shrine.10	Spinner Boss	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Spinner Boss	57.0	52.0
+10.29	Belltown_Shrine.11	Spinner Boss	Belltown_Shrine	Belltown_Shrine	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Spinner Boss	57.0	52.0
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (10)	60.5	214.4
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (12)	65.6	226.9
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (13)	73.5	217.4
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (16)	59.2	277.3
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (18)	70.3	282.8
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (21)	36.2	265.5
+10.30	Peak_01.1	Peaks Drifter ×27	Peak_01	Peak_01	right3	Peaks Drifter (4)	34.0	123.0
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Black Thread States Thread Only Variant/Black Thread World/Crystal Drifter (13)	29.0	25.2
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Black Thread States Thread Only Variant/Normal World/Crystal Drifter (12)	29.2	35.9
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (10)	26.4	162.4
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (11)	22.1	184.2
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (13)	20.2	145.9
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (14)	15.8	123.0
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (17)	15.5	69.0
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (18)	18.0	101.4
+10.31	Peak_02.1	Crystal Drifter ×25 (normal and Black Thread variants)	Peak_02	Peak_02	right3	Crystal Drifter (8)	22.0	42.3
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant	23.4	124.3
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (1)	37.5	139.5
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (10)	30.8	56.2
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (11)	36.0	114.7
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (2)	16.9	80.9
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (3)	25.9	70.7
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (4)	29.9	39.7
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (5)	19.9	149.5
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (6)	34.0	158.9
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (7)	26.4	91.8
+10.31	Peak_06.1	Crystal Drifter Giant ×11	Peak_06	Peak_06	left1	Crystal Drifter Giant (9)	21.9	167.9
+10.32	Peak_02.2	Float Crystal (12), (13) ×14	Peak_02	Peak_02	right3	peak_water_set/Float Crystal (12)	37.5	4.6
+10.32	Peak_02.2	Float Crystal (12), (13) ×14	Peak_02	Peak_02	right3	peak_water_set/Float Crystal (13)	20.4	4.6
+10.32	Peak_02.2	Float Crystal (12), (13) ×14	Peak_02	Peak_02	right3	peak_water_set/Float Crystal (12)/Art	37.5	4.4
+10.32	Peak_02.2	Float Crystal (12), (13) ×14	Peak_02	Peak_02	right3	peak_water_set/Float Crystal (13)/Art	20.7	4.5
+10.33	Peak_02.4	Weaver Servitor Large	Peak_02	Peak_02	right3	Weaver Servitor Large	56.1	199.3
+10.33	Peak_02.4	Weaver Servitor Large	Peak_02	Peak_02	right3	Weaver Servitor Large/Legs Container/Legs/Head Swiveller	56.1	198.3
+10.33	Peak_02.4	Weaver Servitor Large	Peak_02	Peak_02	right3	Weaver Servitor Large/Legs Container/Legs/Head Swiveller/Head	56.1	199.3
+10.34	Peak_04.1	drop pillar_chunk (1), (2) ×3	Peak_04	Peak_04	left1	drop pillar_chunk (1)	239.7	23.3
+10.34	Peak_04.1	drop pillar_chunk (1), (2) ×3	Peak_04	Peak_04	left1	drop pillar_chunk (2)	157.4	23.0
+10.34	Peak_04.1	drop pillar_chunk (1), (2) ×3	Peak_04	Peak_04	left1	drop pillar_chunk (1)/floating chunk	239.5	23.7
+10.34	Peak_04.1	drop pillar_chunk (1), (2) ×3	Peak_04	Peak_04	left1	drop pillar_chunk (2)/floating chunk	157.2	23.4
+10.35	Peak_07.1	Pinstress Control	Peak_07	Peak_07	top2	Pinstress Control	0.0	0.0
+10.36	Peak_07.3	Pinstress Boss	Peak_07	Peak_07	top2	Pinstress Control/Pinstress Scene/Pinstress Boss	38.1	90.5
+10.36	Peak_07.4	Pinstress Boss	Peak_07	Peak_07	top2	Pinstress Control/Pinstress Scene/Pinstress Boss	38.1	90.5
+10.36	Peak_07.6	Pinstress Boss/NPC	Peak_07	Peak_07	top2	Pinstress Control/Pinstress Scene/Pinstress Boss/NPC	38.1	90.5
+10.37	Peak_08b.1	DJ Get Sequence	Peak_08b	Peak_08b	left2	DJ Get Sequence	279.5	105.5
+10.38	Peak_12.1	Webshot Scene	Peak_12	Peak_12	right1	Webshot Scene	18.1	7.2
+10.39	Peak_Mask_Maker.1	Peak Mask Maker	Peak_Mask_Maker	Peak_Mask_Maker	right1	Peak Mask Maker	13.7	7.8
+11.01	Coral_02.1	Pilgrim Hiker ×6	Coral_02	Coral_02	right1	Black Thread States/Black Thread World/Pilgrim Hiker (2)	43.4	41.5
+11.01	Coral_02.1	Pilgrim Hiker ×6	Coral_02	Coral_02	right1	Black Thread States/Normal World/Pilgrim Hiker	44.3	62.3
+11.01	Coral_02.3	Coral Judge ×3	Coral_02	Coral_02	right1	Black Thread States/Normal World/Coral Judge (1)	87.1	31.8
+11.01	Coral_02.3	Coral Judge ×3	Coral_02	Coral_02	right1	Coral Judge (3)	147.3	48.8
+11.01	Coral_02.3	Coral Judge ×3	Coral_02	Coral_02	right1	Coral Judge (4)	199.3	58.8
+11.02	Coral_02.5	Coral Judge ×3	Coral_02	Coral_02	right1	Black Thread States/Normal World/Coral Judge (1)	87.1	31.8
+11.02	Coral_02.5	Coral Judge ×3	Coral_02	Coral_02	right1	Coral Judge (3)	147.3	48.8
+11.02	Coral_02.5	Coral Judge ×3	Coral_02	Coral_02	right1	Coral Judge (4)	199.3	58.8
+11.03	Coral_02.6	Sand Centipede Hero Damager	Coral_02	Coral_02	right1	Sand Centipede Hero Damager	0.0	0.0
+11.04	Coral_02.8	shell_plat_hang_adjustable shortcut ×5	Coral_02	Coral_02	right1	shell_plat shortcut/shell_plat_hang_adjustable shortcut	135.7	38.7
+11.05	Coral_02.10	Sand Centipede Group ×N / Sand Centipede Attacker ×N	Coral_02	Coral_02	right1	Sand Centipede Group (1)	79.7	14.1
+11.05	Coral_02.10	Sand Centipede Group ×N / Sand Centipede Attacker ×N	Coral_02	Coral_02	right1	Sand Centipede Group (1)/Sand Centipede Attacker (1)	86.7	12.8
+11.06	Coral_03.1	Coral Conch Shooter ×N	Coral_03	Coral_03	right2	Black Thread States Thread Only Variant/Black Thread World/Coral Conch Shooter (4)	15.8	105.7
+11.06	Coral_03.1	Coral Conch Shooter ×N	Coral_03	Coral_03	right2	Black Thread States Thread Only Variant/Normal World/Coral Conch Shooter (3)	12.1	111.0
+11.06	Coral_03.1	Coral Conch Shooter ×N	Coral_03	Coral_03	right2	Coral Conch Shooter	29.9	68.3
+11.06	Coral_03.1	Coral Conch Shooter ×N	Coral_03	Coral_03	right2	Coral Conch Shooter (1)	49.5	51.0
+11.06	Coral_03.1	Coral Conch Shooter ×N	Coral_03	Coral_03	right2	Coral Conch Shooter (2)	23.5	53.3
+11.07	Coral_10.2	Citadel Quest Starter	Coral_10	Coral_10	right1	Citadel Quest Starter	20.8	15.7
+11.08	Coral_10.3	Gate Quest Ender ×2	Coral_10	Coral_10	right1	Gate Quest Ender	0.0	0.0
+11.09	Coral_10.5	Sherma Citadel NPC	Coral_10	Coral_10	right1	Sherma Citadel NPC	100.8	8.2
+11.10	Coral_11.1	Coral Conch Shooter Heavy ×N	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Black Thread World/Black_Thread_Core/Enemy Group/Coral Conch Shooter Heavy	61.6	21.0
+11.11	Coral_11.2	Boss Scene (Coral Conch Drillers)	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene	18.4	-112.0
+11.12	Coral_11.3	Boss Scene	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene	18.4	-112.0
+11.12	Coral_11.8	Battle Gate Conch ×9	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Gates/Battle Gate Conch	43.5	15.1
+11.12	Coral_11.8	Battle Gate Conch ×9	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Gates/Battle Gate Conch (1)	73.5	15.1
+11.12	Coral_11.8	Battle Gate Conch ×9	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Gates/Battle Gate Conch (2)	42.8	14.7
+11.12	Coral_11.8	Battle Gate Conch ×9	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Gates/Battle Gate Conch (3)	75.8	-16.4
+11.13	Coral_11.4	Boss Scene	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene	18.4	-112.0
+11.14	Coral_11.5	Coral Conch Driller Giant Mourn	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Coral Conch Driller Giant Mourn	64.1	30.0
+11.14	Coral_11.6	Driller A, Driller B	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Driller A	47.8	8.2
+11.14	Coral_11.6	Driller A, Driller B	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Driller B	68.9	31.8
+11.14	Coral_11.7	Driller A, Driller B	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Driller A	47.8	8.2
+11.14	Coral_11.7	Driller A, Driller B	Coral_11	Coral_11	right1	Black Thread States Thread Only Variant/Normal World/Boss Scene/Driller B	68.9	31.8
+11.15	Coral_19.2	Encounter Scene Control	Coral_19	Coral_19	top1	Encounter Scene Control	0.0	0.0
+11.16	Coral_19.3	Lace NPC Blasted Bridge	Coral_19	Coral_19	top1	Encounter Scene Control/Lace Meet/Lace NPC Blasted Bridge	377.3	14.0
+11.17	Coral_19.4	Pharloom World Edge ×2	Coral_19	Coral_19	top1	Pharloom World Edge	6.3	4.2
+11.18	Coral_23.1	Coral Spike Goomba ×9	Coral_23	Coral_23	left2	Coral Spike Goomba	124.2	26.6
+11.18	Coral_23.1	Coral Spike Goomba ×9	Coral_23	Coral_23	left2	Coral Spike Goomba (1)	284.8	51.6
+11.19	Coral_23.4	Coral Crust Tree Plat ×N	Coral_23	Coral_23	left2	coral_crust_tree (1)/Interactive Activate Parent/Branch 1/Coral Crust Tree Plat Large	213.0	42.5
+11.20	Coral_23.6	Coral Crust Tree Activator ×44	Coral_23	Coral_23	left2	coral_crust_tree (1)/Coral Crust Tree Activator	184.7	37.7
+11.21	Coral_24.1	Coral Conch Stabber ×2	Coral_24	Coral_24	left1	Coral Conch Stabber (1)	159.8	36.3
+11.21	Coral_24.1	Coral Conch Stabber ×2	Coral_24	Coral_24	left1	Coral Conch Stabber (2)	164.3	45.0
+11.22	Coral_24.2	Coral Crust Mask ×2 (one unused)	Coral_24	Coral_24	left1	Coral Crust Mask	119.2	30.2
+11.22	Coral_24.2	Coral Crust Mask ×2 (one unused)	Coral_24	Coral_24	left1	Coral Crust Mask (1) - not used	115.0	30.6
+11.23	Coral_27.1	Charge Drillers	Coral_27	Coral_27	left1	Battle Scene/Charge Drillers	-92.0	21.0
+11.24	Coral_27.2	Driller A, B, C	Coral_27	Coral_27	left1	Battle Scene/Charge Drillers/Driller A	16.7	39.6
+11.24	Coral_27.2	Driller A, B, C	Coral_27	Coral_27	left1	Battle Scene/Charge Drillers/Driller B	16.7	36.6
+11.24	Coral_27.2	Driller A, B, C	Coral_27	Coral_27	left1	Battle Scene/Charge Drillers/Driller C	16.7	33.6
+11.24	Coral_27.6	Coral Conch Driller Roar ×5	Coral_27	Coral_27	left1	Battle Scene/Roar Drillers/Coral Conch Driller Roar	8.4	45.3
+11.24	Coral_27.6	Coral Conch Driller Roar ×5	Coral_27	Coral_27	left1	Battle Scene/Roar Drillers/Coral Conch Driller Roar (1)	14.4	45.3
+11.24	Coral_27.6	Coral Conch Driller Roar ×5	Coral_27	Coral_27	left1	Battle Scene/Roar Drillers/Coral Conch Driller Roar (2)	20.4	45.3
+11.24	Coral_27.6	Coral Conch Driller Roar ×5	Coral_27	Coral_27	left1	Battle Scene/Roar Drillers/Coral Conch Driller Roar (3)	32.3	45.3
+11.24	Coral_27.6	Coral Conch Driller Roar ×5	Coral_27	Coral_27	left1	Battle Scene/Roar Drillers/Coral Conch Driller Roar (4)	26.3	45.3
+11.25	Coral_27.7	Coral Conch Driller Giant Solo	Coral_27	Coral_27	left1	Battle Scene/Wave 1/Coral Conch Driller Giant Solo	15.9	26.7
+11.26	Coral_27.8	Corpse Coral Conch Driller Giant Solo(Clone)	Coral_27	Coral_27	left1	Battle Scene/Wave 1/Coral Conch Driller Giant Solo/Corpse Coral Conch Driller Giant Solo(Clone)	15.9	26.7
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Boss Scene/Bolts/Bolt 1	160.9	28.0
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Boss Scene/Bolts/Bolt 2	165.9	28.0
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Boss Scene/Bolts/Bolt 3	170.9	28.0
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Boss Scene/Bolts/Bolt 4	175.9	28.0
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Boss Scene/Bolts/Bolt 5	180.9	28.0
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Boss Scene/Bolts/Bolt 6	185.9	28.0
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning	155.6	53.8
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (1)	138.0	48.5
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (2)	130.8	23.3
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (3)	223.7	55.4
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (4)	232.3	45.1
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (6)	209.1	23.4
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (7)	198.2	23.4
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (8)	247.8	21.5
+11.27	Coral_29.3	Bolt 1..N ×17	Coral_29	Coral_29	left1	Zap Worm Lightning (9)	237.3	35.1
+11.28	Coral_29.4	Zap Core Enemy	Coral_29	Coral_29	left1	Boss Scene/Zap Core Enemy	173.2	33.2
+11.29	Coral_29.5	Zap Hazard GrabTendril ×3	Coral_29	Coral_29	left1	Zap Hazard Parent/Zap Hazard GrabTendril	113.0	0.0
+11.30	Coral_29.7	Mega Jelly Zap ×38	Coral_29	Coral_29	left1	Boss Scene/Zap Clusters/Cluster 1/Mega Jelly Zap	160.4	25.0
+11.31	Coral_33.1	Garmond Black Threaded Fighter	Coral_33	Coral_33	right1	Black Thread States/Black Thread World/Garmond Scenes/Garmond Black Threaded Scene/Garmond Black Threaded Fighter	23.7	62.0
+11.32	Coral_33.2	Dice Game Control	Coral_33	Coral_33	right1	Black Thread States/Normal World/Dice Game Control	0.0	0.0
+11.33	Coral_33.3	Dice Pilgrim	Coral_33	Coral_33	right1	Black Thread States/Normal World/Dice Game Control/Dice Game/Dice Pilgrim	18.9	61.4
+11.34	Coral_33.5	Play Point	Coral_33	Coral_33	right1	Black Thread States/Normal World/Dice Game Control/Dice Game/Play Point	22.6	60.1
+11.35	Coral_35.1	Zaza Beckon NPC	Coral_35	Coral_35	right1	Zaza Beckon NPC	22.5	26.2
+11.36	Coral_35b.1	Stalactite Group Top, Stalactite Group Bottom	Coral_35b	Coral_35b	door1	Stalactite Group Top	126.0	245.4
+11.37	Coral_37.2	Steel Sentinel	Coral_37	Coral_37	left1	Room_States/Steel/Steel Sentinel	65.7	8.6
+11.38	Coral_38.1	Coral Conch Driller ×11	Coral_38	Coral_38	left1	Conch Driller Scene/Pattern A/Coral Conch Driller	75.1	69.4
+11.38	Coral_38.1	Coral Conch Driller ×11	Coral_38	Coral_38	left1	Conch Driller Scene/Pattern A/Coral Conch Driller (1)	62.9	85.5
+11.38	Coral_38.1	Coral Conch Driller ×11	Coral_38	Coral_38	left1	Conch Driller Scene/Pattern B/Coral Conch Driller	62.9	69.4
+11.38	Coral_38.1	Coral Conch Driller ×11	Coral_38	Coral_38	left1	Conch Driller Scene/Pattern B/Coral Conch Driller (1)	75.1	85.5
+11.39	Coral_39.1	Coral Warrior Grey	Coral_39	Coral_39	right1	Coral Warrior Grey	126.1	8.4
+11.40	Coral_39.3	Corpse Coral Warrior Grey(Clone)	Coral_39	Coral_39	right1	Coral Warrior Grey/Corpse Coral Warrior Grey(Clone)	126.1	7.9
+11.41	Coral_39.4	Coral Warrior Item Spitter, Pit Pickup	Coral_39	Coral_39	right1	Coral Warrior Item Spitter	102.3	3.9
+11.41	Coral_39.4	Coral Warrior Item Spitter, Pit Pickup	Coral_39	Coral_39	right1	Coral Warrior Item Spitter/Pit Pickup	102.3	3.9
+11.42	Coral_42.4	Thief NPC Shop	Coral_42	Coral_42	right1	Thief NPC Shop	25.0	21.4
+11.43	Coral_44.1	Secret Mask New Sharp Ultra	Coral_44	Coral_44	left1	Secret Mask New Sharp Ultra	79.1	33.7
+11.44	Coral_Judge_Arena.1	Big Battle Gate	Coral_Judge_Arena	Coral_Judge_Arena	right1	Black Thread States Thread Only Variant/Black Thread World/Big Battle Gate	55.7	25.2
+11.45	Coral_Judge_Arena.2	Boss Scene	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene	0.0	0.0
+11.45	Coral_Judge_Arena.3	Boss Scene	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene	0.0	0.0
+11.46	Coral_Judge_Arena.6	Last Judge	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Last Judge	74.6	52.2
+11.47	Coral_Judge_Arena.7	Censer Throw	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Last Judge/Censer Throw	75.1	56.9
+11.47	Coral_Judge_Arena.9	Swing Attack, Swing Attack Flame	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Last Judge/Swing Attack	75.7	52.7
+11.47	Coral_Judge_Arena.9	Swing Attack, Swing Attack Flame	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Last Judge/Swing Attack Flame	75.7	52.2
+11.48	Coral_Judge_Arena.8	Corpse Last Judge(Clone)	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Last Judge/Corpse Last Judge(Clone)	74.6	52.0
+11.49	Coral_Judge_Arena.12	Gate NPC	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Pilgrims/Gate NPC	51.9	24.7
+11.50	Coral_Judge_Arena.14	Caravan Troupe Leader Judge NPC	Coral_Judge_Arena	Coral_Judge_Arena	right1	Caravan_Set/Caravan/Active/Caravan Troupe Leader Judge NPC	29.4	24.9
+11.51	Coral_Judge_Arena.20	Gate Bells	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Great Gate/Gate/Gate/Gate Bells	55.4	28.2
+11.52	Coral_Judge_Arena.21	SC_0060_sc_floor_01 ×53	Coral_Judge_Arena	Coral_Judge_Arena	right1	Boss Scene/Great Gate/SC_0060_sc_floor_01 (26)	10.7	22.6
+11.53	Coral_Tower_01.1	Memory Group/before	Coral_Tower_01	Coral_Tower_01	left1	Memory Group/before	80.0	10.7
+11.54	Weave_02.2	crest_shrine_break_tube ×4	Weave_02	Weave_02	left3	crest_shrine_break_tube	42.2	110.6
+11.55	Weave_02.3	Initial Servitor Scene	Weave_02	Weave_02	left3	Group/Initial Servitor Scene	42.9	0.0
+11.56	Weave_02.5	Song_Gate_set	Weave_02	Weave_02	left3	Group/Song_Gate_set	-0.5	181.1
+11.57	Weave_02.7	weaver_lift_top, weaver_lift_mid	Weave_02	Weave_02	left3	Group/weaver_lift_top	22.0	174.5
+11.58	Weave_03.1	Battle End	Weave_03	Weave_03	right1	Boss Scene/Battle End	0.0	0.0
+11.59	Weave_03.2	Mossbone Mother Ambient Corpse(Clone) ×2	Weave_03	Weave_03	right1	Boss Scene/Bosses/Mossbone Mother A/Mossbone Mother Ambient Corpse(Clone)	7.3	31.1
+11.59	Weave_03.2	Mossbone Mother Ambient Corpse(Clone) ×2	Weave_03	Weave_03	right1	Boss Scene/Bosses/Mossbone Mother B/Mossbone Mother Ambient Corpse(Clone)	18.7	31.1
+11.60	Weave_03.3	Stals, Stals B	Weave_03	Weave_03	right1	Boss Scene/Stals	13.4	24.5
+11.60	Weave_03.3	Stals, Stals B	Weave_03	Weave_03	right1	Boss Scene/Stals B	13.4	24.5
+11.61	Weave_05b.1	Bone Goomba Bounce Fly ×16	Weave_05b	Weave_05b	left1	Bone Goomba Bounce Fly (10)	175.7	19.3
+11.61	Weave_05b.1	Bone Goomba Bounce Fly ×16	Weave_05b	Weave_05b	left1	Bone Goomba Bounce Fly (11)	182.9	31.6
+11.61	Weave_05b.1	Bone Goomba Bounce Fly ×16	Weave_05b	Weave_05b	left1	Bone Goomba Bounce Fly (12)	176.6	32.0
+11.61	Weave_05b.1	Bone Goomba Bounce Fly ×16	Weave_05b	Weave_05b	left1	Bone Goomba Bounce Fly (13)	180.8	16.4
+11.62	Weave_10.1	Crest Upgrade Shrine	Weave_10	Weave_10	left1	Crest Upgrade Shrine	79.1	10.9
+11.63	Weave_12.1	weaver_harp_sign_map	Weave_12	Weave_12	left1	weaver_harp_sign_map	14.0	12.9
+12.01	Dust_01.1	Roachfeeder Tall ×N	Dust_01	Dust_01	left1	Battle Control/Roachfeeder Tall	139.5	10.4
+12.02	Dust_01.2	Simple Battle	Dust_01	Dust_01	left1	Battle Control/Simple Battle	87.4	15.8
+12.03	Dust_01.3	Dustroach ×3	Dust_01	Dust_01	left1	Battle Control/Simple Battle/Dustroach	68.2	6.3
+12.03	Dust_01.3	Dustroach ×3	Dust_01	Dust_01	left1	Battle Control/Simple Battle/Dustroach (1)	81.6	18.4
+12.03	Dust_01.3	Dustroach ×3	Dust_01	Dust_01	left1	Battle Control/Simple Battle/Dustroach (2)	102.9	5.2
+12.03	Dust_01.4	Dustroach ×3	Dust_01	Dust_01	left1	Battle Control/Simple Battle/Dustroach	68.2	6.3
+12.03	Dust_01.4	Dustroach ×3	Dust_01	Dust_01	left1	Battle Control/Simple Battle/Dustroach (1)	81.6	18.4
+12.03	Dust_01.4	Dustroach ×3	Dust_01	Dust_01	left1	Battle Control/Simple Battle/Dustroach (2)	102.9	5.2
+12.04	Dust_01.9	Cage Scene	Dust_01	Dust_01	left1	Cage Scene	89.6	6.2
+12.05	Dust_01.10	Dustroach Caged ×11	Dust_01	Dust_01	left1	cage_mid_small_sway (3)/Art Parent/Art/Dustroach Caged	37.6	15.2
+12.05	Dust_01.10	Dustroach Caged ×11	Dust_01	Dust_01	left1	cage_mid_small_sway (4)/Art Parent/Art/Dustroach Caged	109.4	12.7
+12.05	Dust_01.10	Dustroach Caged ×11	Dust_01	Dust_01	left1	Dustroach Caged (1)	83.6	13.3
+12.05	Dust_01.10	Dustroach Caged ×11	Dust_01	Dust_01	left1	Dustroach Caged (2)	128.6	16.3
+12.05	Dust_01.10	Dustroach Caged ×11	Dust_01	Dust_01	left1	Dustroach Caged (3)	96.4	11.9
+12.06	Dust_01.12	Lace Encounter Control	Dust_01	Dust_01	left1	Lace Encounter Control	385.5	17.4
+12.07	Dust_02.5	Prince Cell Door	Dust_02	Dust_02	right3	Green Prince Caged/Prince Cell Door	19.0	25.6
+12.08	Dust_02.6	cage_mid_small_longer_move_EDITED	Dust_02	Dust_02	right3	cage_mid_small_longer_move_EDITED	11.3	75.0
+12.09	Dust_03.1	Battle Scene / Simple Battle	Dust_03	Dust_03	top1	Battle Control/Battle Scene	0.0	0.0
+12.09	Dust_03.1	Battle Scene / Simple Battle	Dust_03	Dust_03	top1	Battle Control/Simple Battle	87.4	15.8
+12.09	Dust_03.2	Battle Gate Dustpens ×2	Dust_03	Dust_03	top1	Battle Control/Battle Scene/Gates/Battle Gate Dustpens	2.5	13.3
+12.09	Dust_03.2	Battle Gate Dustpens ×2	Dust_03	Dust_03	top1	Battle Control/Battle Scene/Gates/Battle Gate Dustpens (1)	125.7	12.6
+12.10	Dust_03.4	Return Scene	Dust_03	Dust_03	top1	Battle Control/Return Scene	87.4	15.8
+12.11	Dust_04.1	Courier Scene	Dust_04	Dust_04	right1	Courier Quest Scene/Courier Scene	0.0	0.0
+12.12	Dust_04.2	Courier Tall	Dust_04	Dust_04	right1	Courier Quest Scene/Courier Scene/Courier Tall	21.5	69.5
+12.13	Dust_05.1	Roachkeeper - Garmond Target ×4	Dust_05	Dust_05	bot1	Garmond Scene/Garmond Not Here/Roachkeeper - Garmond Target	305.4	14.8
+12.13	Dust_05.1	Roachkeeper - Garmond Target ×4	Dust_05	Dust_05	bot1	Roachkeeper	226.4	13.8
+12.13	Dust_05.1	Roachkeeper - Garmond Target ×4	Dust_05	Dust_05	bot1	Roachkeeper (2)	49.5	15.9
+12.13	Dust_05.2	Roachkeeper ×4	Dust_05	Dust_05	bot1	Garmond Scene/Garmond Not Here/Roachkeeper - Garmond Target	305.4	14.8
+12.13	Dust_05.2	Roachkeeper ×4	Dust_05	Dust_05	bot1	Roachkeeper	226.4	13.8
+12.13	Dust_05.2	Roachkeeper ×4	Dust_05	Dust_05	bot1	Roachkeeper (2)	49.5	15.9
+12.14	Dust_05.7	left1 ×2	Dust_05	Dust_05	bot1	left1	-0.5	23.0
+12.14	Dust_09.3	Dust Maze Controller	Dust_09	Dust_09	door2	Dust Maze Controller	0.0	0.0
+12.14	Dust_09.4	Dust Maze Controller	Dust_09	Dust_09	door2	Dust Maze Controller	0.0	0.0
+12.14	Dust_Maze_01.1	Mist Maze Controller ×10	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller	0.0	0.0
+12.14	Dust_Maze_01.10	Dust Maze Mist Zone ×16	Dust_Maze_01	Dust_Maze_01	top1	Dust Maze Mist Zone (3)	148.1	34.2
+12.14	Dust_Maze_09_entrance.3	right1	Dust_Maze_09_entrance	Dust_Maze_09_entrance	right1	right1	70.5	5.0
+12.15	Dust_06.1	greymoor_flip_bridge (3)	Dust_06	Dust_06	right3	greymoor_flip_bridge (3)	3.0	177.6
+12.16	Dust_06.2	Roachkeeper Key Control	Dust_06	Dust_06	right3	Roachkeeper Key Control	0.0	0.0
+12.17	Dust_10.1	bell_bench_underside	Dust_10	Dust_10	right1	bell_bench Group/bell_bench_underside	123.5	15.7
+12.18	Dust_11.2	Grub Farmer NPC	Dust_11	Dust_11	bot1	Steel Soul States/Regular/NPC Control/Grub Farmer NPC	104.4	9.7
+12.19	Dust_11.4	Little Cocoon ×3 Break Effects	Dust_11	Dust_11	bot1	Steel Soul States/Regular/NPC Control/Little Cocoon 1/Break Effects	107.3	7.0
+12.19	Dust_11.4	Little Cocoon ×3 Break Effects	Dust_11	Dust_11	bot1	Steel Soul States/Regular/NPC Control/Little Cocoon 2/Break Effects	100.5	7.0
+12.19	Dust_11.4	Little Cocoon ×3 Break Effects	Dust_11	Dust_11	bot1	Steel Soul States/Regular/NPC Control/Little Cocoon 3/Break Effects	96.0	10.0
+12.20	Dust_11.6	Grub Farmer Mimic	Dust_11	Dust_11	bot1	Steel Soul States/Steel Soul/Group/Grub Farmer Mimic	130.8	4.7
+12.21	Dust_11.7	Event Register Region ×6	Dust_11	Dust_11	bot1	Event Register Region	63.7	1.7
+12.22	Dust_12.1	Break Wall Dustpen Cage	Dust_12	Dust_12	left1	Break Wall Dustpen Cage	27.8	4.4
+12.23	Dust_Barb.1	pontoon ×3	Dust_Barb	Dust_Barb	top1	pontoon	29.2	3.2
+12.24	Dust_Chef.2	Hero Stopper	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Gates/Hero Stopper	25.6	37.2
+12.24	Dust_Chef.4	Wave 1	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Wave 1	0.0	0.0
+12.25	Dust_Chef.3	Roachkeeper Chef Tiny ×5	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Roachkeeper Chef Tiny (2)	38.6	34.7
+12.25	Dust_Chef.3	Roachkeeper Chef Tiny ×5	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Wave 1/Roachkeeper Chef Tiny	34.9	35.4
+12.25	Dust_Chef.3	Roachkeeper Chef Tiny ×5	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Wave 1/Roachkeeper Chef Tiny (1)	51.3	35.3
+12.25	Dust_Chef.3	Roachkeeper Chef Tiny ×5	Dust_Chef	Dust_Chef	bot1	Battle Parent/Chef Corpse Prepare Scene/Roachkeeper Chef Tiny	39.7	34.8
+12.25	Dust_Chef.3	Roachkeeper Chef Tiny ×5	Dust_Chef	Dust_Chef	bot1	Battle Parent/Chef Corpse Prepare Scene/Roachkeeper Chef Tiny (1)	36.2	34.8
+12.26	Dust_Chef.6	Roachkeeper Chef (1)	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Wave 2/Roachkeeper Chef (1)	41.8	50.0
+12.27	Dust_Chef.7	Corpse Roachkeeper Chef	Dust_Chef	Dust_Chef	bot1	Battle Parent/Battle Scene/Wave 2/Roachkeeper Chef (1)/Corpse Roachkeeper Chef(Clone)	41.8	49.8
+12.28	Dust_Chef.8	Kitchen Pipe Gong	Dust_Chef	Dust_Chef	bot1	Battle Parent/Kitchen Pipe Gong	41.9	41.0
+12.28	Dust_Chef.9	kitchen_gong	Dust_Chef	Dust_Chef	bot1	kitchen_string/kitchen_gong	42.0	41.0
+12.29	Dust_Maze_01.2	cage_mid_small_long_sway drop ×19	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Level Set/Break L/cage_mid_small_long_sway drop/Plat Collider	144.2	8.4
+12.29	Dust_Maze_01.2	cage_mid_small_long_sway drop ×19	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Level Set/Break R/cage_mid_small_long_sway drop/Plat Collider	155.6	5.5
+12.30	Dust_Maze_01.4	Dust Trap Spike Dropper ×28	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set (2)/Dust Trap Spike Dropper	109.4	20.3
+12.30	Dust_Maze_01.4	Dust Trap Spike Dropper ×28	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set (3)/Dust Trap Spike Dropper	84.0	20.4
+12.30	Dust_Maze_01.4	Dust Trap Spike Dropper ×28	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set (5)/Dust Trap Spike Dropper	55.3	28.4
+12.30	Dust_Maze_01.4	Dust Trap Spike Dropper ×28	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set/Dust Trap Spike Dropper	127.1	18.2
+12.30	Dust_Maze_01.5	Dust Trap Spike Plate ×46	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set (2)/Dust Trap Spike Plate	115.5	13.6
+12.30	Dust_Maze_01.5	Dust Trap Spike Plate ×46	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set (5)/Dust Trap Spike Plate	55.4	20.6
+12.30	Dust_Maze_01.5	Dust Trap Spike Plate ×46	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set (6)/Dust Trap Spike Plate	73.1	15.5
+12.30	Dust_Maze_01.5	Dust Trap Spike Plate ×46	Dust_Maze_01	Dust_Maze_01	top1	Mist Maze Controller/Trap Sets/Trap Set/Dust Trap Spike Plate	127.6	6.5
+12.31	Dust_Maze_01.6	Wraith	Dust_Maze_01	Dust_Maze_01	top1	Wraith	290.1	61.3
+12.31	Dust_Maze_01.8	Wraith Collider Charge	Dust_Maze_01	Dust_Maze_01	top1	Wraith/Collider Charge	290.1	61.3
+12.32	Dust_Maze_02.4	Wraith Summoner (1)	Dust_Maze_02	Dust_Maze_02	top1	Wraith Summoner (1)	-52.0	117.8
+12.33	Dust_Shack.2	Dust Traders	Dust_Shack	Dust_Shack	left1	Black Thread States Thread Only Variant/Normal World/_NPCs/Dust Traders	22.6	6.3
+12.34	Shadow_01.1	Bloat Roach ×8	Shadow_01	Shadow_01	right1	Bloat Roach	49.1	14.4
+12.34	Shadow_01.1	Bloat Roach ×8	Shadow_01	Shadow_01	right1	Bloat Roach (1)	58.8	40.2
+12.34	Shadow_01.1	Bloat Roach ×8	Shadow_01	Shadow_01	right1	Bloat Roach (2)	54.8	53.4
+12.34	Shadow_01.1	Bloat Roach ×8	Shadow_01	Shadow_01	right1	Bloat Roach (3)	47.2	89.6
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod (1)/Sprite/Antic Sprite	46.7	35.5
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod (2)/Sprite/Antic Sprite	52.3	79.5
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod (3)/Sprite/Antic Sprite	59.4	86.2
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod (4)/Sprite/Antic Sprite	53.2	94.0
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod (5)/Sprite/Antic Sprite	39.2	100.2
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod (7)/Sprite/Antic Sprite	52.7	165.0
+12.35	Shadow_01.4	Swamp Bounce Pod Antic Sprite ×44	Shadow_01	Shadow_01	right1	Swamp Bounce Pod/Sprite/Antic Sprite	50.4	23.8
+12.36	Shadow_02.1	Swamp Goomba ×3	Shadow_02	Shadow_02	right2	Black Thread States Thread Only Variant/Normal World/Swamp Goomba	22.2	52.3
+12.36	Shadow_02.1	Swamp Goomba ×3	Shadow_02	Shadow_02	right2	Swamp Goomba (1)	47.4	58.1
+12.36	Shadow_02.1	Swamp Goomba ×3	Shadow_02	Shadow_02	right2	Swamp Goomba (2)	22.4	147.3
+12.36	Shadow_02.2	Swamp Goomba ×3	Shadow_02	Shadow_02	right2	Black Thread States Thread Only Variant/Normal World/Swamp Goomba	22.2	52.3
+12.36	Shadow_02.2	Swamp Goomba ×3	Shadow_02	Shadow_02	right2	Swamp Goomba (1)	47.4	58.1
+12.36	Shadow_02.2	Swamp Goomba ×3	Shadow_02	Shadow_02	right2	Swamp Goomba (2)	22.4	147.3
+12.37	Shadow_02.3	Corpse Swamp Goomba ×2	Shadow_02	Shadow_02	right2	Swamp Goomba (1)/Corpse Swamp Goomba(Clone)	47.7	58.1
+12.37	Shadow_02.3	Corpse Swamp Goomba ×2	Shadow_02	Shadow_02	right2	Swamp Goomba (2)/Corpse Swamp Goomba(Clone)	22.4	147.6
+12.37	Shadow_02.3	Corpse Swamp Goomba ×2	Shadow_02	Shadow_02	right2	Swamp Goomba (1)/Corpse Swamp Goomba(Clone)/Antic Sprite	47.7	58.1
+12.37	Shadow_02.3	Corpse Swamp Goomba ×2	Shadow_02	Shadow_02	right2	Swamp Goomba (2)/Corpse Swamp Goomba(Clone)/Antic Sprite	22.4	147.6
+12.37	Shadow_18.5	Corpse Swamp Mosquito ×5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 3 - Trap Swings/Swamp Mosquito (1)/Corpse Swamp Mosquito(Clone)	61.5	24.2
+12.37	Shadow_18.5	Corpse Swamp Mosquito ×5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 3 - Trap Swings/Swamp Mosquito (2)/Corpse Swamp Mosquito(Clone)	51.8	19.6
+12.37	Shadow_18.5	Corpse Swamp Mosquito ×5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 3 - Trap Swings/Swamp Mosquito/Corpse Swamp Mosquito(Clone)	72.3	20.1
+12.37	Shadow_18.5	Corpse Swamp Mosquito ×5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 5 - Trap Swingsx2/Swamp Mosquito (2)/Corpse Swamp Mosquito(Clone)	48.3	19.8
+12.37	Shadow_18.5	Corpse Swamp Mosquito ×5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 5 - Trap Swingsx2/Swamp Mosquito/Corpse Swamp Mosquito(Clone)	75.2	20.0
+12.38	Shadow_03.1	stake_trap_swing ×10	Shadow_03	Shadow_03	right1	stake_trap_swing	61.2	20.1
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (1)/Swamp Stake Shooter	127.8	6.8
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (2)/Swamp Stake Shooter	127.8	22.4
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (2)/Swamp Stake Shooter (1)	122.3	25.4
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (2)/Swamp Stake Shooter (2)	122.3	13.4
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (3)/Swamp Stake Shooter	184.5	62.7
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (3)/Swamp Stake Shooter (1)	178.3	62.6
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (3)/Swamp Stake Shooter (2)	188.6	61.8
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (3)/Swamp Stake Shooter (3)	192.7	60.5
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (4)/Swamp Stake Shooter	143.1	20.5
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (4)/Swamp Stake Shooter (1)	146.5	19.3
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (4)/Swamp Stake Shooter (2)	146.5	23.3
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (4)/Swamp Stake Shooter (3)	143.1	17.0
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (4)/Swamp Stake Shooter (4)	143.1	14.3
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (4)/Swamp Stake Shooter (5)	146.5	14.1
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (5)/Swamp Stake Shooter	125.0	40.4
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder (5)/Swamp Stake Shooter (1)	125.0	42.4
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder right/Swamp Stake Shooter	180.9	21.2
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder right/Swamp Stake Shooter (1)	184.3	20.0
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder right/Swamp Stake Shooter (2)	184.3	24.0
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder right/Swamp Stake Shooter (3)	180.9	17.7
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder right/Swamp Stake Shooter (4)	180.9	15.0
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder right/Swamp Stake Shooter (5)	184.3	14.7
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder/Swamp Stake Shooter	103.6	13.4
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder/Swamp Stake Shooter (1)	100.5	12.9
+12.38	Shadow_10.1	Swamp Stake Shooter ×32	Shadow_10	Shadow_10	bot1	Swamp Stake Shooter Folder/Swamp Stake Shooter (2)	106.6	12.7
+12.39	Shadow_03.4	Swamp Muckman ×3	Shadow_03	Shadow_03	right1	Swamp Muckman	-41.4	28.6
+12.39	Shadow_03.4	Swamp Muckman ×3	Shadow_03	Shadow_03	right1	Swamp Muckman (1)	-41.9	36.8
+12.39	Shadow_03.4	Swamp Muckman ×3	Shadow_03	Shadow_03	right1	Swamp Muckman (2)	-41.4	28.5
+12.40	Shadow_03.8	Swamp Trap Wire (1) ×17	Shadow_03	Shadow_03	right1	Swamp Trap Wire (1)	59.2	15.9
+12.41	Shadow_04.1	Swamp Mosquito ×2	Shadow_04	Shadow_04	right2	Swamp Mosquito (3)	-19.8	70.2
+12.41	Shadow_04.1	Swamp Mosquito ×2	Shadow_04	Shadow_04	right2	Swamp Mosquito (4)	-19.8	70.2
+12.42	Shadow_05.2	cage_mid_small_long_sway drop (2), (3)	Shadow_05	Shadow_05	right1	cage_mid_small_long_sway drop (2)	147.3	24.0
+12.42	Shadow_05.2	cage_mid_small_long_sway drop (2), (3)	Shadow_05	Shadow_05	right1	cage_mid_small_long_sway drop (3)	52.0	8.1
+12.43	Shadow_11.1	stake_trap_spikeball_loose Scene	Shadow_11	Shadow_11	right1	stake_trap_spikeball_loose Scene	0.0	0.0
+12.43	Shadow_11.2	stake_trap_spikeball_loose ×5	Shadow_11	Shadow_11	right1	stake_trap_spikeball_loose Scene/stake_trap_spikeball_loose	17.6	102.4
+12.43	Shadow_11.2	stake_trap_spikeball_loose ×5	Shadow_11	Shadow_11	right1	stake_trap_spikeball_loose Scene/stake_trap_spikeball_loose (1)	15.1	103.4
+12.43	Shadow_11.2	stake_trap_spikeball_loose ×5	Shadow_11	Shadow_11	right1	stake_trap_spikeball_loose Scene/stake_trap_spikeball_loose (2)	16.9	105.1
+12.43	Shadow_11.2	stake_trap_spikeball_loose ×5	Shadow_11	Shadow_11	right1	stake_trap_spikeball_loose Scene/stake_trap_spikeball_loose (3)	14.5	106.0
+12.43	Shadow_11.2	stake_trap_spikeball_loose ×5	Shadow_11	Shadow_11	right1	stake_trap_spikeball_loose Scene/stake_trap_spikeball_loose (4)	12.4	104.5
+12.44	Shadow_11.3	Swamp Drifter ×2	Shadow_11	Shadow_11	right1	Swamp Drifter	18.6	53.9
+12.44	Shadow_11.3	Swamp Drifter ×2	Shadow_11	Shadow_11	right1	Swamp Drifter (1)	21.0	56.5
+12.45	Shadow_12.1	Swamp Muckman Tall ×2	Shadow_12	Shadow_12	right1	Swamp Muckman All Control/Swamp Muckman Tall Control/Activation Folder/Swamp Muckman Tall	-49.5	8.8
+12.45	Shadow_12.1	Swamp Muckman Tall ×2	Shadow_12	Shadow_12	right1	Swamp Muckman All Control/Swamp Muckman Tall Control/Activation Folder/Swamp Muckman Tall (1)	-49.5	8.8
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (1)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (2)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (3)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (4)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (5)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (6)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (7)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (8)	-50.0	10.0
+12.46	Shadow_13.2	Dustroach Pollywog ×10	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Pool/Dustroach Pollywog (9)	-50.0	10.0
+12.47	Shadow_13.3	Dustroach Pollywog Spawner ×3	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Spawner	39.9	20.5
+12.47	Shadow_13.3	Dustroach Pollywog Spawner ×3	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Spawner (1)	153.0	44.5
+12.47	Shadow_13.3	Dustroach Pollywog Spawner ×3	Shadow_13	Shadow_13	left1	Dustroach Pollywog Control/Dustroach Pollywog Spawner (2)	130.4	20.5
+12.48	Shadow_15.1	Fake Bench Collapser	Shadow_15	Shadow_15	right2	Fake Bench Collapser	11.6	45.1
+12.49	Shadow_18.1	Boss Summon Crew	Shadow_18	Shadow_18	right1	Battle Scene/Boss Summon Crew	0.0	0.0
+12.50	Shadow_18.2	stake_trap_swing_repeater	Shadow_18	Shadow_18	right1	Battle Scene/stake_trap_swing_repeater	61.3	27.7
+12.50	Shadow_18.4	Wave 3, Wave 5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 3 - Trap Swings	0.0	0.0
+12.50	Shadow_18.4	Wave 3, Wave 5	Shadow_18	Shadow_18	right1	Battle Scene/Wave 5 - Trap Swingsx2	0.0	0.0
+12.51	Shadow_18.3	Wave 1	Shadow_18	Shadow_18	right1	Battle Scene/Wave 1 - also activate bell camlock	0.0	0.0
+12.52	Shadow_18.6	Swamp Shaman	Shadow_18	Shadow_18	right1	Battle Scene/Wave 6 - Boss/Swamp Shaman	68.7	-9.3
+12.52	Shadow_18.7	Swamp Shaman Suck Capture Collider	Shadow_18	Shadow_18	right1	Battle Scene/Wave 6 - Boss/Swamp Shaman/Suck Capture Collider	68.7	-9.3
+12.53	Shadow_18.8	Swamp Shaman Suck Zone Object	Shadow_18	Shadow_18	right1	Battle Scene/Wave 6 - Boss/Swamp Shaman/Suck Zone Object	68.7	-9.5
+12.54	Shadow_18.9	Bellshrine Sequence Swamp	Shadow_18	Shadow_18	right1	Bellshrine Sequence Swamp	62.8	25.5
+12.55	Shadow_20.3	Exhaust Column New ×10	Shadow_20	Shadow_20	bot1	Exhaust Column New	9.1	32.8
+12.55	Shadow_20.5	Exhaust Column Timer	Shadow_20	Shadow_20	bot1	Exhaust Column Timer	132.4	27.8
+12.56	Shadow_23.1	Corpse Rosary Pilgrim New	Shadow_23	Shadow_23	left1	Rosary Pilgrim/Corpse Rosary Pilgrim New(Clone)	33.0	7.6
+12.57	Shadow_24.1	Mapper Master NPC	Shadow_24	Shadow_24	left1	Mapper Scene/Mapper Master NPC	270.9	9.6
+12.58	Shadow_26.1	gloom_lift_destroy	Shadow_26	Shadow_26	left1	gloom_lift_destroy	0.0	0.0
+12.59	Shadow_28.1	Flea Rescue Scared	Shadow_28	Shadow_28	right1	Rosary Thief Control/Flea Rescue Scene/Flea Rescue Scared	30.8	21.7
+12.60	Shadow_Weavehome.1	Auto Slide Gate (1)	Shadow_Weavehome	Shadow_Weavehome	left1	Auto Slide Gate	59.7	56.0
+13.01	City_Lace_cutscene.1	Cinematic Player	City_Lace_cutscene	City_Lace_cutscene		Cinematic Player	0.0	0.0
+13.02	Song_01.1	Song Reed (Enemy Group) ×N	Song_01	Song_01	bot1	Black Thread States/Black Thread World/Black_Thread_Core_Citadel/Enemy Group/Song Reed	43.4	84.8
+13.02	Song_04.2	Song Reed (Song Knight Present)	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Song Knight Control/Song Knight Present/Enemy Group/Song Reed	50.8	9.9
+13.03	Song_01.2	Song Pilgrim 03	Song_01	Song_01	bot1	Black Thread States/Black Thread World/Song Pilgrim 03	81.1	81.1
+13.03	Song_04.1	Song Pilgrim 03 (Song Knight Present)	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Song Knight Control/Song Knight Present/Enemy Group/Song Pilgrim 03	65.9	4.9
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/Act 2/Pilgrim 01 Song	127.3	36.4
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/Act 2/Pilgrim 01 Song (4)	89.9	80.5
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/March Group/Pilgrim 01 Song (2)	81.1	36.6
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/Act 2/Pilgrim 02 Song (1)	84.4	36.7
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/Pilgrim 02 Song (2)	76.0	80.4
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/Act 2/Song Pilgrim 01 (2)	121.2	81.3
+13.04	Song_01.3	Pilgrim 01 Song ×3, Pilgrim 02 Song ×2, Song Pilgrim 01 ×2 (Citadel Woken Scene)	Song_01	Song_01	bot1	Citadel Woken Scene/March Group/Song Pilgrim 01 (3)	77.8	37.4
+13.04	Song_27.10	Song Pilgrim 01 (2)	Song_27	Song_27	top1	Song Knight Control/Song Knight Present/Enemy Group/Song Pilgrim 01 (2)	158.3	5.4
+13.05	Song_01.4	Song Pilgrim 01 (2), (3)	Song_01	Song_01	bot1	Citadel Woken Scene/Act 2/Song Pilgrim 01 (2)	121.2	81.3
+13.05	Song_01.4	Song Pilgrim 01 (2), (3)	Song_01	Song_01	bot1	Citadel Woken Scene/March Group/Song Pilgrim 01 (3)	77.8	37.4
+13.05	Song_13.1	Song Pilgrim 03 (1)	Song_13	Song_13	right1	Song Pilgrim Scene/Song Pilgrim 03 (1)	43.8	6.7
+13.06	Song_01.5	Pilgrim 04 Song (1)	Song_01	Song_01	bot1	Citadel Woken Scene/Pilgrim 04 Song (1)	38.3	55.4
+13.06	Song_27.9	Pilgrim 04 Song	Song_27	Song_27	top1	Song Knight Control/Song Knight Present/Enemy Group/Pilgrim 04 Song	165.4	6.5
+13.07	Song_01.6	Breakable Floor_basic Song_01	Song_01	Song_01	bot1	Breakable Floor_basic Song_01	24.8	34.0
+13.08	Song_01.8	Song Pilgrim 01 (3), Song Pilgrim 03	Song_01	Song_01	bot1	Citadel Woken Scene/March Group/Song Pilgrim 01 (3)	77.8	37.4
+13.09	Song_01.9	Lever Cog ×2 (Pipe Vent Hatch)	Song_01	Song_01	bot1	Pipe Vent Hatch Split/Pipe_Vent_Hatch/Lever Cog	92.8	113.0
+13.10	Song_02.1	Pilgrim 03 Song ×N	Song_02	Song_02	right1	Black Thread States/Black Thread World/Pilgrim 03 Song	157.0	23.3
+13.10	Song_02.1	Pilgrim 03 Song ×N	Song_02	Song_02	right1	Black Thread States/Normal World/Citadel Woken Scene/March Group 2/Pilgrim 03 Song	105.8	19.6
+13.11	Song_02.2	Pilgrim Stomper Song ×N	Song_02	Song_02	right1	Black Thread States/Black Thread World/Pilgrim Stomper Song	118.6	22.0
+13.12	Song_02.4	Clear Out Group	Song_02	Song_02	right1	Black Thread States/Black Thread World/Song Knight Control/Song Knight Present/Enemy Group/Clear Out Group	33.2	12.1
+13.12	Song_25.5	Clear Out Group	Song_25	Song_25	top2	Song Knight Control/Song Knight Present/Enemy Group/Clear Out Group	0.0	0.0
+13.12	Song_27.8	Clear Out Group	Song_27	Song_27	top1	Song Knight Control/Song Knight Present/Enemy Group/Clear Out Group	0.0	0.0
+13.13	Song_02.5	Song Knight BattleEncounter	Song_02	Song_02	right1	Black Thread States/Black Thread World/Song Knight Control/Song Knight Present/Song Knight BattleEncounter	52.2	16.9
+13.13	Song_02.6	Target Cursor	Song_02	Song_02	right1	Black Thread States/Black Thread World/Song Knight Control/Song Knight Present/Song Knight BattleEncounter/Target Cursor	52.2	16.9
+13.14	Song_02.7	Mite Heavy, Mite Heavy (1)	Song_02	Song_02	right1	Black Thread States/Normal World/Mite Heavy	94.1	3.2
+13.14	Song_02.7	Mite Heavy, Mite Heavy (1)	Song_02	Song_02	right1	Mite Heavy (1)	119.4	3.1
+13.14	Song_02.8	Attack Damager ×2 (Mite Heavy)	Song_02	Song_02	right1	Black Thread States/Normal World/Mite Heavy/Attack Damager	94.1	3.2
+13.14	Song_02.8	Attack Damager ×2 (Mite Heavy)	Song_02	Song_02	right1	Mite Heavy (1)/Attack Damager	119.4	3.1
+13.15	Song_03.1	Grindle Chest Thief	Song_03	Song_03	bot1	Chest Scene/Grindle Chest Thief	130.8	5.2
+13.16	Song_03.2	Silk Ration Dropper	Song_03	Song_03	bot1	Song Pilgrim 03/Corpse Song Pilgrim 03(Clone)/Silk Ration Dropper	119.2	4.9
+13.16	Song_03.4	Silk Ration Citadel Large	Song_03	Song_03	bot1	Song Pilgrim 03/Corpse Song Pilgrim 03(Clone)/Silk Ration Dropper/Silk Ration Citadel Large	119.2	4.9
+13.17	Song_03.3	Chunk ×12	Song_03	Song_03	bot1	Song Reed/Corpse Song Reed(Clone)/Chunks/Chunk	58.9	24.5
+13.18	Song_04.3	Wake Scene	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wake Scene	0.0	0.0
+13.19	Song_04.5	Song Handmaiden (Wave 2, Wave 5)	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wave 2/Song Handmaiden	121.4	90.0
+13.19	Song_04.5	Song Handmaiden (Wave 2, Wave 5)	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wave 5/Song Handmaiden	121.4	90.0
+13.20	Song_04.6	Song Handmaiden (Wave 2, Wave 5)	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wave 2/Song Handmaiden	121.4	90.0
+13.20	Song_04.6	Song Handmaiden (Wave 2, Wave 5)	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wave 5/Song Handmaiden	121.4	90.0
+13.21	Song_04.9	Spear	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wave 2/Song Handmaiden/Spear	123.1	91.7
+13.21	Song_04.9	Spear	Song_04	Song_04	bot1	Black Thread States/Normal World/Scene States/Battle Scene/Wave 5/Song Handmaiden/Spear	123.1	91.7
+13.22	Song_04.11	innerworks_trap_bridge	Song_04	Song_04	bot1	innerworks_trap_bridge	104.1	30.5
+13.23	Song_05.1	Lace NPC Citadel Meet	Song_05	Song_05	right4	Black Thread States/Normal World/Lace Scene/Lace NPC Citadel Meet	26.1	4.5
+13.24	Song_07.1	Wave 1	Song_07	Song_07	right1	City Merchant Scene/Scene/Battle Scene/Wave 1	98.3	30.6
+13.24	Song_07.2	City Merchant Meet	Song_07	Song_07	right1	City Merchant Scene/Scene/City Merchant Meet	43.8	5.9
+13.25	Song_07.3	Song Knight Resting NPC	Song_07	Song_07	right1	Song Knight Control/Song Knight Present/Song Knight Resting NPC	46.9	5.8
+13.26	Song_08.2	Grindle Citadel Barrel Meet	Song_08	Song_08	right1	Black Thread States/Normal World/City Merchant Scene/Grindle Citadel Barrel Meet	41.7	6.9
+13.27	Song_08.3	Thief NPC Rummage	Song_08	Song_08	right1	Black Thread States/Normal World/City Merchant Scene/Thief NPC Rummage	44.7	4.4
+13.28	Song_09.1	Citadel Bat ×N	Song_09	Song_09	right1	Black Thread States/Black Thread World/Citadel Bat (1)	18.7	60.4
+13.28	Song_09.1	Citadel Bat ×N	Song_09	Song_09	right1	Black Thread States/Normal World/Citadel Bat	21.3	72.4
+13.28	Song_09.1	Citadel Bat ×N	Song_09	Song_09	right1	Black Thread States/Normal World/Citadel Bat (1)	41.5	14.5
+13.28	Song_09.3	Waker ×3	Song_09	Song_09	right1	Black Thread States/Black Thread World/Citadel Bat (1)/Waker	18.7	60.4
+13.28	Song_09.3	Waker ×3	Song_09	Song_09	right1	Black Thread States/Normal World/Citadel Bat (1)/Waker	41.5	14.5
+13.28	Song_09.3	Waker ×3	Song_09	Song_09	right1	Black Thread States/Normal World/Citadel Bat/Waker	21.3	72.4
+13.29	Song_09b.2	Gourmand Servant	Song_09b	Song_09b	top1	Gourmand/Great Gourmand Scene/Gourmand Servant	109.6	132.8
+13.30	Song_09b.4	pale_oil_holder, Generic Pickup	Song_09b	Song_09b	top1	Gourmand/pale_oil_holder	113.6	133.2
+13.30	Song_09b.4	pale_oil_holder, Generic Pickup	Song_09b	Song_09b	top1	Gourmand/pale_oil_holder/Generic Pickup	113.6	133.2
+13.31	Song_10.2	Chain Platform Breaker, Vine	Song_10	Song_10	left1	Plat Break Scene/Chain Platform Breaker	13.9	56.0
+13.31	Song_10.2	Chain Platform Breaker, Vine	Song_10	Song_10	left1	Plat Break Scene/Chain Platform Breaker/Vine	13.9	56.0
+13.31	Song_10.4	Collapser Small	Song_10	Song_10	left1	Plat Break Scene/Collapser Small	11.4	26.6
+13.32	Song_10.5	Sherma Citadel Spa NPC	Song_10	Song_10	left1	Sherma Citadel Spa NPC	88.0	50.9
+13.33	Song_10.8	Shower Lever ×2	Song_10	Song_10	left1	Shower System (1)/Shower Lever 2	28.4	55.1
+13.33	Song_10.8	Shower Lever ×2	Song_10	Song_10	left1	Shower System/Shower Lever	28.4	63.9
+13.34	Song_10.10	Steam Column ×6, Steam Column Timer	Song_10	Song_10	left1	Steam Column Parent/Steam Column	33.0	31.8
+13.34	Song_10.10	Steam Column ×6, Steam Column Timer	Song_10	Song_10	left1	Steam Column Parent/Steam Column (1)	40.9	1.8
+13.34	Song_10.10	Steam Column ×6, Steam Column Timer	Song_10	Song_10	left1	Steam Column Parent/Steam Column (2)	49.1	31.8
+13.34	Song_10.10	Steam Column ×6, Steam Column Timer	Song_10	Song_10	left1	Steam Column Parent/Steam Column (3)	64.8	8.7
+13.34	Song_10.10	Steam Column ×6, Steam Column Timer	Song_10	Song_10	left1	Steam Column Parent/Steam Column (4)	91.1	40.8
+13.34	Song_10.10	Steam Column ×6, Steam Column Timer	Song_10	Song_10	left1	Steam Column Timer	40.3	17.6
+13.34	Song_18.1	steam_vent (1), (2)	Song_18	Song_18	left1	steam_vent (1)	40.5	33.4
+13.34	Song_18.1	steam_vent (1), (2)	Song_18	Song_18	left1	steam_vent (2)	87.5	35.1
+13.35	Song_11.1	Plug_Gate	Song_11	Song_11	left1	Plug_Gate	58.7	181.0
+13.36	Song_11.2	propeller understore propeller ×3	Song_11	Song_11	left1	propeller understore propeller	43.0	84.3
+13.36	Song_11.3	Control Lever ×3	Song_11	Song_11	left1	propeller understore propeller/lever/Control Lever	43.0	86.3
+13.37	Song_11.4	metronome_plat ×33	Song_11	Song_11	left1	metronome_plat (11)	21.6	164.0
+13.38	Song_14.1	Flea Rescue CitadelCage	Song_14	Song_14	left1	Flea Rescue CitadelCage	61.6	10.0
+13.39	Song_15.1	Song Pilgrim Scene	Song_15	Song_15	right1	Song Pilgrim Scene	0.0	0.0
+13.40	Song_17.1	March Group Control	Song_17	Song_17	right1	March Group Control	0.0	0.0
+13.40	Song_27.7	March Groups	Song_27	Song_27	top1	Song Knight Control/Song Knight Absent/March Groups	7.0	0.0
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat (2)/Arm	31.3	25.1
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat (3)/Arm	48.7	16.5
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat (4)/Arm	31.3	43.1
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat (5)/Arm	48.7	51.8
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat (6)/Arm	31.3	72.7
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat (7)/Arm	48.7	77.5
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat L (1)/Arm	31.3	57.7
+13.41	Song_19_entrance.1	Scales Plat Arm ×4	Song_19_entrance	Song_19_entrance	left1	Scales Plat L (2)/Arm	48.7	34.1
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (2)/Arm/Plat L	24.6	24.3
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (2)/Arm/Plat R	37.8	24.3
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (3)/Arm/Plat L	42.1	15.7
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (3)/Arm/Plat R	55.2	15.7
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (4)/Arm/Plat L	24.6	42.3
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (4)/Arm/Plat R	37.8	42.3
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (5)/Arm/Plat L	43.1	51.0
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (5)/Arm/Plat R	55.2	50.9
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (6)/Arm/Plat L	24.7	71.9
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (6)/Arm/Plat R	37.8	71.8
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (7)/Arm/Plat L	43.1	76.7
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat (7)/Arm/Plat R	55.2	76.7
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat L (1)/Arm/Plat L	24.1	56.9
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat L (1)/Arm/Plat R	37.8	57.0
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat L (2)/Arm/Plat L	42.5	33.3
+13.41	Song_19_entrance.2	Plat L, Plat R ×16	Song_19_entrance	Song_19_entrance	left1	Scales Plat L (2)/Arm/Plat R	57.9	33.3
+13.42	Song_19_entrance.3	Song_lever_side	Song_19_entrance	Song_19_entrance	left1	Song_lever_side	-27.0	152.0
+13.43	Song_20.1	right_cutsceneEntry	Song_20	Song_20	left1	right_cutsceneEntry	49.0	12.5
+13.44	Song_20b.1	Dial Door Bridge	Song_20b	Song_20b	top1	Dial Door Bridge	25.7	190.3
+13.45	Song_25.1	Weakness Scene Act3 Final	Song_25	Song_25	top2	Black Thread States/Black Thread World/Weakness Scene Act3 Final	0.0	0.0
+13.45	Song_Enclave.14	door_act3_wakeUp	Song_Enclave	Song_Enclave	left2	door_act3_wakeUp	56.4	6.8
+13.45	Song_Tower_Destroyed.1	Act3 Intro Cutscene	Song_Tower_Destroyed	Song_Tower_Destroyed	bot1	Act3 Intro Cutscene	0.0	0.0
+13.46	Song_25.2	Hatch ×2	Song_25	Song_25	top2	Black Thread States/Black Thread World/Weakness Scene Act3 Final/Hatch	29.0	22.3
+13.47	Song_25.4	Song Reed Grand ×5	Song_25	Song_25	top2	Black Thread States/Normal World/Song Reed Grand (2)	40.1	7.7
+13.47	Song_25.4	Song Reed Grand ×5	Song_25	Song_25	top2	Song Knight Control/Song Knight Absent/Song Reed Grand	197.8	7.7
+13.47	Song_25.4	Song Reed Grand ×5	Song_25	Song_25	top2	Song Knight Control/Song Knight Absent/Song Reed Grand (1)	143.8	7.7
+13.47	Song_25.6	Song Reed Grand SK	Song_25	Song_25	top2	Song Knight Control/Song Knight Present/Enemy Group/Song Reed Grand SK	172.8	7.7
+13.48	Song_26.1	Music Box Sequence - EDITED ×3	Song_26	Song_26	right1	_Props/Music Box Sequence - EDITED	-32.0	0.6
+13.49	Song_27.2	terrain collider (puzzle_scaff_plat) ×10	Song_27	Song_27	top1	Black Thread States Thread Only Variant/Normal World/Group (6)/puzzle_scaff_plat (1)/terrain collider	109.8	8.4
+13.49	Song_27.2	terrain collider (puzzle_scaff_plat) ×10	Song_27	Song_27	top1	Group (4)/puzzle_scaff_plat (1)/terrain collider	84.8	9.5
+13.49	Song_27.2	terrain collider (puzzle_scaff_plat) ×10	Song_27	Song_27	top1	Group (7)/puzzle_scaff_plat (1)/terrain collider	131.8	8.4
+13.49	Song_27.2	terrain collider (puzzle_scaff_plat) ×10	Song_27	Song_27	top1	Group/puzzle_scaff_plat (1)/terrain collider	101.4	2.9
+13.50	Song_27.4	Song Automaton Fly ×3	Song_27	Song_27	top1	Song Automaton Fly	95.6	18.3
+13.50	Song_27.4	Song Automaton Fly ×3	Song_27	Song_27	top1	Song Automaton Fly (1)	115.5	6.0
+13.50	Song_27.4	Song Automaton Fly ×3	Song_27	Song_27	top1	Song Automaton Fly (2)	124.4	5.5
+13.51	Song_27.5	Song Automaton Fly ×3	Song_27	Song_27	top1	Song Automaton Fly	95.6	18.3
+13.51	Song_27.5	Song Automaton Fly ×3	Song_27	Song_27	top1	Song Automaton Fly (1)	115.5	6.0
+13.51	Song_27.5	Song Automaton Fly ×3	Song_27	Song_27	top1	Song Automaton Fly (2)	124.4	5.5
+13.52	Song_28.1	Toll_machine_silk_ration	Song_28	Song_28	right1	Toll_machine (1)/Art/Toll_machine_silk_ration	12.8	7.6
+13.53	Song_Enclave.2	City Merchant Enclave ×2	Song_Enclave	Song_Enclave	left2	Black Thread States/Black Thread World/City Merchant Enclave	101.5	7.6
+13.53	Song_Enclave.2	City Merchant Enclave ×2	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 1/City Merchant Enclave	79.0	8.1
+13.54	Song_Enclave.3	Seen Range ×2	Song_Enclave	Song_Enclave	left2	Black Thread States/Black Thread World/City Merchant Enclave/Seen Range	101.5	7.6
+13.54	Song_Enclave.3	Seen Range ×2	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 1/City Merchant Enclave/Seen Range	79.0	8.1
+13.55	Song_Enclave.5	Sherma Caretaker	Song_Enclave	Song_Enclave	left2	Black Thread States/Black Thread World/Enclave Act 3/Sherma Caretaker	60.1	7.5
+13.55	Song_Enclave.13	Sherma Enclave NPC	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 2/Sherma Enclave NPC	54.8	7.2
+13.56	Song_Enclave.7	door1	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/door1	65.8	6.6
+13.56	Song_Enclave.9	Enclave Caretaker FirstMeet	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/Meet Caretaker/Enclave Caretaker FirstMeet	61.0	7.1
+13.57	Song_Enclave.8	Enclave States	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States	0.0	0.0
+13.57	Song_Enclave.12	Enclave Simple NPC Tall, Short Horned	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 1/Enclave Simple NPC Tall	45.8	7.6
+13.57	Song_Enclave.12	Enclave Simple NPC Tall, Short Horned	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 2/Enclave Simple NPC Short Horned	25.3	7.2
+13.58	Song_Enclave.11	Enclave Caretaker (Level 1)	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 1/Enclave Caretaker	59.9	7.6
+13.59	Song_Enclave.16	Enclave Simple NPC Tall, Pilgrim Small, Short Horned ×5	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Enclave States/States/Level 1/Enclave Simple NPC Tall	45.8	7.6
+13.60	Song_Enclave.17	Bell Shrine Silk	Song_Enclave	Song_Enclave	left2	Black Thread States/Normal World/Bell Shrine Silk	56.9	31.9
+13.61	Song_Tower_01.3	Lace Boss2 New	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New	59.2	100.5
+13.61	Song_Tower_01.4	Lace Boss2 New	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New	59.2	100.5
+13.62	Song_Tower_01.5	Cross Slash, lace collider	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New/Cross Slash	51.1	104.1
+13.62	Song_Tower_01.5	Cross Slash, lace collider	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New/Cross Slash Repeat - NOT USED	51.1	104.1
+13.62	Song_Tower_01.5	Cross Slash, lace collider	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New/Cross Slash Repeat - NOT USED/lace collider	50.7	104.2
+13.63	Song_Tower_01.6	Corpse Lace2(Clone), NPC	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New/Corpse Lace2(Clone)	59.2	100.7
+13.63	Song_Tower_01.6	Corpse Lace2(Clone), NPC	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Boss2 New/Corpse Lace2(Clone)/NPC	59.2	100.7
+13.64	Song_Tower_01.7	Lace Return Corpse	Song_Tower_01	Song_Tower_01	right1	Boss Scene/Lace Return Corpse	0.0	0.0
+13.65	Song_Tower_01.9	door_cutsceneEndLaceTower	Song_Tower_01	Song_Tower_01	right1	door_cutsceneEndLaceTower	49.3	100.0
+13.66	Song_Tower_01.11	song_tower_right_gate	Song_Tower_01	Song_Tower_01	right1	State Control/song_tower_right_gate	80.4	100.5

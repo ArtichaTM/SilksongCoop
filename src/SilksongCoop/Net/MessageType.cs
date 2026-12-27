@@ -73,6 +73,11 @@ internal enum MessageType : byte
     CorpseLoot,
     PodSequenceStep,
     DialDoorRotated,
+    CrestUnlocked,
+    TickerTick,
+    SequenceCompleted,
+    MemoryOrbCollected,
+    SilkRationBought,
 }
 
 /// <summary>First byte after the magic: how the rest of the datagram is framed.</summary>

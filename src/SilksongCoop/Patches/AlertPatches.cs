@@ -24,6 +24,7 @@ internal static class AlertPatches
     private const float RangeScanCooldown = 1f;
 
     private static readonly Dictionary<int, bool> EnemyRanges = [];
+    private static readonly Dictionary<int, bool> HoldOpenTriggers = [];
     private static readonly Dictionary<int, float> Trusted = [];
     private static readonly Dictionary<ActivationRange, RangeState> ActivationStates = [];
     private static float _lastRangeScan = -RangeScanCooldown;
@@ -138,7 +139,38 @@ internal static class AlertPatches
     public static void ClearActivationRanges()
     {
         ActivationStates.Clear();
+        HoldOpenTriggers.Clear();
         _lastRangeScan = -RangeScanCooldown;
+    }
+
+    /// <summary>
+    /// Hold-open triggers on trap bridges, trapdoors and temp gates (6.10, 6.22, 6.30, 13.22) also sense
+    /// the remote partner so bridges and doors stay open while the partner crosses.
+    /// </summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(TrackTriggerObjects), nameof(TrackTriggerObjects.IsInside), MethodType.Getter)]
+    private static void HoldOpenInside(TrackTriggerObjects __instance, ref bool __result)
+    {
+        if (!__result && Partner is { } partner && IsHoldOpenTrigger(__instance))
+        {
+            __result = Overlaps(__instance, partner.position);
+        }
+    }
+
+    private static bool IsHoldOpenTrigger(TrackTriggerObjects trigger)
+    {
+        int id = trigger.GetInstanceID();
+        if (!HoldOpenTriggers.TryGetValue(id, out bool holdOpen))
+        {
+            holdOpen = (trigger.GetComponentInParent<TrapBridge>(true) is { } bridge
+                    && bridge.insideTracker == trigger)
+                || (trigger.GetComponentInParent<Trapdoor>(true) is { } door
+                    && door.cannotCloseTrigger == trigger)
+                || (trigger.GetComponentInParent<TempGate>(true) is { } gate
+                    && gate.keepOpenRange == trigger);
+            HoldOpenTriggers[id] = holdOpen;
+        }
+        return holdOpen;
     }
 
     /// <summary>
