@@ -24,6 +24,13 @@ internal static class WaitPoints
         ("Bell Beast DefeatedCentipede NPC", "Control", "Idle R", "INTERACT"),
         ("Bell Beast DefeatedCentipede NPC", "Control", "Turn L", "INTERACT"),
         ("Bell Beast DefeatedCentipede NPC", "Control", "Turn R", "INTERACT"),
+        ("Boss Scene", "Control", "Meet Ready", "ENTER"),
+        ("Boss Scene", "Control", "Remeet Ready", "ENTER"),
+        ("Bone Flyer Giant", "Control", "Rematch Ready", "BATTLE START"),
+        ("Vampire Gnat Boss Scene", "Control", "Idle", "ENTER"),
+        ("Vampire Gnat Scene", "Control", "Idle", "ENTER"),
+        ("Boss Scene", "Battle Control", "Idle", "ENTER"),
+        ("Boss Scene", "Battle Control", "Start Tension", "ENTER"),
     ];
 
     public static bool Waits(string objectName, string fsm, string state, string fsmEvent) =>

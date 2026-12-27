@@ -24,7 +24,7 @@ internal static class HitResponsePatches
     }
 }
 
-/// <summary>Caches, cocoons, spinners, swinging bodies (2.22, 2.44, 4.23): hits go to the partner.</summary>
+/// <summary>Caches, cocoons, spinners, swinging bodies, plants, holders: hits go to the partner.</summary>
 [HarmonyPatch]
 internal static class ResponderHitPatches
 {
@@ -34,6 +34,8 @@ internal static class ResponderHitPatches
         yield return AccessTools.Method(typeof(HealthCocoon), nameof(HealthCocoon.Hit));
         yield return AccessTools.Method(typeof(ThreadSpinner), nameof(ThreadSpinner.Hit));
         yield return AccessTools.Method(typeof(HitRigidbody2D), nameof(HitRigidbody2D.Hit));
+        yield return AccessTools.Method(typeof(SilkcatcherPlant), nameof(SilkcatcherPlant.Hit));
+        yield return AccessTools.Method(typeof(BreakableHolder), nameof(BreakableHolder.Hit));
     }
 
     private static void Postfix(
@@ -99,6 +101,51 @@ internal static class SpinnerSilkPatches
         }
         __result = Enumerable.Empty<object>().GetEnumerator();
         return false;
+    }
+}
+
+/// <summary>A replayed plant hit gives no silk or shake, yet marks it destroyed (7.025).</summary>
+[HarmonyPatch(typeof(SilkcatcherPlant), "Destroy")]
+internal static class PlantSilkPatches
+{
+    private static void Prefix(ref bool giveSilk, out bool __state)
+    {
+        __state = giveSilk;
+        if (HitResponseSync.Applying)
+        {
+            giveSilk = false;
+        }
+    }
+
+    private static void Postfix(SilkcatcherPlant __instance, bool __state)
+    {
+        if (HitResponseSync.Applying && __state)
+        {
+            __instance.destroyed = true;
+        }
+    }
+}
+
+/// <summary>A replayed hit (silk grub cocoon) gives silk only to the hitter.</summary>
+[HarmonyPatch(typeof(HeroController), nameof(HeroController.SilkGain), [])]
+internal static class ReplaySilkGainPatches
+{
+    private static bool Prefix() => !HitResponseSync.Applying;
+}
+
+/// <summary>A broken silk grub cocoon breaks the partner's copy even after earlier hits.</summary>
+[HarmonyPatch(typeof(SilkGrubCocoon), nameof(SilkGrubCocoon.WasHit))]
+internal static class SilkCocoonPatches
+{
+    private static void Prefix(SilkGrubCocoon __instance, out bool __state) => __state = __instance.isBroken;
+
+    private static void Postfix(SilkGrubCocoon __instance, bool __state)
+    {
+        bool broke = !__state && __instance.isBroken && !HitResponseSync.Applying;
+        if (broke && Coop.Current is { InCoop: true } coop)
+        {
+            coop.HitResponses.OnLocalCocoonBreak(__instance);
+        }
     }
 }
 

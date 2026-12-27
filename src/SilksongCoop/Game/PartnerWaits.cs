@@ -266,11 +266,19 @@ internal sealed class PartnerWaits : Module
                 send.Fsm.Event(send.eventTarget, GatesClose);
                 break;
             case CallMethodProper call when call.Fsm.GetOwnerDefaultTarget(call.gameObject) is { } go:
-                if (go.TryGetComponent(out BattleScene battle))
-                {
-                    battle.LockInBattle();
-                }
+                LockBattle(go);
                 break;
+            case SendMessage send when send.Fsm.GetOwnerDefaultTarget(send.gameObject) is { } go:
+                LockBattle(go);
+                break;
+        }
+    }
+
+    private static void LockBattle(GameObject target)
+    {
+        if (target.TryGetComponent(out BattleScene battle))
+        {
+            battle.LockInBattle();
         }
     }
 
@@ -283,15 +291,26 @@ internal sealed class PartnerWaits : Module
         {
             SendEventByName send => send.sendEvent?.Value == GatesClose,
             CallMethodProper call => StartsBattle(call.behaviour.Value, call.methodName.Value),
+            SendMessage send => StartsBattle(send),
             _ => false,
         };
     }
 
-    private static bool StartsBattle(string behaviour, string method)
+    private static bool StartsBattle(string behaviour, string method) =>
+        IsBattleStart(method) && behaviour == nameof(BattleScene);
+
+    private static bool StartsBattle(SendMessage send)
     {
-        bool starts = method is nameof(BattleScene.StartBattle) or nameof(BattleScene.LockInBattle);
-        return starts && behaviour == nameof(BattleScene);
+        if (!IsBattleStart(send.functionCall?.FunctionName))
+        {
+            return false;
+        }
+        GameObject? target = send.Fsm.GetOwnerDefaultTarget(send.gameObject);
+        return target && target!.TryGetComponent<BattleScene>(out _);
     }
+
+    private static bool IsBattleStart(string? method) =>
+        method is nameof(BattleScene.StartBattle) or nameof(BattleScene.LockInBattle);
 
     private static FsmStateAction[] ActionsOf(FsmState state)
     {

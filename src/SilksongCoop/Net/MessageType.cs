@@ -64,6 +64,10 @@ internal enum MessageType : byte
     BeastSing,
     PustuleExtracted,
     BouncePodHit,
+    ReceptacleUnlocked,
+    SilkCocoonBroken,
+    LiftMove,
+    PropellerHit,
 }
 
 /// <summary>First byte after the magic: how the rest of the datagram is framed.</summary>

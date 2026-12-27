@@ -17,7 +17,8 @@ namespace SilksongCoop.Game;
 /// Swinging bodies (hanging sacks, chains) get the same push, so a pogo target hangs where both see it.
 /// An extracted lifeblood pustule (5.32) withers its vines in both games; its lifeblood stays the taker's.
 /// A bounce pod's bounce or side hit plays its animation and recoil on the partner's copy, but not its short
-/// inert time, which would stop the partner's own pogo.
+/// inert time, which would stop the partner's own pogo. A silkcatcher plant (7.025) breaks and saves as
+/// harvested in both games, while its silk goes to the hitter only.
 /// </summary>
 internal sealed class HitResponseSync : Module
 {
@@ -25,6 +26,12 @@ internal sealed class HitResponseSync : Module
     private const string GeoRockFsm = "Geo Rock";
     private const string HitsVar = "Hits";
     private const string DirectionVar = "Attack Direction";
+    private const string ControlLever = "Control Lever";
+    private const string DetectHitFsm = "Detect Hit";
+    private const string SendState = "Send";
+    private const string MagnitudeVar = "Magnitude Multiplier";
+
+    private static readonly string[] ActiveLeverStates = ["Idle", "Range Check", SendState];
 
     /// <summary>Every hit a geo rock takes enters one of these: they count hits down and fling geo.</summary>
     private static readonly string[] GeoRockHits = ["Hit", "Heavy Break"];
@@ -33,7 +40,7 @@ internal sealed class HitResponseSync : Module
     private static readonly Type[] Kinds =
     [
         typeof(HitResponse), typeof(RosaryCache), typeof(HealthCocoon), typeof(ThreadSpinner),
-        typeof(HitRigidbody2D),
+        typeof(HitRigidbody2D), typeof(SilkcatcherPlant), typeof(BreakableHolder),
     ];
 
     private readonly Dictionary<(int Id, byte Kind), MonoBehaviour> _targets = [];
@@ -51,6 +58,8 @@ internal sealed class HitResponseSync : Module
         session.On(MessageType.GeoRockHit, OnPartnerGeoRockHit);
         session.On(MessageType.PustuleExtracted, OnPartnerExtract);
         session.On(MessageType.BouncePodHit, OnPartnerPodHit);
+        session.On(MessageType.SilkCocoonBroken, OnPartnerCocoonBreak);
+        session.On(MessageType.PropellerHit, OnPartnerPropellerHit);
     }
 
     public override void Dispose() => Coop.Rooms.Entered -= OnEntered;
@@ -64,10 +73,13 @@ internal sealed class HitResponseSync : Module
         }
         int id = EnemySync.IdOf(target.gameObject);
         byte kind = KindOf(target);
+        AttackTypes attack = target is SilkcatcherPlant && hit.IsNailDamage
+            ? AttackTypes.Nail
+            : hit.AttackType;
         Session?.Send(MessageType.ObjectHit, w => w
             .Int(id)
             .Byte(kind)
-            .Int((int)hit.AttackType)
+            .Int((int)attack)
             .Int((int)hit.SpecialType)
             .Int((int)hit.HitEffectsType)
             .Float(hit.Direction)
@@ -80,15 +92,27 @@ internal sealed class HitResponseSync : Module
     public void OnSwitch(Fsm fsm, FsmState toState)
     {
         GameObject go = fsm.GameObject;
-        bool hit = fsm.Name == GeoRockFsm && GeoRockHits.Contains(toState.Name);
-        if (Applying || !hit || !go || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(go.scene))
+        if (Applying || !go || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(go.scene))
         {
             return;
         }
         int room = Coop.Rooms.CurrentHash;
         int id = EnemySync.IdOf(go);
-        float direction = fsm.Variables.GetFsmFloat(DirectionVar).Value;
-        Session?.Send(MessageType.GeoRockHit, w => w.Int(room).Int(id).String(toState.Name).Float(direction));
+        if (fsm.Name == GeoRockFsm && GeoRockHits.Contains(toState.Name))
+        {
+            float direction = fsm.Variables.GetFsmFloat(DirectionVar).Value;
+            Session?.Send(MessageType.GeoRockHit, w => w
+                .Int(room)
+                .Int(id)
+                .String(toState.Name)
+                .Float(direction));
+        }
+        else if (fsm.Name == DetectHitFsm && go.name == ControlLever && toState.Name == SendState)
+        {
+            float raw = fsm.Variables.FindFsmFloat(MagnitudeVar)?.Value ?? 1f;
+            float magnitude = Mathf.Clamp(raw, 1f, 2f);
+            Session?.Send(MessageType.PropellerHit, w => w.Int(room).Int(id).Float(magnitude));
+        }
     }
 
     /// <summary>The local hero extracted this pustule: it broke for good.</summary>
@@ -114,6 +138,18 @@ internal sealed class HitResponseSync : Module
         int room = Coop.Rooms.CurrentHash;
         int id = EnemySync.IdOf(pod.gameObject);
         Session?.Send(MessageType.BouncePodHit, w => w.Int(room).Int(id).Bool(bounce).Float(push));
+    }
+
+    /// <summary>The local hero broke a silk grub cocoon; break the partner's copy too.</summary>
+    public void OnLocalCocoonBreak(SilkGrubCocoon cocoon)
+    {
+        if (Applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(cocoon.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(cocoon.gameObject);
+        Session?.Send(MessageType.SilkCocoonBroken, w => w.Int(room).Int(id));
     }
 
     private bool Synced(MonoBehaviour target)
@@ -166,11 +202,20 @@ internal sealed class HitResponseSync : Module
         {
             return;
         }
+        if (target is SilkcatcherPlant { destroyed: true })
+        {
+            return;
+        }
         Transform? partner = Coop.Heroes.PartnerTransform;
         hit.Source = partner ? partner!.gameObject : hero.gameObject;
         Applying = true;
         try
         {
+            if (target is BreakableHolder holder)
+            {
+                // Simultaneous hits from both players must both count on the holder's hit counter.
+                holder.lastHitTime = 0;
+            }
             target.Hit(hit);
         }
         finally
@@ -250,6 +295,57 @@ internal sealed class HitResponseSync : Module
             Vector2 velocity = bounce ? pod.bounceReactVelocity : pod.hitReactVelocity;
             velocity.x *= push;
             pod.bounceReactBody.linearVelocity = velocity;
+        }
+    }
+
+    private void OnPartnerCocoonBreak(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        SilkGrubCocoon? cocoon = UnityEngine.Object
+            .FindObjectsByType<SilkGrubCocoon>(FindObjectsSortMode.None)
+            .FirstOrDefault(found => !found.isBroken && EnemySync.IdOf(found.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || cocoon is null)
+        {
+            return;
+        }
+        Applying = true;
+        try
+        {
+            cocoon.hitsLeft = 1;
+            cocoon.WasHit();
+        }
+        finally
+        {
+            Applying = false;
+        }
+    }
+
+    private void OnPartnerPropellerHit(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        float magnitude = reader.Float();
+        PlayMakerFSM? lever = UnityEngine.Object.FindObjectsByType<PlayMakerFSM>(FindObjectsSortMode.None)
+            .FirstOrDefault(fsm => fsm.FsmName == DetectHitFsm && fsm.name == ControlLever
+                && EnemySync.IdOf(fsm.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || lever is null
+            || !ActiveLeverStates.Contains(lever.ActiveStateName))
+        {
+            return;
+        }
+        if (lever.FsmVariables.FindFsmFloat(MagnitudeVar) is { } variable)
+        {
+            variable.Value = magnitude;
+        }
+        Applying = true;
+        try
+        {
+            lever.SetState(SendState);
+        }
+        finally
+        {
+            Applying = false;
         }
     }
 

@@ -1,23 +1,27 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SilksongCoop.Net;
 using UnityEngine;
 
 namespace SilksongCoop.Game;
 
 /// <summary>
-/// Pressure plates and the carriage they drive (Bone_11b, Bone_16), 1.5 a: both only feel the local hero.
-/// A plate pressed in either game drops in the partner's too, and a carriage button the partner stands on
-/// counts as pressed in both games, so each game's carriage gets the same input.
+/// Pressure plates, carriages (<c>ManualLift</c>) and multi-stop lifts (<c>LiftControl</c>): plates and
+/// inside triggers only feel the local hero. A plate pressed in either game drops in the partner's too, a
+/// carriage button counts while either player stands on it, and a lift's stop and unlock stay matched
+/// without hijacking the partner's camera.
 /// </summary>
 internal sealed class PlateSync : Module
 {
     private const float ReindexCooldown = 1f;
 
     private readonly Dictionary<int, PressurePlateBase> _plates = [];
+    private readonly Dictionary<int, LiftControl> _lifts = [];
     private readonly HashSet<int> _remoteDrops = [];
     private readonly List<Carriage> _carriages = [];
     private float _lastIndex = -ReindexCooldown;
+    private bool _applyingLift;
 
     public PlateSync(Coop coop)
         : base(coop) => coop.Rooms.Entered += OnEntered;
@@ -26,6 +30,7 @@ internal sealed class PlateSync : Module
     {
         session.On(MessageType.PlatePressed, OnPlatePressed);
         session.On(MessageType.LiftButton, OnLiftButton);
+        session.On(MessageType.LiftMove, OnLiftMove);
     }
 
     public override void Update()
@@ -53,6 +58,51 @@ internal sealed class PlateSync : Module
         Session?.Send(MessageType.PlatePressed, w => w.Int(Coop.Rooms.CurrentHash).Int(id));
     }
 
+    public void OnLocalLiftMove(LiftControl lift, int stopIndex, bool fromCallPlate)
+    {
+        if (_applyingLift || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(lift.gameObject.scene))
+        {
+            return;
+        }
+        SendLifts(true, [(EnemySync.IdOf(lift.gameObject), lift.isUnlocked, stopIndex, fromCallPlate)]);
+    }
+
+    public void OnLocalLiftUnlock(LiftControl lift)
+    {
+        if (_applyingLift || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(lift.gameObject.scene))
+        {
+            return;
+        }
+        SendLifts(true, [(EnemySync.IdOf(lift.gameObject), true, lift.currentStop, false)]);
+    }
+
+    /// <summary>Called by the game that was in the room first when the partner arrives.</summary>
+    public void SendSnapshot()
+    {
+        Reindex(force: true);
+        List<(int Id, bool Unlocked, int Stop, bool FromCall)> lifts = _lifts
+            .Where(pair => pair.Value)
+            .Select(pair => (pair.Key, pair.Value.isUnlocked, pair.Value.currentStop, false))
+            .ToList();
+        if (lifts.Count > 0)
+        {
+            SendLifts(false, lifts);
+        }
+    }
+
+    private void SendLifts(bool live, List<(int Id, bool Unlocked, int Stop, bool FromCall)> lifts)
+    {
+        int room = Coop.Rooms.CurrentHash;
+        Session?.Send(MessageType.LiftMove, w =>
+        {
+            w.Int(room).Bool(live).Int(lifts.Count);
+            foreach ((int id, bool unlocked, int stop, bool fromCall) in lifts)
+            {
+                w.Int(id).Bool(unlocked).Int(stop).Bool(fromCall);
+            }
+        });
+    }
+
     private void OnPlatePressed(PacketReader reader)
     {
         bool forThisRoom = reader.Int() == Coop.Rooms.CurrentHash;
@@ -77,9 +127,68 @@ internal sealed class PlateSync : Module
         }
     }
 
+    private void OnLiftMove(PacketReader reader)
+    {
+        bool forThisRoom = reader.Int() == Coop.Rooms.CurrentHash;
+        bool live = reader.Bool();
+        int count = reader.Int();
+        for (int i = 0; i < count; i++)
+        {
+            int id = reader.Int();
+            bool unlocked = reader.Bool();
+            int stop = reader.Int();
+            bool fromCall = reader.Bool();
+            if (forThisRoom && FindLift(id) is { } lift)
+            {
+                ApplyLift(lift, live, unlocked, stop, fromCall);
+            }
+        }
+    }
+
+    private void ApplyLift(LiftControl lift, bool live, bool unlocked, int stop, bool fromCall)
+    {
+        _applyingLift = true;
+        try
+        {
+            bool validStop = lift.stops is not null && stop >= 0 && stop < lift.stops.Length;
+            if (!live)
+            {
+                if (unlocked && !lift.isUnlocked)
+                {
+                    lift.SetUnlocked(true);
+                }
+                if (validStop && lift.currentStop != stop)
+                {
+                    lift.StopMoving();
+                    lift.overridingDefaultStop = false;
+                    lift.currentStop = stop;
+                    lift.SetInitialPos();
+                }
+                return;
+            }
+            if (unlocked && !lift.isUnlocked)
+            {
+                lift.Unlock();
+            }
+            if (validStop && lift.currentStop != stop)
+            {
+                if (fromCall && lift.stops![stop].CallTeleportPoint.IsEnabled)
+                {
+                    lift.transform.SetPositionY(lift.stops[stop].CallTeleportPoint.Value);
+                }
+                lift.MoveToStop(stop, isControllingCamera: false);
+            }
+        }
+        finally
+        {
+            _applyingLift = false;
+        }
+    }
+
     private void OnEntered(string scene)
     {
         _plates.Clear();
+        _lifts.Clear();
         _remoteDrops.Clear();
         _lastIndex = -ReindexCooldown;
         Unhook();
@@ -113,15 +222,25 @@ internal sealed class PlateSync : Module
     {
         if (!_plates.TryGetValue(id, out PressurePlateBase? plate) || !plate)
         {
-            Reindex();
+            Reindex(force: false);
             _plates.TryGetValue(id, out plate);
         }
         return plate ? plate : null;
     }
 
-    private void Reindex()
+    private LiftControl? FindLift(int id)
     {
-        if (Time.unscaledTime - _lastIndex < ReindexCooldown || Coop.Rooms.Current is null)
+        if (!_lifts.TryGetValue(id, out LiftControl? lift) || !lift)
+        {
+            Reindex(force: false);
+            _lifts.TryGetValue(id, out lift);
+        }
+        return lift ? lift : null;
+    }
+
+    private void Reindex(bool force)
+    {
+        if ((!force && Time.unscaledTime - _lastIndex < ReindexCooldown) || Coop.Rooms.Current is null)
         {
             return;
         }
@@ -132,6 +251,14 @@ internal sealed class PlateSync : Module
             if (Coop.Rooms.Holds(plate.gameObject.scene))
             {
                 _plates[EnemySync.IdOf(plate.gameObject)] = plate;
+            }
+        }
+        var lifts = UnityEngine.Object.FindObjectsByType<LiftControl>(FindObjectsSortMode.None);
+        foreach (LiftControl lift in lifts)
+        {
+            if (Coop.Rooms.Holds(lift.gameObject.scene))
+            {
+                _lifts[EnemySync.IdOf(lift.gameObject)] = lift;
             }
         }
     }

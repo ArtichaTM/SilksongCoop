@@ -7,13 +7,18 @@ namespace SilksongCoop.Rules;
 internal readonly record struct FsmLink(string Event, string To);
 
 /// <summary>
-/// An FSM with "Break" and "Reform" states: a platform that crumbles when touched and builds itself back.
-/// A break starts when the FSM leaves a resting state for a trigger: Break, or the antic finishing into it.
+/// An FSM with "Break"/"Reform" or "Drop"/"Return" (with antic) states: a platform that crumbles or drops
+/// when touched and builds itself back. A break starts when the FSM leaves a resting state for a trigger:
+/// the break/drop state, or an antic finishing into it.
 /// </summary>
 internal sealed class ReformingPlatform
 {
     private const string Break = "Break";
     private const string Reform = "Reform";
+    private const string Drop = "Drop";
+    private const string Return = "Return";
+    private const string DropAntic = "Drop Antic";
+    private const string ReturnAntic = "Return Antic";
     private const string Finished = "FINISHED";
 
     private readonly HashSet<string> _triggers;
@@ -28,13 +33,14 @@ internal sealed class ReformingPlatform
     /// <summary>The platform an FSM (states and their links) describes, or null for any other FSM.</summary>
     public static ReformingPlatform? Of(IReadOnlyDictionary<string, IReadOnlyList<FsmLink>> fsm)
     {
-        if (!fsm.ContainsKey(Break) || !fsm.ContainsKey(Reform))
+        string? breakState = BreakStateOf(fsm);
+        if (breakState is null)
         {
             return null;
         }
-        HashSet<string> triggers = [Break];
+        HashSet<string> triggers = [breakState];
         triggers.UnionWith(fsm
-            .Where(state => state.Value.Contains(new FsmLink(Finished, Break)))
+            .Where(state => state.Value.Contains(new FsmLink(Finished, breakState)))
             .Select(state => state.Key));
         HashSet<string> rests = fsm
             .Where(state => !triggers.Contains(state.Key) && LeadsToTrigger(state.Value))
@@ -43,6 +49,17 @@ internal sealed class ReformingPlatform
         return rests.Count == 0 ? null : new ReformingPlatform(triggers, rests);
 
         bool LeadsToTrigger(IReadOnlyList<FsmLink> links) => links.Any(link => triggers.Contains(link.To));
+    }
+
+    private static string? BreakStateOf(IReadOnlyDictionary<string, IReadOnlyList<FsmLink>> fsm)
+    {
+        if (fsm.ContainsKey(Break) && fsm.ContainsKey(Reform))
+        {
+            return Break;
+        }
+        bool dropPlat = fsm.ContainsKey(Drop) && fsm.ContainsKey(Return)
+            && (fsm.ContainsKey(DropAntic) || fsm.ContainsKey(ReturnAntic));
+        return dropPlat ? Drop : null;
     }
 
     /// <summary>This switch starts a break.</summary>

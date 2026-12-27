@@ -17,17 +17,30 @@ internal static class LeverPatches
     }
 }
 
-/// <summary>The same for the plain <c>Lever</c> (Ant_17 trap bench and most later levers).</summary>
+/// <summary>Plain <c>Lever</c>, one-shot and reusable (doesNotActivate: trapdoors, trap bridges).</summary>
 [HarmonyPatch(typeof(Lever), nameof(Lever.Hit))]
 internal static class PlainLeverPatches
 {
-    private static void Prefix(Lever __instance, out bool __state) => __state = __instance.activated;
-
-    private static void Postfix(Lever __instance, bool __state)
+    private static void Postfix(Lever __instance, IHitResponder.HitResponse __result)
     {
-        if (!__state && __instance.activated && Coop.Current is { InCoop: true } coop)
+        if (__result.response != IHitResponder.Response.None && Coop.Current is { InCoop: true } coop)
         {
             coop.Levers.OnLocalPull(__instance);
+        }
+    }
+}
+
+/// <summary>Inspectable key locks (Dock_12 diving bell door and 10 more): one unlock opens both.</summary>
+[HarmonyPatch(typeof(ItemReceptacle), "AcceptedPrompt")]
+internal static class ItemReceptaclePatches
+{
+    private static bool Prefix(ItemReceptacle __instance) => !__instance.isActivated;
+
+    private static void Postfix(ItemReceptacle __instance)
+    {
+        if (Coop.Current is { InCoop: true } coop)
+        {
+            coop.Levers.OnLocalReceptacle(__instance);
         }
     }
 }

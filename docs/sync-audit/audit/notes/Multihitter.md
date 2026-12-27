@@ -1,0 +1,3 @@
+# Multihitter / Multihit (FSMs) [note by main 2026-12-27]
+Hero-touch multi-hit wounder colliders on bosses and enemies (39 `Multihitter` and 4 `Multihit` uses: Lace 1, Lace 2, Lost Lace, Vampire Gnat, Understore Grinders, Song Threaded Husks). On trigger with the hero layer they check `CanHeroTakeDamage`, `parrying`, and `WillDoBellBindHit`, then damage/wound the local hero (`TakeQuickDamage`, `WOUND START`, or `Roar and Wound States`) and send `MULTIHIT` or `MULTI HIT CONNECT` to the parent enemy.
+`Cross Slash [Multihit]` hides and teleports the local hero to the slash origin and sets `CrossSlashing Hero` on Lace, which gates the follow-up slam in `Finish Multihit`. Like `hornet_multi_wounder`, mirroring their states wounds or teleports an untouched player.

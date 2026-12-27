@@ -35,4 +35,40 @@ internal static class PlatePatches
             Coop.Current?.Plates.OnLocalPress(__instance);
         }
     }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(LiftControl), nameof(LiftControl.MoveToStop))]
+    private static void LiftMoveBefore(LiftControl __instance, out (int Stop, bool Moving) __state) =>
+        __state = (__instance.currentStop, __instance.moveRoutine != null);
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(LiftControl), nameof(LiftControl.MoveToStop))]
+    private static void LiftMoveAfter(
+        LiftControl __instance,
+        int stopIndex,
+        bool isControllingCamera,
+        (int Stop, bool Moving) __state)
+    {
+        bool moved = __instance.currentStop != __state.Stop
+            || (!__state.Moving && __instance.moveRoutine != null);
+        if (moved)
+        {
+            Coop.Current?.Plates.OnLocalLiftMove(__instance, stopIndex, !isControllingCamera);
+        }
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(LiftControl), nameof(LiftControl.Unlock))]
+    private static void LiftUnlockBefore(LiftControl __instance, out bool __state) =>
+        __state = __instance.isUnlocked;
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(LiftControl), nameof(LiftControl.Unlock))]
+    private static void LiftUnlockAfter(LiftControl __instance, bool __state)
+    {
+        if (!__state && __instance.isUnlocked)
+        {
+            Coop.Current?.Plates.OnLocalLiftUnlock(__instance);
+        }
+    }
 }

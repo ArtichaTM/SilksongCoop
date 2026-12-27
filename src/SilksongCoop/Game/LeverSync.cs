@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -8,20 +10,26 @@ using UnityEngine;
 namespace SilksongCoop.Game;
 
 /// <summary>
-/// Levers (<c>Lever_tk2d</c>: Great Bone Gate, Bone Gate, Chain Plat; <c>Lever</c>: Ant_17 trap bench and
-/// 280 more), 1.4: neither an FSM nor a <c>HitResponse</c>, and their save flag is written only on leaving
-/// the room. A pull in either game pulls the partner's copy, gates and all; a player arriving in a room gets
-/// the levers already pulled there.
+/// Levers (<c>Lever_tk2d</c>: Great Bone Gate, Bone Gate, Chain Plat; <c>Lever</c>: one-shot and reusable
+/// trapdoor/trap-bridge levers) and inspectable key locks (<c>ItemReceptacle</c>), 1.4: neither an FSM nor a
+/// <c>HitResponse</c>, and their save flag is written only on leaving the room. A pull or unlock in either
+/// game runs the partner's copy, gates and all; a player arriving in a room gets the ones already triggered.
 /// </summary>
 internal sealed class LeverSync : Module
 {
     private const float ReindexCooldown = 1f;
 
+    private static readonly int UnlockAnim = Animator.StringToHash("Unlock");
+
     private static readonly FieldInfo SetSaveState =
         AccessTools.Field(typeof(PersistentItem<bool>), "OnSetSaveState");
 
+    private static readonly AccessTools.FieldRef<ItemReceptacle, Action?> ReceptacleUnlockedEvent =
+        AccessTools.FieldRefAccess<ItemReceptacle, Action?>(nameof(ItemReceptacle.Unlocked));
+
     private readonly Dictionary<int, Lever_tk2d> _levers = [];
     private readonly Dictionary<int, Lever> _plainLevers = [];
+    private readonly Dictionary<int, ItemReceptacle> _receptacles = [];
     private float _lastIndex = -ReindexCooldown;
 
     public LeverSync(Coop coop)
@@ -30,7 +38,11 @@ internal sealed class LeverSync : Module
     /// <summary>Pulling a lever because the partner did; the patch must not echo it back.</summary>
     public static bool Applying { get; private set; }
 
-    public override void Register(Session session) => session.On(MessageType.LeverPulled, OnPulled);
+    public override void Register(Session session)
+    {
+        session.On(MessageType.LeverPulled, OnPulled);
+        session.On(MessageType.ReceptacleUnlocked, OnReceptacleUnlocked);
+    }
 
     public override void Dispose() => Coop.Rooms.Entered -= OnEntered;
 
@@ -38,7 +50,15 @@ internal sealed class LeverSync : Module
     {
         if (!Applying && Coop.Rooms.PartnerHere && Coop.Rooms.Holds(lever.gameObject.scene))
         {
-            Send(true, [EnemySync.IdOf(lever.gameObject)]);
+            Send(MessageType.LeverPulled, true, [EnemySync.IdOf(lever.gameObject)]);
+        }
+    }
+
+    public void OnLocalReceptacle(ItemReceptacle receptacle)
+    {
+        if (!Applying && Coop.Rooms.PartnerHere && Coop.Rooms.Holds(receptacle.gameObject.scene))
+        {
+            Send(MessageType.ReceptacleUnlocked, true, [EnemySync.IdOf(receptacle.gameObject)]);
         }
     }
 
@@ -52,14 +72,21 @@ internal sealed class LeverSync : Module
             .ToList();
         if (pulled.Count > 0)
         {
-            Send(false, pulled);
+            Send(MessageType.LeverPulled, false, pulled);
+        }
+        List<int> unlocked = _receptacles.Where(pair => pair.Value && pair.Value.isActivated)
+            .Select(pair => pair.Key)
+            .ToList();
+        if (unlocked.Count > 0)
+        {
+            Send(MessageType.ReceptacleUnlocked, false, unlocked);
         }
     }
 
-    private void Send(bool live, List<int> ids)
+    private void Send(MessageType type, bool live, List<int> ids)
     {
         int room = Coop.Rooms.CurrentHash;
-        Session?.Send(MessageType.LeverPulled, w =>
+        Session?.Send(type, w =>
         {
             w.Int(room).Bool(live).Int(ids.Count);
             ids.ForEach(id => w.Int(id));
@@ -70,6 +97,7 @@ internal sealed class LeverSync : Module
     {
         _levers.Clear();
         _plainLevers.Clear();
+        _receptacles.Clear();
         _lastIndex = -ReindexCooldown;
     }
 
@@ -94,6 +122,63 @@ internal sealed class LeverSync : Module
                 Pull(plain, live);
             }
         }
+    }
+
+    private void OnReceptacleUnlocked(PacketReader reader)
+    {
+        bool forThisRoom = reader.Int() == Coop.Rooms.CurrentHash;
+        bool live = reader.Bool();
+        int count = reader.Int();
+        for (int i = 0; i < count; i++)
+        {
+            int id = reader.Int();
+            if (!forThisRoom || FindReceptacle(id) is not { isActivated: false } receptacle)
+            {
+                continue;
+            }
+            if (!live || !receptacle.isActiveAndEnabled)
+            {
+                receptacle.isActivated = true;
+                receptacle.StartedActivated();
+            }
+            else
+            {
+                receptacle.StartCoroutine(UnlockRemote(receptacle));
+            }
+        }
+    }
+
+    /// <summary>Replays lock visuals and door open without touching hero control or inventory.</summary>
+    private static IEnumerator UnlockRemote(ItemReceptacle receptacle)
+    {
+        receptacle.isActivated = true;
+        receptacle.Deactivate(allowQueueing: false);
+        yield return new WaitForSeconds(0.75f);
+        if (receptacle.unlockEffectPrefab)
+        {
+            Transform point = receptacle.unlockEffectPoint
+                ? receptacle.unlockEffectPoint
+                : receptacle.transform;
+            receptacle.unlockEffectPrefab.Spawn(point.position);
+        }
+        receptacle.unlockSound.SpawnAndPlayOneShot(receptacle.transform.position);
+        receptacle.onUnlockEffect.Invoke();
+        yield return new WaitForSeconds(0.5f + receptacle.unlockDelay);
+        receptacle.onPreUnlock.Invoke();
+        if (receptacle.animator)
+        {
+            receptacle.animator.enabled = true;
+            receptacle.animator.Play(UnlockAnim, 0, 0f);
+            yield return null;
+            yield return new WaitForSeconds(receptacle.animator.GetCurrentAnimatorStateInfo(0).length);
+        }
+        yield return new WaitForSeconds(receptacle.unlockEventDelay);
+        receptacle.onUnlock.Invoke();
+        if (receptacle.unlock)
+        {
+            receptacle.unlock.Open();
+        }
+        ReceptacleUnlockedEvent(receptacle)?.Invoke();
     }
 
     /// <summary>A live pull plays out with its gate opening; an earlier one loads as saved pulled.</summary>
@@ -183,6 +268,16 @@ internal sealed class LeverSync : Module
         return lever ? lever : null;
     }
 
+    private ItemReceptacle? FindReceptacle(int id)
+    {
+        if (!_receptacles.TryGetValue(id, out ItemReceptacle? receptacle) || !receptacle)
+        {
+            Reindex(force: false);
+            _receptacles.TryGetValue(id, out receptacle);
+        }
+        return receptacle ? receptacle : null;
+    }
+
     private void Reindex(bool force)
     {
         if ((!force && Time.unscaledTime - _lastIndex < ReindexCooldown) || Coop.Rooms.Current is null)
@@ -190,18 +285,27 @@ internal sealed class LeverSync : Module
             return;
         }
         _lastIndex = Time.unscaledTime;
-        foreach (Lever_tk2d lever in Object.FindObjectsByType<Lever_tk2d>(FindObjectsSortMode.None))
+        var tk2dLevers = UnityEngine.Object.FindObjectsByType<Lever_tk2d>(FindObjectsSortMode.None);
+        foreach (Lever_tk2d lever in tk2dLevers)
         {
             if (Coop.Rooms.Holds(lever.gameObject.scene))
             {
                 _levers[EnemySync.IdOf(lever.gameObject)] = lever;
             }
         }
-        foreach (Lever lever in Object.FindObjectsByType<Lever>(FindObjectsSortMode.None))
+        foreach (Lever lever in UnityEngine.Object.FindObjectsByType<Lever>(FindObjectsSortMode.None))
         {
             if (Coop.Rooms.Holds(lever.gameObject.scene))
             {
                 _plainLevers[EnemySync.IdOf(lever.gameObject)] = lever;
+            }
+        }
+        var receptacles = UnityEngine.Object.FindObjectsByType<ItemReceptacle>(FindObjectsSortMode.None);
+        foreach (ItemReceptacle receptacle in receptacles)
+        {
+            if (Coop.Rooms.Holds(receptacle.gameObject.scene))
+            {
+                _receptacles[EnemySync.IdOf(receptacle.gameObject)] = receptacle;
             }
         }
     }

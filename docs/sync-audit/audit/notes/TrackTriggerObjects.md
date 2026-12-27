@@ -1,0 +1,4 @@
+# TrackTriggerObjects (+ CheckTrackTriggerCount / V2) [note by main 2026-12-27]
+Collider-based trigger volume tracking entering/exiting GameObjects filtered by layer collision matrix, `ignoreLayers`, `tagIncludeList`, and `tagExcludeList`. PlayMaker actions `CheckTrackTriggerCount` and `CheckTrackTriggerCountV2` test `track.InsideCount` against a threshold.
+Used both on room objects (`Big Flower` `Breakable Range` in `Shellwood_*`, `breakable_wall_v2` `Can Break Trigger` across Aqueduct/Shadow/Citadel, `Mines Lift` `Reset Range`, `Updraft Region`, `Boss Scene` triggers) to gate hits/resets on hero presence, and on enemies (e.g. `Farmer Scissors` grab hitboxes, `Pilgrim Fisher` `Throw Range Enemy`, `Garmond Fighter` `Target Range` for enemies).
+Because it relies on local physics collider overlap, a remote hero is never counted unless checked explicitly; enemy grab hitboxes differ from room-object gates because they sit under a `HealthManager`.

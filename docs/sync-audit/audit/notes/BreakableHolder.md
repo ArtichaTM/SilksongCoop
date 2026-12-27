@@ -1,0 +1,3 @@
+# BreakableHolder [note by main 2026-12-27]
+IHitResponder and IBreakerBreakable prop (182 uses: Shell Shard Fossils, `ant_item_string`, destructible loot caches). Tracks `hitsLeft` (init `totalHits`, optional `PersistentIntItem`), enforces `hitCooldown` (0.15s, bypassed by Heavy), flings `holdingGameObjects` (`payoutPerHit` per hit, `finalPayout` + `debrisParts` on break), disables its collider and invokes `Break`/`Broken` UnityEvents (e.g. sending `BREAK` to an FSM), and optionally forwards break to `forwardToBreakable`.
+No PlayerData access; `DoHit` reads `source.transform.position.x` for fling direction.

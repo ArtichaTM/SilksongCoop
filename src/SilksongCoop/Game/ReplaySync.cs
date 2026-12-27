@@ -136,6 +136,10 @@ internal sealed class ReplaySync : Module
         try
         {
             target.SetState(key.State);
+            if (target.TryGetComponent(out PlayMakerNPC npc) && !npc.IsRunningDialogue)
+            {
+                npc.Deactivate(allowQueueing: false);
+            }
         }
         finally
         {

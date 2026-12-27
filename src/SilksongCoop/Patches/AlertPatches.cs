@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using HutongGames.PlayMaker;
+using HutongGames.PlayMaker.Actions;
 using SilksongCoop.Game;
 using UnityEngine;
 
@@ -19,9 +21,12 @@ internal static class AlertPatches
     private const float BodyRadius = 0.7f;
 
     private const float TrustFor = 1f;
+    private const float RangeScanCooldown = 1f;
 
     private static readonly Dictionary<int, bool> EnemyRanges = [];
     private static readonly Dictionary<int, float> Trusted = [];
+    private static readonly Dictionary<ActivationRange, RangeState> ActivationStates = [];
+    private static float _lastRangeScan = -RangeScanCooldown;
 
     /// <summary>The partner's Hornet when it shares the room and enemies may notice it.</summary>
     private static Transform? Partner
@@ -127,5 +132,213 @@ internal static class AlertPatches
     {
         PlayMakerFSM[] fsms = owner.GetComponentsInParent<PlayMakerFSM>(true);
         return Coop.Current is { } coop && fsms.Any(fsm => coop.Enemies.ModeOf(fsm.Fsm) != FsmMode.None);
+    }
+
+    /// <summary>Resets tracked gameplay <c>ActivationRange</c> volumes on room change.</summary>
+    public static void ClearActivationRanges()
+    {
+        ActivationStates.Clear();
+        _lastRangeScan = -RangeScanCooldown;
+    }
+
+    /// <summary>
+    /// Enemy/gameplay <c>ActivationRange</c> volumes (Dock_02b Enemy Bool Setter Control, Coral Tower) stay
+    /// active while either player is inside, while audio-only ranges remain local.
+    /// </summary>
+    public static void TickActivationRanges(Coop coop)
+    {
+        if (Time.unscaledTime - _lastRangeScan >= RangeScanCooldown)
+        {
+            _lastRangeScan = Time.unscaledTime;
+            ScanActivationRanges(coop);
+        }
+        Transform? partner = Partner;
+        foreach (KeyValuePair<ActivationRange, RangeState> entry in ActivationStates)
+        {
+            ActivationRange range = entry.Key;
+            RangeState state = entry.Value;
+            if (!range || !range.isActiveAndEnabled)
+            {
+                continue;
+            }
+            bool partnerIn = partner && Overlaps(range, partner!.position);
+            if (partnerIn == state.PartnerInside)
+            {
+                continue;
+            }
+            bool wasAny = state.LocalCount > 0 || state.PartnerInside;
+            state.PartnerInside = partnerIn;
+            bool nowAny = state.LocalCount > 0 || state.PartnerInside;
+            if (wasAny == nowAny)
+            {
+                continue;
+            }
+            bool activate = nowAny ^ range.reverseActivation;
+            if (activate)
+            {
+                range.ActivateChildren();
+            }
+            else
+            {
+                range.DeactivateChildren();
+            }
+        }
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(ActivationRange), "OnTriggerEnter2D")]
+    private static void ActivationEntered(ActivationRange __instance)
+    {
+        if (EnsureActivationRange(__instance) is { } state)
+        {
+            state.LocalCount++;
+        }
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(ActivationRange), "OnTriggerExit2D")]
+    private static bool ActivationExited(ActivationRange __instance)
+    {
+        if (!ActivationStates.TryGetValue(__instance, out RangeState? state))
+        {
+            return true;
+        }
+        if (state.LocalCount > 0)
+        {
+            state.LocalCount--;
+        }
+        return !state.PartnerInside;
+    }
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(ActivationRange), "OnDestroy")]
+    private static void ActivationDestroyed(ActivationRange __instance) =>
+        ActivationStates.Remove(__instance);
+
+    private static RangeState? EnsureActivationRange(ActivationRange range)
+    {
+        if (ActivationStates.TryGetValue(range, out RangeState? state))
+        {
+            return state;
+        }
+        bool tracked = Coop.Current is { Rooms.Current: not null } coop
+            && coop.Rooms.Holds(range.gameObject.scene)
+            && IsGameplayActivationRange(range);
+        if (!tracked)
+        {
+            return null;
+        }
+        state = new RangeState();
+        ActivationStates[range] = state;
+        return state;
+    }
+
+    private static void ScanActivationRanges(Coop coop)
+    {
+        ActivationRange[] ranges = Object.FindObjectsByType<ActivationRange>(FindObjectsSortMode.None);
+        foreach (ActivationRange range in ranges)
+        {
+            if (coop.Rooms.Holds(range.gameObject.scene)
+                && !ActivationStates.ContainsKey(range)
+                && IsGameplayActivationRange(range))
+            {
+                ActivationStates[range] = new RangeState();
+            }
+        }
+    }
+
+    private static bool IsGameplayActivationRange(ActivationRange range)
+    {
+        if (range.transform.childCount == 0)
+        {
+            return false;
+        }
+        if (range.GetComponentInChildren<HealthManager>(true)
+            || range.GetComponentInChildren<SendEnemyMessageTrigger>(true))
+        {
+            return true;
+        }
+        return range.GetComponentInChildren<PlayMakerFSM>(true)
+            && !range.GetComponentInChildren<AudioSource>(true);
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(CheckTrackTriggerCount), nameof(CheckTrackTriggerCount.CheckCount))]
+    private static void TrackTriggerCount(CheckTrackTriggerCount __instance, ref bool __result)
+    {
+        if (__instance.track is { } track && CountsPartner(__instance.Fsm, track))
+        {
+            var test = (global::Extensions.IntTest)(object)__instance.test.Value;
+            __result = (track.InsideCount + 1).Test(test, __instance.count.Value);
+        }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(CheckTrackTriggerCountV2), nameof(CheckTrackTriggerCountV2.CheckCount))]
+    private static void TrackTriggerCountV2(CheckTrackTriggerCountV2 __instance, ref bool __result)
+    {
+        if (__instance.track is { } track && CountsPartner(__instance.Fsm, track))
+        {
+            var test = (global::Extensions.IntTest)(object)__instance.Test.Value;
+            __result = (track.InsideCount + 1).Test(test, __instance.Count.Value);
+        }
+    }
+
+    /// <summary>
+    /// Synced room objects (Big Flower Breakable Range, breakable_wall_v2, Mines Lift Reset Range) gate hits
+    /// or resets on TrackTriggerObjects; count the partner too, while enemy grab hitboxes stay local.
+    /// </summary>
+    private static bool CountsPartner(Fsm? fsm, TrackTriggerObjects track)
+    {
+        if (fsm?.GameObject is not { } go || Coop.Current is not { InCoop: true } coop)
+        {
+            return false;
+        }
+        if (Partner is not { } partner || GameRefs.Hero is not { } hero)
+        {
+            return false;
+        }
+        bool syncedProp = coop.Enemies.ModeOf(fsm) != FsmMode.None
+            && !go.GetComponentInParent<HealthManager>(true);
+        return syncedProp && TracksHero(track, hero.gameObject) && Overlaps(track, partner.position);
+    }
+
+    private static bool TracksHero(TrackTriggerObjects track, GameObject hero)
+    {
+        int mask = track.layerMask >= 0
+            ? track.layerMask
+            : Helper.GetCollidingLayerMaskForLayer(track.gameObject.layer);
+        if ((mask & (1 << hero.layer)) == 0 || track.IsIgnored(hero))
+        {
+            return false;
+        }
+        if (track.tagIncludeList is { Count: > 0 } include && !include.Any(hero.CompareTag))
+        {
+            return false;
+        }
+        if (track.tagExcludeList is { Count: > 0 } exclude && exclude.Any(hero.CompareTag))
+        {
+            return false;
+        }
+        return track.IsCounted(hero);
+    }
+
+    private static bool Overlaps(Component range, Vector2 at)
+    {
+        foreach (Collider2D trigger in range.GetComponents<Collider2D>())
+        {
+            if (trigger && trigger.enabled && Vector2.Distance(trigger.ClosestPoint(at), at) <= BodyRadius)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private sealed class RangeState
+    {
+        public int LocalCount { get; set; }
+
+        public bool PartnerInside { get; set; }
     }
 }

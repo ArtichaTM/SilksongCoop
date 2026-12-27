@@ -115,6 +115,7 @@ internal sealed class EnemySync : Module
         {
             return;
         }
+        AlertPatches.TickActivationRanges(Coop);
         bool mirroring = Mirroring;
         float now = Time.unscaledTime;
         foreach (Tracked enemy in _enemies.Values)
@@ -287,7 +288,8 @@ internal sealed class EnemySync : Module
         }
         bool death = DeathEvents.Contains(fsmEvent.Name);
         bool ownersCall = fsmEvent == FsmEvent.Finished || fsm == BodyCheck || death
-            || IsUnrelayed(fsm) || (_applyingTo is { } sender && IsUnrelayed(sender));
+            || IsUnrelayed(fsm) || IsUnrelayedEvent(fsm, fsmEvent.Name)
+            || (_applyingTo is { } sender && IsUnrelayed(sender));
         if (fsm.ActiveState is not { } state || ownersCall || !Leads(fsm, state, fsmEvent))
         {
             return;
@@ -313,6 +315,9 @@ internal sealed class EnemySync : Module
 
     private static bool IsUnrelayed(Fsm fsm) =>
         fsm.GameObject && SyncedObjects.IsUnrelayed(fsm.GameObject.name, fsm.Name);
+
+    private static bool IsUnrelayedEvent(Fsm fsm, string fsmEvent) =>
+        fsm.GameObject && SyncedObjects.IsUnrelayedEvent(fsm.GameObject.name, fsm.Name, fsmEvent);
 
     private static bool Leads(Fsm fsm, FsmState state, FsmEvent fsmEvent)
     {
@@ -518,6 +523,7 @@ internal sealed class EnemySync : Module
         _localGates.Clear();
         _caughtUp.Clear();
         _rolls.Clear();
+        AlertPatches.ClearActivationRanges();
         SpawnedIds.Keys.Where(made => !made).ToList().ForEach(made => SpawnedIds.Remove(made));
         _enteredAt = Time.unscaledTime;
         _reports = 0;
@@ -548,14 +554,23 @@ internal sealed class EnemySync : Module
             // D30: talk stays local; a synced conversation drags the partner into it.
             return FsmMode.None;
         }
-        if (SyncedObjects.IsHeroWounder(fsm.Name))
+        bool local = SyncedObjects.IsHeroWounder(fsm.Name) || IsMultiWounder(fsm)
+            || SyncedObjects.IsLocalOnly(fsm.Name);
+        if (local)
         {
-            // Wounds only the hero it touches here; the bite it starts goes to the owner as a relay.
+            // Hero wounders and local camera/shield FSMs run in each game for its own hero only.
             return FsmMode.None;
         }
         if (Coop.Platforms.Handles(fsm))
         {
             // Each game runs its own crumbling platform; PlatformSync starts the partner's break.
+            return FsmMode.None;
+        }
+        if (SyncedObjects.IsFsmPickupFsm(go.name, fsm.Name)
+            || SyncedObjects.IsLocalUiFsm(go.name, fsm.Name)
+            || SyncedObjects.IsReplayedFsm(go.name, fsm.Name))
+        {
+            // Handled per-game by PickupSync (one-take) or ReplaySync (local trigger + state replay).
             return FsmMode.None;
         }
         bool ownerRun = SyncedObjects.IsOwnerRun(go.name, fsm.Name);
@@ -571,9 +586,22 @@ internal sealed class EnemySync : Module
         return (persistent || named || rescue) && !HeroCutscenes.Drives(fsm) ? FsmMode.Shared : FsmMode.None;
     }
 
+    /// <summary>Every multi-wounder template (including generic "FSM" ones) has this state.</summary>
+    private static bool IsMultiWounder(Fsm fsm) => fsm.HasState("Parried Recover");
+
     /// <summary>Unstarted FSMs count as false: loading their actions early logs errors.</summary>
     private static bool ReactsToHits(Fsm fsm) =>
-        fsm.Initialized && HeroCutscenes.ActionsOf(fsm).Any(action => action is ReceivedDamage);
+        fsm.Initialized && HeroCutscenes.ActionsOf(fsm).Any(IsHitAction);
+
+    private static bool IsHitAction(FsmStateAction action)
+    {
+        return action switch
+        {
+            ReceivedDamage => true,
+            Trigger2dEventLayer trigger => trigger.collideTag?.Value == "Nail Attack",
+            _ => false,
+        };
+    }
 
     private static bool InBossArena(Transform transform)
     {
@@ -722,6 +750,7 @@ internal sealed class EnemySync : Module
             AlertPatches.TrustPartner(component.gameObject);
             try
             {
+                SetRelayedDamager(component.Fsm, eventName);
                 component.SendEvent(eventName);
             }
             finally
@@ -730,6 +759,34 @@ internal sealed class EnemySync : Module
             }
             Report($"relay in {component.name} [{fsmName}] {state} -{eventName}-> {Where(component.Fsm)}");
         }
+    }
+
+    /// <summary>
+    /// A relayed hit (Enemy Break Cage, 7.069) leaves ReceivedDamage's stored Damager null on the owner;
+    /// CheckTargetDirection then finishes without firing L/R and hangs the FSM. Fill it with the partner.
+    /// </summary>
+    private void SetRelayedDamager(Fsm fsm, string eventName)
+    {
+        if (Coop.Heroes.PartnerTransform is not { } partner || fsm.ActiveState is not { } state)
+        {
+            return;
+        }
+        foreach (ReceivedDamageBase hit in (state.Actions ?? []).OfType<ReceivedDamageBase>())
+        {
+            if (MatchesDamageEvent(hit, eventName) && hit.storeGameObject is { IsNone: false } stored)
+            {
+                stored.Value = partner.gameObject;
+            }
+        }
+    }
+
+    private static bool MatchesDamageEvent(ReceivedDamageBase hit, string eventName)
+    {
+        return hit.sendEvent?.Name == eventName
+            || hit.sendEventHeavy?.Name == eventName
+            || hit.sendEventSpikes?.Name == eventName
+            || hit.sendEventLava?.Name == eventName
+            || hit.sendEventLightning?.Name == eventName;
     }
 
     private void OnHit(PacketReader reader)

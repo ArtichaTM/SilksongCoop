@@ -1,0 +1,3 @@
+# ActivateChildrenOnContact [note by main 2026-12-27]
+One-shot trigger (`OnTriggerEnter2D`, optionally `onlyReactToPlayer` checking tag `Player`) that sets all direct children active (`setActive`), disables its own `circleCollider`/`boxCollider`, and invokes its `onContact` UnityEvent.
+Used for enemy ambushes (`Dock_02` `Shield Dockworker Spawn`, `Greymoor_05` `Scissor Ambush`, `Shadow_03`/`05`, `Song_14`), `Garmond Fight Scene` triggers, local `Corpse Markers`, and `Shellwood_18` Splinter Queen `Gate Trigger` spikes (`Approach L`/`Approach R`). In `Shellwood_18`, `Gate Trigger` drops solid spike walls behind the player along the approach before `Battle Start Range`, so activating them across games early would block a trailing player from reaching the arena.
