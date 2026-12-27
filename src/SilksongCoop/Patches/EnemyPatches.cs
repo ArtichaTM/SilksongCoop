@@ -80,6 +80,26 @@ internal static class EnemyPatches
         return false;
     }
 
+    /// <summary>A synced FSM's random child (Charge Drillers, Zap Core, Stals): the owner's pick.</summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(GetRandomChild), nameof(GetRandomChild.OnEnter))]
+    private static bool GetRandomChildEnter(GetRandomChild __instance)
+    {
+        if (InCoop is not { } coop || !coop.Enemies.TakeRoll(__instance, out float raw) || raw < 0f)
+        {
+            return true;
+        }
+        GameObject? parent = __instance.Fsm.GetOwnerDefaultTarget(__instance.gameObject);
+        int index = (int)raw;
+        if (!parent || index >= parent!.transform.childCount)
+        {
+            return true;
+        }
+        __instance.storeResult.Value = parent.transform.GetChild(index).gameObject;
+        __instance.Finish();
+        return false;
+    }
+
     /// <summary>A mirror takes only its hero's hits; allies and hazards hit the owner's (7.4 a).</summary>
     [HarmonyPrefix]
     [HarmonyPatch(typeof(HealthManager), nameof(HealthManager.Hit))]
@@ -199,6 +219,17 @@ internal static class EnemyPatches
     [HarmonyPatch(typeof(PreInstantiateGameObject), nameof(PreInstantiateGameObject.Awake))]
     private static void PreInstantiated(PreInstantiateGameObject __instance) =>
         Coop.Current?.Enemies.OnPreInstantiated(__instance);
+
+    /// <summary>Enemies made via PlayMaker CreateObject (call_handmaiden) share maker-based ids.</summary>
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(CreateObject), nameof(CreateObject.OnEnter))]
+    private static void ObjectCreated(CreateObject __instance)
+    {
+        if (__instance.storeObject?.Value is { } made && made)
+        {
+            Coop.Current?.Enemies.OnObjectCreated(__instance.Fsm, made);
+        }
+    }
 
     [HarmonyPostfix]
     [HarmonyPatch(

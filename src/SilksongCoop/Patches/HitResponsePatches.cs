@@ -12,19 +12,44 @@ namespace SilksongCoop.Patches;
 [HarmonyPatch(typeof(HitResponse), nameof(HitResponse.Hit))]
 internal static class HitResponsePatches
 {
-    private static void Prefix(HitResponse __instance, out double __state) =>
-        __state = __instance.lastHitTime;
+    private static int _localDepth;
 
-    private static void Postfix(HitResponse __instance, HitInstance damageInstance, double __state)
+    /// <summary>Inside a locally synced HitResponse.Hit, so nested TimedActivator calls skip echo.</summary>
+    public static bool InLocalHit => _localDepth > 0;
+
+    private static void Prefix(HitResponse __instance, out (double Time, bool Tracked) __state)
     {
-        if (__instance.lastHitTime != __state && Coop.Current is { InCoop: true } coop)
+        bool tracked = !HitResponseSync.Applying
+            && Coop.Current is { InCoop: true } coop
+            && coop.HitResponses.IsSyncedHitResponse(__instance);
+        if (tracked)
+        {
+            _localDepth++;
+        }
+        __state = (__instance.lastHitTime, tracked);
+    }
+
+    private static void Postfix(
+        HitResponse __instance,
+        HitInstance damageInstance,
+        (double Time, bool Tracked) __state)
+    {
+        if (__instance.lastHitTime != __state.Time && Coop.Current is { InCoop: true } coop)
         {
             coop.HitResponses.OnLocalHit(__instance, damageInstance);
         }
     }
+
+    private static void Finalizer((double Time, bool Tracked) __state)
+    {
+        if (__state.Tracked)
+        {
+            _localDepth--;
+        }
+    }
 }
 
-/// <summary>Caches, cocoons, spinners, swinging bodies, plants, holders: hits go to the partner.</summary>
+/// <summary>Caches, cocoons, spinners, swinging bodies, plants, holders, tree plats: sync hits.</summary>
 [HarmonyPatch]
 internal static class ResponderHitPatches
 {
@@ -36,6 +61,7 @@ internal static class ResponderHitPatches
         yield return AccessTools.Method(typeof(HitRigidbody2D), nameof(HitRigidbody2D.Hit));
         yield return AccessTools.Method(typeof(SilkcatcherPlant), nameof(SilkcatcherPlant.Hit));
         yield return AccessTools.Method(typeof(BreakableHolder), nameof(BreakableHolder.Hit));
+        yield return AccessTools.Method(typeof(ActivatorPlatform), nameof(ActivatorPlatform.Hit));
     }
 
     private static void Postfix(
@@ -145,6 +171,53 @@ internal static class SilkCocoonPatches
         if (broke && Coop.Current is { InCoop: true } coop)
         {
             coop.HitResponses.OnLocalCocoonBreak(__instance);
+        }
+    }
+}
+
+/// <summary>Timed activators triggered outside a synced HitResponse (harpoon hooks, bounce pods).</summary>
+[HarmonyPatch(typeof(TimedActivator), nameof(TimedActivator.StartActiveTimer))]
+internal static class TimedActivatorPatches
+{
+    private static void Postfix(TimedActivator __instance)
+    {
+        if (!HitResponseSync.Applying
+            && !HitResponsePatches.InLocalHit
+            && Coop.Current is { InCoop: true } coop)
+        {
+            coop.HitResponses.OnLocalTimedActivator(__instance);
+        }
+    }
+}
+
+/// <summary>Bell-puzzle pod sequences (Song_26, Library_16, Arborium_10): sync hit progress.</summary>
+[HarmonyPatch(typeof(BouncePodSequence), "PodHitSuccess")]
+internal static class PodSequenceSuccessPatches
+{
+    private static void Prefix(BouncePodSequence __instance, out (int Seq, int Pod) __state) =>
+        __state = (__instance.currentSequenceIndex, __instance.targetPodIndex);
+
+    private static void Postfix(BouncePodSequence __instance, (int Seq, int Pod) __state)
+    {
+        if (!HitResponseSync.Applying && Coop.Current is { InCoop: true } coop)
+        {
+            coop.HitResponses.OnLocalPodSequenceStep(__instance, true, __state.Seq, __state.Pod);
+        }
+    }
+}
+
+/// <summary>Wrong-pod resets on a bounce-pod sequence fail in both games together.</summary>
+[HarmonyPatch(typeof(BouncePodSequence), "ResetSequence")]
+internal static class PodSequenceResetPatches
+{
+    private static void Postfix(BouncePodSequence __instance, bool isInstant, bool autoStartNextSequence)
+    {
+        if (!HitResponseSync.Applying
+            && !isInstant
+            && !autoStartNextSequence
+            && Coop.Current is { InCoop: true } coop)
+        {
+            coop.HitResponses.OnLocalPodSequenceStep(__instance, false, __instance.currentSequenceIndex, -1);
         }
     }
 }

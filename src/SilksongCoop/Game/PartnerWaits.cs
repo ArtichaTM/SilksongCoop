@@ -265,6 +265,10 @@ internal sealed class PartnerWaits : Module
             case SendEventByName send when send.eventTarget?.target != FsmEventTarget.EventTarget.Self:
                 send.Fsm.Event(send.eventTarget, GatesClose);
                 break;
+            case SendEventToRegister:
+            case SendEventToRegisterV2:
+                EventRegister.SendEvent(GatesClose);
+                break;
             case CallMethodProper call when call.Fsm.GetOwnerDefaultTarget(call.gameObject) is { } go:
                 LockBattle(go);
                 break;
@@ -290,6 +294,8 @@ internal sealed class PartnerWaits : Module
         return action.Enabled && action switch
         {
             SendEventByName send => send.sendEvent?.Value == GatesClose,
+            SendEventToRegister register => register.eventName?.Value == GatesClose,
+            SendEventToRegisterV2 registerV2 => registerV2.EventName?.Value == GatesClose,
             CallMethodProper call => StartsBattle(call.behaviour.Value, call.methodName.Value),
             SendMessage send => StartsBattle(send),
             _ => false,

@@ -18,7 +18,8 @@ namespace SilksongCoop.Game;
 /// An extracted lifeblood pustule (5.32) withers its vines in both games; its lifeblood stays the taker's.
 /// A bounce pod's bounce or side hit plays its animation and recoil on the partner's copy, but not its short
 /// inert time, which would stop the partner's own pogo. A silkcatcher plant (7.025) breaks and saves as
-/// harvested in both games, while its silk goes to the hitter only.
+/// harvested in both games, while its silk goes to the hitter only. Coral crust tree activators and breakable
+/// tree platforms (11.20, 11.19) grow and break together in both games, including harpoon-only triggers.
 /// </summary>
 internal sealed class HitResponseSync : Module
 {
@@ -41,6 +42,7 @@ internal sealed class HitResponseSync : Module
     [
         typeof(HitResponse), typeof(RosaryCache), typeof(HealthCocoon), typeof(ThreadSpinner),
         typeof(HitRigidbody2D), typeof(SilkcatcherPlant), typeof(BreakableHolder),
+        typeof(ActivatorPlatform),
     ];
 
     private readonly Dictionary<(int Id, byte Kind), MonoBehaviour> _targets = [];
@@ -60,6 +62,8 @@ internal sealed class HitResponseSync : Module
         session.On(MessageType.BouncePodHit, OnPartnerPodHit);
         session.On(MessageType.SilkCocoonBroken, OnPartnerCocoonBreak);
         session.On(MessageType.PropellerHit, OnPartnerPropellerHit);
+        session.On(MessageType.TimedActivatorStarted, OnPartnerTimedActivator);
+        session.On(MessageType.PodSequenceStep, OnPartnerPodSequenceStep);
     }
 
     public override void Dispose() => Coop.Rooms.Entered -= OnEntered;
@@ -76,13 +80,16 @@ internal sealed class HitResponseSync : Module
         AttackTypes attack = target is SilkcatcherPlant && hit.IsNailDamage
             ? AttackTypes.Nail
             : hit.AttackType;
+        float direction = target is ActivatorPlatform
+            ? hit.GetActualDirection(target.transform, HitInstance.TargetType.Regular)
+            : hit.Direction;
         Session?.Send(MessageType.ObjectHit, w => w
             .Int(id)
             .Byte(kind)
             .Int((int)attack)
             .Int((int)hit.SpecialType)
             .Int((int)hit.HitEffectsType)
-            .Float(hit.Direction)
+            .Float(direction)
             .Float(hit.MagnitudeMultiplier)
             .Bool(hit.IsHeroDamage)
             .Bool(hit.IsFirstHit));
@@ -150,6 +157,38 @@ internal sealed class HitResponseSync : Module
         int room = Coop.Rooms.CurrentHash;
         int id = EnemySync.IdOf(cocoon.gameObject);
         Session?.Send(MessageType.SilkCocoonBroken, w => w.Int(room).Int(id));
+    }
+
+    /// <summary>True when this HitResponse is replayed, so nested TimedActivator skips echo.</summary>
+    public bool IsSyncedHitResponse(HitResponse response) => Synced(response);
+
+    /// <summary>A TimedActivator started without a synced HitResponse (harpoon hook, bounce pod).</summary>
+    public void OnLocalTimedActivator(TimedActivator activator)
+    {
+        if (Applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(activator.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(activator.gameObject);
+        Session?.Send(MessageType.TimedActivatorStarted, w => w.Int(room).Int(id));
+    }
+
+    /// <summary>A bell-puzzle pod hit succeeded or failed; advance or reset partner's puzzle.</summary>
+    public void OnLocalPodSequenceStep(BouncePodSequence sequence, bool success, int seqIndex, int podIndex)
+    {
+        if (Applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(sequence.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(sequence.gameObject);
+        Session?.Send(MessageType.PodSequenceStep, w => w
+            .Int(room)
+            .Int(id)
+            .Bool(success)
+            .Int(seqIndex)
+            .Int(podIndex));
     }
 
     private bool Synced(MonoBehaviour target)
@@ -346,6 +385,103 @@ internal sealed class HitResponseSync : Module
         finally
         {
             Applying = false;
+        }
+    }
+
+    private void OnPartnerTimedActivator(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        TimedActivator? activator = UnityEngine.Object
+            .FindObjectsByType<TimedActivator>(FindObjectsSortMode.None)
+            .FirstOrDefault(found => EnemySync.IdOf(found.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || activator is null)
+        {
+            return;
+        }
+        Applying = true;
+        try
+        {
+            activator.StartActiveTimer();
+        }
+        finally
+        {
+            Applying = false;
+        }
+    }
+
+    private void OnPartnerPodSequenceStep(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        bool success = reader.Bool();
+        int seqIndex = reader.Int();
+        int podIndex = reader.Int();
+        BouncePodSequence? sequence = UnityEngine.Object
+            .FindObjectsByType<BouncePodSequence>(FindObjectsSortMode.None)
+            .FirstOrDefault(found => !found.isComplete && EnemySync.IdOf(found.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || sequence is null)
+        {
+            return;
+        }
+        if (success)
+        {
+            ApplyPodSequenceSuccess(sequence, seqIndex, podIndex);
+            return;
+        }
+        bool active = sequence.targetPodIndex >= 0 || sequence.playSequenceRoutine != null;
+        if (sequence.currentSequenceIndex != seqIndex || !active)
+        {
+            return;
+        }
+        StopPodSequencePlayback(sequence);
+        Applying = true;
+        try
+        {
+            sequence.ResetSequence(isInstant: false, autoStartNextSequence: false);
+        }
+        finally
+        {
+            Applying = false;
+        }
+    }
+
+    private static void ApplyPodSequenceSuccess(BouncePodSequence sequence, int seqIndex, int podIndex)
+    {
+        bool alreadyPast = sequence.currentSequenceIndex > seqIndex
+            || (sequence.currentSequenceIndex == seqIndex && sequence.targetPodIndex > podIndex);
+        if (alreadyPast || sequence.sequences is null || seqIndex < 0 || seqIndex >= sequence.sequences.Count)
+        {
+            return;
+        }
+        StopPodSequencePlayback(sequence);
+        foreach (AnimatorActivatingStates holder in sequence.podHolders ?? [])
+        {
+            if (holder)
+            {
+                holder.SetActive(true);
+            }
+        }
+        sequence.currentSequenceIndex = seqIndex;
+        sequence.targetPodIndex = podIndex;
+        Applying = true;
+        try
+        {
+            sequence.PodHitSuccess();
+        }
+        finally
+        {
+            Applying = false;
+        }
+    }
+
+    private static void StopPodSequencePlayback(BouncePodSequence sequence)
+    {
+        if (sequence.playSequenceRoutine != null)
+        {
+            sequence.StopCoroutine(sequence.playSequenceRoutine);
+            sequence.playSequenceRoutine = null;
+            sequence.SetCogsRotating(false);
         }
     }
 

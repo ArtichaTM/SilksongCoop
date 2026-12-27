@@ -1,3 +1,4 @@
 # BouncePodSequence [note by agent 2.13]
 Music box puzzle: a TempPressurePlate starts a bell sequence (pods light in order); the player must bounce on the BouncePods in the same order. Progress saved in a PersistentIntItem; on completion the unlockables open and a reward pillar appears. Wrong hit plays the fail animation and resets.
 Coop: plate press and pod hits come from the local hero only; one player's hits do not advance the other game's sequence.
+[main 2026-12-27] Verified in `BouncePodSequence.cs` (3 scenes: `Song_26`, `Library_16`, `Arborium_10`): `TempPressurePlate.Drop(force: true)` still waits `dropTime + gateOpenDelay` before `OnPlatePressed()` starts `PlaySequence()`, so `targetPodIndex` stays `-1` until playback finishes; `LateUpdate()` consumes `queuedSuccess` -> `PodHitSuccess()` and wrong/anon hits -> `ResetSequence(false, false)`. `PersistentIntItem` reads/writes `currentSequenceIndex` live via `OnGetSaveState`/`OnSetSaveState`.

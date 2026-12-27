@@ -68,6 +68,11 @@ internal enum MessageType : byte
     SilkCocoonBroken,
     LiftMove,
     PropellerHit,
+    TimedActivatorStarted,
+    RandomChildPicked,
+    CorpseLoot,
+    PodSequenceStep,
+    DialDoorRotated,
 }
 
 /// <summary>First byte after the magic: how the rest of the datagram is framed.</summary>

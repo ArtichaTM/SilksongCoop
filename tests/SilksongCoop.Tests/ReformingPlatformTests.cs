@@ -141,4 +141,31 @@ public class ReformingPlatformTests
         };
         Assert.Null(ReformingPlatform.Of(bridge));
     }
+
+    /// <summary>Peak_02..06 Float Crystal [Destroy]: shatters on hit and reforms.</summary>
+    private static readonly Dictionary<string, IReadOnlyList<FsmLink>> FloatCrystal = new()
+    {
+        ["Init"] = [new("FINISHED", "Idle")],
+        ["Idle"] = [new("DAMAGED", "Destroy")],
+        ["Destroy"] = [new("FINISHED", "Reform Antic")],
+        ["Reform Antic"] = [new("FINISHED", "Reform")],
+        ["Reform"] = [new("FINISHED", "Idle")],
+    };
+
+    [Theory]
+    [InlineData("Idle", "Destroy", true)]
+    [InlineData("Destroy", "Reform Antic", false)]
+    [InlineData("Reform Antic", "Reform", false)]
+    [InlineData("Reform", "Idle", false)]
+    public void FloatCrystalDestroysFromIdle(string from, string to, bool starts) =>
+        Assert.Equal(starts, ReformingPlatform.Of(FloatCrystal)!.Starts(from, to));
+
+    [Fact]
+    public void FloatCrystalOnlyRestsInIdle()
+    {
+        ReformingPlatform platform = ReformingPlatform.Of(FloatCrystal)!;
+        Assert.True(platform.Rests("Idle"));
+        Assert.False(platform.Rests("Reform Antic"));
+        Assert.True(platform.IsTrigger("Destroy"));
+    }
 }

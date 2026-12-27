@@ -119,6 +119,14 @@ public class RulesTests
     [InlineData("Mapper NPC", "Ring Shout", "Ready", "ALERT", true)]
     [InlineData("Boss Scene", "Battle Control", "Idle", "ENTER", true)]
     [InlineData("Boss Scene", "Battle Control", "Start Tension", "ENTER", true)]
+    [InlineData("Boss Scene", "Control", "Encountered", "NEXT", true)]
+    [InlineData("Boss Scene", "Control", "Speak Ready", "SPOKEN", true)]
+    [InlineData("Zap Core Enemy", "Control", "Dormant", "ALERT", true)]
+    [InlineData("Coral Warrior Grey", "Control", "Sleep", "WAKE", true)]
+    [InlineData("Lace NPC Blasted Bridge", "Control", "Dormant", "ENTER", true)]
+    [InlineData("Wake Scene", "Control", "Idle", "ENTER", true)]
+    [InlineData("Lace NPC Citadel Meet", "Control", "Dormant", "ENTER", true)]
+    [InlineData("Boss Scene", "Control", "Encountered", "ENTER", false)]
     [InlineData("Boss Scene", "Control", "Idle", "ENTER", false)]
     [InlineData("Vampire Gnat Scene", "Control", "Check", "APPEAR", false)]
     public void WaitPointsHoldBossAndCutsceneStarts(
@@ -147,6 +155,19 @@ public class RulesTests
     [InlineData("Vampire Gnat Scene", "Control", true)]
     [InlineData("Shakra Fighter", "Control", true)]
     [InlineData("Garmond Fighter", "Control", true)]
+    [InlineData("Quest Bell Dropper (3)", "Control", true)]
+    [InlineData("Spinner BellShot 1", "Control", true)]
+    [InlineData("Charge Drillers", "Control", true)]
+    [InlineData("Zap Worm Lightning (2)", "Control", true)]
+    [InlineData("Corpse Coral Warrior Grey(Clone)", "Control", true)]
+    [InlineData("Kitchen Pipe Gong", "Gong Hit Reaction", true)]
+    [InlineData("Dustroach Pollywog Spawner (1)", "Control", true)]
+    [InlineData("Boss Summon Crew", "Control", true)]
+    [InlineData("stake_trap_swing_repeater", "Control", true)]
+    [InlineData("Auto Slide Gate (1)", "Control", true)]
+    [InlineData("March Group Control", "Control", true)]
+    [InlineData("March Groups", "Control", true)]
+    [InlineData("Spear", "Control", true)]
     [InlineData("Vampire Gnat", "Control", false)]
     public void OwnerRunCoversBossControllersAndAllies(string obj, string fsm, bool expected) =>
         Assert.Equal(expected, SyncedObjects.IsOwnerRun(obj, fsm));
@@ -159,6 +180,18 @@ public class RulesTests
     [InlineData("Spike Balls", "Control", true)]
     [InlineData("Spike Balls P1", "Control", true)]
     [InlineData("Splinter Queen", "Control", true)]
+    [InlineData("HarpShots", "Control", true)]
+    [InlineData("Boss Scene", "Boss AI", true)]
+    [InlineData("Coral Conch Driller Giant Mourn", "Control", true)]
+    [InlineData("Charge Drillers", "Control", true)]
+    [InlineData("Coral Conch Driller Roar (2)", "Control", true)]
+    [InlineData("Corpse Coral Warrior Grey(Clone)", "Control", true)]
+    [InlineData("Stals B", "FSM", true)]
+    [InlineData("Kitchen Pipe Gong", "Gong Hit Reaction", true)]
+    [InlineData("Dustroach Pollywog Spawner", "Control", true)]
+    [InlineData("Boss Summon Crew", "Control", true)]
+    [InlineData("stake_trap_swing_repeater", "Control", true)]
+    [InlineData("Auto Slide Gate (1)", "Control", true)]
     [InlineData("Control Lever", "Detect Hit", false)]
     public void UnrelayedBlocksMirrorTimersAndSummoners(string obj, string fsm, bool expected) =>
         Assert.Equal(expected, SyncedObjects.IsUnrelayed(obj, fsm));
@@ -169,6 +202,22 @@ public class RulesTests
     [InlineData("Shellwood Wasp (2)", "Control", "SPAWN BG", true)]
     [InlineData("Shellwood Wasp (2)", "Control", "SPAWN SHOOT", true)]
     [InlineData("Shellwood Wasp (2)", "Control", "ALERT", false)]
+    [InlineData("Quest Bell Dropper (2)", "Control", "NEXT", true)]
+    [InlineData("Quest Bell Dropper (2)", "Control", "TIME OUT", true)]
+    [InlineData("Quest Bell Dropper (2)", "Control", "PICKED UP", false)]
+    [InlineData("Wisp Pyre Effigy", "Summon Control", "RETRY", true)]
+    [InlineData("Wisp Pyre Effigy", "Summon Control", "END", true)]
+    [InlineData("Wisp Pyre Effigy", "Summon Control", "ENTER", false)]
+    [InlineData("Driller A", "Control", "ATTACK H", true)]
+    [InlineData("Driller B", "Control", "CHARGE L", true)]
+    [InlineData("Driller A", "Control", "KILL HIT", false)]
+    [InlineData("Bolt 3", "Control", "ATTACK", true)]
+    [InlineData("Zap Worm Lightning Control", "Control", "ATTACK", true)]
+    [InlineData("Zap Core Enemy", "Control", "RETRY", true)]
+    [InlineData("Zap Core Enemy", "Control", "ALERT", false)]
+    [InlineData("Spear", "Control", "FIRE", true)]
+    [InlineData("Spear", "Control", "COLLIDE", true)]
+    [InlineData("Spear", "Control", "DAMAGED HERO", false)]
     public void UnrelayedEventsBlockBossAndHiveRandomSpawns(
         string obj,
         string fsm,
@@ -181,6 +230,9 @@ public class RulesTests
     [InlineData("Battle Scene Init", "Start Control", true)]
     [InlineData("Hunter Sickle Trap", "Control", true)]
     [InlineData("Hunter Sickle Trap (2)", "Control", false)]
+    [InlineData("Bell Wall Tall (5)", "Control", true)]
+    [InlineData("Initial Servitor Scene", "Control", true)]
+    [InlineData("kitchen_gong", "Tink Hit Force", true)]
     public void EitherTriggersMatchExactRoomObjects(string obj, string fsm, bool expected) =>
         Assert.Equal(expected, SyncedObjects.IsEitherTriggers(obj, fsm));
 
@@ -195,15 +247,79 @@ public class RulesTests
     [InlineData("Ambush Scene", "Control", "Ambush Pause", true)]
     [InlineData("court_door", "Door", "Open", true)]
     [InlineData("Battle Start", "Battle Start", "Enter", true)]
+    [InlineData("Crawbell (1)", "Control", "Get Currency", true)]
+    [InlineData("Crawbell", "Control", "Reach Out", true)]
+    [InlineData("Webshot Scene", "Repair webshot", "Look Up End", true)]
+    [InlineData("Song_Gate_set", "Control", "Crack", true)]
+    [InlineData("Lace NPC Blasted Bridge", "Control", "Take Control", true)]
+    [InlineData("Courier Tall", "Cower", "Fly Antic", true)]
+    [InlineData("Courier Short", "Cower", "Fly Antic", true)]
+    [InlineData("Plat Collider", "Detect Landing", "Break Antic", true)]
+    [InlineData("Plat Collider", "Detect Landing", "Down", false)]
+    [InlineData("Dust Trap Spike Dropper (2)", "Control", "Fall Antic", true)]
+    [InlineData("Dust Trap Spike Plate (5)", "Control", "Step", true)]
+    [InlineData("Swamp Trap Wire (1)", "Control", "Snap", true)]
+    [InlineData("Flea Rescue Scared", "Control", "Rescue 1", true)]
+    [InlineData("Grindle Chest Thief", "Control", "Rummaging", true)]
+    [InlineData("Grindle Chest Thief", "Control", "RummageToLeave", true)]
+    [InlineData("Lace NPC Citadel Meet", "Control", "Take Control", true)]
+    [InlineData("Vine", "Vine Cut", "Destroy", true)]
+    [InlineData("song_tower_right_gate", "Control", "Open", true)]
     [InlineData("BattleStart Inspect Region", "Control", "Idle", false)]
     public void ReplayedStatesCoverOneShotTriggers(string obj, string fsm, string state, bool expected) =>
         Assert.Equal(expected, SyncedObjects.IsReplayed(obj, fsm, state));
+
+    [Theory]
+    [InlineData("Crawbell (1)", "Control", "Get Currency", "Inactive")]
+    [InlineData("Crawbell", "Control", "Reach Out", "Inert")]
+    [InlineData("Webshot Scene", "Repair webshot", "Look Up End", "No Silkshot")]
+    [InlineData("court_door", "Door", "Open", "Open")]
+    [InlineData("Crawbell (1)", "Control", "Installed", null)]
+    public void ReplayedPartnerStateMapsAlternatePartnerStates(
+        string obj,
+        string fsm,
+        string state,
+        string? expected) =>
+        Assert.Equal(expected, SyncedObjects.ReplayedPartnerState(obj, fsm, state));
 
     [Fact]
     public void LocalOnlyCoversCameraAndShieldControl()
     {
         Assert.True(SyncedObjects.IsLocalOnly("Camera Control"));
         Assert.True(SyncedObjects.IsLocalOnly("Shield Collider"));
+        Assert.True(SyncedObjects.IsLocalOnly("Suck Objects"));
         Assert.False(SyncedObjects.IsLocalOnly("Control"));
     }
+
+    [Theory]
+    [InlineData("Bone Worm (1)", true)]
+    [InlineData("Dustroach Pollywog (3)", true)]
+    [InlineData("Dustroach (1)", false)]
+    public void ShortLivedSkipsArrivalSnapshotsForPooledEnemies(string obj, bool expected) =>
+        Assert.Equal(expected, SyncedObjects.IsShortLived(obj));
+
+    [Theory]
+    [InlineData("Arm", "Control", "Scales Plat (2)", true)]
+    [InlineData("Arm", "Control", "Scales Plat L (1)", true)]
+    [InlineData("Arm", "Control", "Ant Queen BG NPC", false)]
+    [InlineData("Arm", "Control", null, false)]
+    public void ScalesArmMatchesOnlyUnderScalesPlatParents(
+        string obj,
+        string fsm,
+        string? parent,
+        bool expected) =>
+        Assert.Equal(expected, SyncedObjects.IsEitherTriggers(obj, fsm, parent));
+
+    [Theory]
+    [InlineData("March Group Control", "Control", "March L", true)]
+    [InlineData("March Group Control", "Control", "March R", true)]
+    [InlineData("March Group Control", "Control", "Handmaiden", true)]
+    [InlineData("March Group Control", "Control", "None", true)]
+    [InlineData("March Group Control", "Control", "Init", false)]
+    [InlineData("March Groups", "Control", "State 1", true)]
+    [InlineData("March Groups", "Control", "March L", true)]
+    [InlineData("March Groups", "Control", "March R", true)]
+    [InlineData("March Groups", "Control", "State 3", false)]
+    public void ArrivalStatesMatchNonHpRoomSetupFsms(string obj, string fsm, string state, bool expected) =>
+        Assert.Equal(expected, SyncedObjects.IsArrivalState(obj, fsm, state));
 }

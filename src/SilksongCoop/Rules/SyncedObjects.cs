@@ -25,6 +25,19 @@ internal static class SyncedObjects
         ("Vampire Gnat Scene", "Control"),
         ("Shakra Fighter", "Control"),
         ("Garmond Fighter", "Control"),
+        ("Quest Bell Dropper", "Control"),
+        ("Spinner BellShot", "Control"),
+        ("Charge Drillers", "Control"),
+        ("Zap Worm Lightning", "Control"),
+        ("Corpse Coral Warrior Grey", "Control"),
+        ("Kitchen Pipe Gong", "Gong Hit Reaction"),
+        ("Dustroach Pollywog Spawner", "Control"),
+        ("Boss Summon Crew", "Control"),
+        ("stake_trap_swing_repeater", "Control"),
+        ("Auto Slide Gate", "Control"),
+        ("March Group Control", "Control"),
+        ("March Groups", "Control"),
+        ("Spear", "Control"),
     ];
 
     /// <summary>
@@ -43,17 +56,62 @@ internal static class SyncedObjects
         ("understore propeller", "Control"),
         ("Spike Balls", "Control"),
         ("Splinter Queen", "Control"),
+        ("HarpShots", "Control"),
+        ("Boss Scene", "Boss AI"),
+        ("Coral Conch Driller Giant Mourn", "Control"),
+        ("Charge Drillers", "Control"),
+        ("Coral Conch Driller Roar", "Control"),
+        ("Corpse Coral Warrior Grey", "Control"),
+        ("Stals", "FSM"),
+        ("Kitchen Pipe Gong", "Gong Hit Reaction"),
+        ("Dustroach Pollywog Spawner", "Control"),
+        ("Boss Summon Crew", "Control"),
+        ("stake_trap_swing_repeater", "Control"),
+        ("Auto Slide Gate", "Control"),
+        ("March Group Control", "Control"),
+        ("March Groups", "Control"),
+        ("Spear", "Control"),
     ];
 
     /// <summary>
     /// Events only sent by an owner's random-child boss/hive spawner (including delayed sends like
-    /// Splinter Queen's 0.5 s SUMMON, 9.21): a mirror's own random pick must not relay them back.
+    /// Splinter Queen's 0.5 s SUMMON, 9.21) or internal mirror checks on droppers/bosses: a mirror's own
+    /// timer or random pick must not relay them back while player-hit/pickup events still relay.
     /// </summary>
     private static readonly (string Prefix, string Fsm, string Event)[] UnrelayedEvents =
     [
         ("Stick Insect Flyer", "Control", "SUMMON"),
         ("Shellwood Wasp", "Control", "SPAWN BG"),
         ("Shellwood Wasp", "Control", "SPAWN SHOOT"),
+        ("Quest Bell Dropper", "Control", "NEXT"),
+        ("Quest Bell Dropper", "Control", "TIME OUT"),
+        ("Quest Bell Dropper", "Control", "STANDARD"),
+        ("Quest Bell Dropper", "Control", "SILVER"),
+        ("Quest Bell Dropper", "Control", "NOT ACTIVE"),
+        ("Wisp Pyre Effigy", "Summon Control", "RETRY"),
+        ("Wisp Pyre Effigy", "Summon Control", "LOCK"),
+        ("Wisp Pyre Effigy", "Summon Control", "END"),
+        ("Wisp Pyre Effigy", "Summon Control", "FLAME WAVE"),
+        ("Wisp Pyre Effigy", "Summon Control", "BROKEN"),
+        ("Driller ", "Control", "ATTACK H"),
+        ("Driller ", "Control", "ATTACK V"),
+        ("Driller ", "Control", "ATTACK HT"),
+        ("Driller ", "Control", "ATTACK HB"),
+        ("Driller ", "Control", "ATTACK VL"),
+        ("Driller ", "Control", "ATTACK VR"),
+        ("Driller ", "Control", "SHOOT"),
+        ("Driller ", "Control", "STOMP"),
+        ("Driller ", "Control", "SING L"),
+        ("Driller ", "Control", "SING R"),
+        ("Driller ", "Control", "BATTLE START G"),
+        ("Driller ", "Control", "BATTLE START R"),
+        ("Driller ", "Control", "CHARGE L"),
+        ("Driller ", "Control", "CHARGE R"),
+        ("Bolt ", "Control", "ATTACK"),
+        ("Zap Worm Lightning", "Control", "ATTACK"),
+        ("Zap Core Enemy", "Control", "RETRY"),
+        ("Spear", "Control", "FIRE"),
+        ("Spear", "Control", "COLLIDE"),
     ];
 
     /// <summary>Owner-run objects that go once per room visit, and the FSM bool set as they go.</summary>
@@ -70,9 +128,22 @@ internal static class SyncedObjects
         ("Caravan Lech Strung Up", "Control"),
         ("Battle Scene Init", "Start Control"),
         ("Hunter Sickle Trap", "Control"),
+        ("Bell Wall Tall (5)", "Control"),
+        ("Initial Servitor Scene", "Control"),
+        ("kitchen_gong", "Tink Hit Force"),
     ];
 
-    /// <summary>Each game runs them (name prefix); the state a trigger leads to is replayed (7.6).</summary>
+    /// <summary>Room-setup FSMs without HP whose active state an arriving mirror needs first.</summary>
+    private static readonly (string Object, string Fsm, string[] States)[] ArrivalStateEntries =
+    [
+        ("March Group Control", "Control", ["March L", "March R", "Handmaiden", "None"]),
+        ("March Groups", "Control", ["State 1", "March L", "March R"]),
+    ];
+
+    /// <summary>
+    /// Each game runs them (name prefix); the state a trigger leads to is replayed (7.6), or an alternate
+    /// partner state when replaying the trigger itself would double-pay (Crawbell).
+    /// </summary>
     private static readonly StateEntry[] Replayed =
     [
         new("explode_wall", "Control", "Strike"),
@@ -90,6 +161,22 @@ internal static class SyncedObjects
         new("Ambush Scene", "Control", "Ambush Pause"),
         new("court_door", "Door", "Open"),
         new("Battle Start", "Battle Start", "Enter"),
+        new("Crawbell", "Control", "Get Currency", "Inactive"),
+        new("Crawbell", "Control", "Reach Out", "Inert"),
+        new("Webshot Scene", "Repair webshot", "Look Up End", "No Silkshot"),
+        new("Song_Gate_set", "Control", "Crack"),
+        new("Lace NPC Blasted Bridge", "Control", "Take Control"),
+        new("Courier ", "Cower", "Fly Antic"),
+        new("Plat Collider", "Detect Landing", "Break Antic"),
+        new("Dust Trap Spike Dropper", "Control", "Fall Antic"),
+        new("Dust Trap Spike Plate", "Control", "Step"),
+        new("Swamp Trap Wire", "Control", "Snap"),
+        new("Flea Rescue Scared", "Control", "Rescue 1"),
+        new("Grindle Chest Thief", "Control", "Rummaging"),
+        new("Grindle Chest Thief", "Control", "RummageToLeave"),
+        new("Lace NPC Citadel Meet", "Control", "Take Control"),
+        new("Vine", "Vine Cut", "Destroy"),
+        new("song_tower_right_gate", "Control", "Open"),
     ];
 
     /// <summary>FSM pickups (name prefix) and the state a take enters: one take per world (7.3).</summary>
@@ -124,10 +211,16 @@ internal static class SyncedObjects
     ];
 
     /// <summary>
-    /// FSMs that stay local to each player: camera controllers (Song Golem, 7.022) and facing-gated front
-    /// shield colliders (Seth, Coral Judge, Song Automaton Shield, 9.25) so flanking players hit the back.
+    /// FSMs that stay local to each player: camera controllers (Song Golem, 7.022), facing-gated front
+    /// shield colliders (Seth, Coral Judge, Song Automaton Shield, 9.25), and local rigidbody pull zones
+    /// (Swamp Shaman, 12.53).
     /// </summary>
-    private static readonly HashSet<string> LocalOnly = ["Camera Control", "Shield Collider"];
+    private static readonly HashSet<string> LocalOnly =
+    [
+        "Camera Control",
+        "Shield Collider",
+        "Suck Objects",
+    ];
 
     public static bool IsHeroWounder(string fsm) => HeroWounders.Contains(fsm);
 
@@ -137,7 +230,7 @@ internal static class SyncedObjects
     /// Pooled enemies that come and go each second (name prefix): an arrival snapshot of them is stale on
     /// arrival and leaves the copy stuck, so they only follow live state switches (5.29).
     /// </summary>
-    private static readonly string[] ShortLived = ["Bone Worm"];
+    private static readonly string[] ShortLived = ["Bone Worm", "Dustroach Pollywog"];
 
     public static bool IsShortLived(string objectName) =>
         ShortLived.Any(objectName.StartsWith);
@@ -155,11 +248,24 @@ internal static class SyncedObjects
     public static string? SpentFlag(string objectName, string fsm) =>
         OnceOnly.FirstOrDefault(entry => entry.Fsm == fsm && objectName.StartsWith(entry.Prefix)).Flag;
 
-    public static bool IsEitherTriggers(string objectName, string fsm) =>
-        EitherTriggers.Contains((objectName, fsm));
+    public static bool IsEitherTriggers(string objectName, string fsm, string? parentName = null) =>
+        EitherTriggers.Contains((objectName, fsm)) || IsScalesArm(objectName, fsm, parentName);
+
+    public static bool IsScalesArm(string objectName, string fsm, string? parentName) =>
+        objectName == "Arm" && fsm == "Control" && parentName?.StartsWith("Scales Plat") == true;
+
+    public static bool IsArrivalState(string objectName, string fsm, string state) =>
+        ArrivalStateEntries.Any(e => e.Object == objectName && e.Fsm == fsm && e.States.Contains(state));
 
     public static bool IsReplayed(string objectName, string fsm, string state) =>
-        Replayed.Any(entry => entry.Matches(objectName, fsm, state));
+        ReplayedPartnerState(objectName, fsm, state) is not null;
+
+    /// <summary>State to enter on the partner's copy when this state starts here, else null.</summary>
+    public static string? ReplayedPartnerState(string objectName, string fsm, string state)
+    {
+        StateEntry? match = Replayed.FirstOrDefault(entry => entry.Matches(objectName, fsm, state));
+        return match is null ? null : match.PartnerState ?? match.State;
+    }
 
     public static bool IsReplayedFsm(string objectName, string fsm) =>
         Replayed.Any(entry => entry.Fsm == fsm && objectName.StartsWith(entry.Prefix));
@@ -178,7 +284,7 @@ internal static class SyncedObjects
         LocalUiFsms.Any(entry => entry.Fsm == fsm && objectName.StartsWith(entry.Prefix));
 
     /// <summary>An FSM state on objects whose name starts with <see cref="Prefix"/>.</summary>
-    private sealed record StateEntry(string Prefix, string Fsm, string State)
+    private sealed record StateEntry(string Prefix, string Fsm, string State, string? PartnerState = null)
     {
         public bool Matches(string objectName, string fsm, string state) =>
             (Fsm, State) == (fsm, state) && objectName.StartsWith(Prefix);

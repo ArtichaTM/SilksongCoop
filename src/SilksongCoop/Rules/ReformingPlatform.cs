@@ -7,13 +7,14 @@ namespace SilksongCoop.Rules;
 internal readonly record struct FsmLink(string Event, string To);
 
 /// <summary>
-/// An FSM with "Break"/"Reform" or "Drop"/"Return" (with antic) states: a platform that crumbles or drops
-/// when touched and builds itself back. A break starts when the FSM leaves a resting state for a trigger:
-/// the break/drop state, or an antic finishing into it.
+/// An FSM with "Break"/"Reform", "Destroy"/"Reform" or "Drop"/"Return" (with antic) states: a platform that
+/// crumbles, shatters or drops when touched/hit and builds itself back. A break starts when the FSM leaves a
+/// resting state for a trigger: the break/destroy/drop state, or an antic finishing into it.
 /// </summary>
 internal sealed class ReformingPlatform
 {
     private const string Break = "Break";
+    private const string Destroy = "Destroy";
     private const string Reform = "Reform";
     private const string Drop = "Drop";
     private const string Return = "Return";
@@ -56,6 +57,10 @@ internal sealed class ReformingPlatform
         if (fsm.ContainsKey(Break) && fsm.ContainsKey(Reform))
         {
             return Break;
+        }
+        if (fsm.ContainsKey(Destroy) && fsm.ContainsKey(Reform))
+        {
+            return Destroy;
         }
         bool dropPlat = fsm.ContainsKey(Drop) && fsm.ContainsKey(Return)
             && (fsm.ContainsKey(DropAntic) || fsm.ContainsKey(ReturnAntic));

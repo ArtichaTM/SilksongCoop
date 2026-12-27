@@ -55,6 +55,8 @@ internal sealed class EnemySync : Module
 
     // Objects the game made at the scene root (a corpse's gnat): their root index differs per game (2.37).
     private static readonly Dictionary<GameObject, int> SpawnedIds = [];
+    private static readonly Dictionary<(int MakerId, string Fsm, string State), int> CreatedCounts = [];
+    private static readonly HashSet<GameObject> FsmCreated = [];
 
     private readonly Dictionary<int, Tracked> _enemies = [];
     private readonly Dictionary<HealthManager, Tracked> _byHealth = [];
@@ -64,6 +66,7 @@ internal sealed class EnemySync : Module
     private readonly Dictionary<Fsm, (string State, HashSet<string> Events)> _relayed = [];
     private readonly HashSet<Fsm> _localGates = [];
     private readonly HashSet<Fsm> _caughtUp = [];
+    private readonly HashSet<BattleScene> _startedBattles = [];
     private readonly Dictionary<FsmStateAction, float> _rolls = [];
     private float _nextFrame;
     private float _lastIndex = -ReindexCooldown;
@@ -106,6 +109,7 @@ internal sealed class EnemySync : Module
         session.On(MessageType.EnemyDied, OnDied);
         session.On(MessageType.RoomSnapshot, OnSnapshot);
         session.On(MessageType.HazardsSpent, OnHazardsSpent);
+        session.On(MessageType.RandomChildPicked, OnRandomChildPicked);
         session.On(MessageType.BattleStart, OnBattleStart);
     }
 
@@ -221,14 +225,25 @@ internal sealed class EnemySync : Module
         {
             RandomFloatEither either => Random.Range(0, 100) < 50 ? either.value1.Value : either.value2.Value,
             RandomFloat range => Random.Range(range.min.Value, range.max.Value),
+            GetRandomChild child => PreRollChild(child),
             _ => 0f,
         };
         _rolls[action] = value;
         return value;
     }
 
-    private static IEnumerable<FsmStateAction> RollsOf(FsmState state) =>
-        (state.Actions ?? []).Where(action => action is RandomFloat or RandomFloatEither && action.Enabled);
+    private static float PreRollChild(GetRandomChild action)
+    {
+        GameObject? parent = action.Fsm?.GetOwnerDefaultTarget(action.gameObject);
+        int count = parent ? parent!.transform.childCount : 0;
+        return count > 0 ? Random.Range(0, count) : -1f;
+    }
+
+    private static IEnumerable<FsmStateAction> RollsOf(FsmState state)
+    {
+        return (state.Actions ?? [])
+            .Where(action => action is RandomFloat or RandomFloatEither or GetRandomChild && action.Enabled);
+    }
 
     /// <param name="at">Owner-run objects without HP get no frames; their position rides along.</param>
     private void SendState(int id, string fsmName, string state, List<float> rolls, Vector2? at = null)
@@ -304,13 +319,34 @@ internal sealed class EnemySync : Module
         {
             return;
         }
+        (int? damage, float? direction, float? magnitude) = DamagePayload(state, fsmEvent.Name);
         int id = IdOf(fsm.GameObject);
         Session?.Send(MessageType.FsmEventRelay, w => w
             .Int(id)
             .String(fsm.Name)
             .String(state.Name)
-            .String(fsmEvent.Name));
+            .String(fsmEvent.Name)
+            .Bool(damage.HasValue).Int(damage ?? 0)
+            .Bool(direction.HasValue).Float(direction ?? 0f)
+            .Bool(magnitude.HasValue).Float(magnitude ?? 0f));
         Report($"relay out {fsm.GameObject.name} [{fsm.Name}] {state.Name} -{fsmEvent.Name}-> {Where(fsm)}");
+    }
+
+    private static (int? Damage, float? Direction, float? Magnitude) DamagePayload(
+        FsmState state,
+        string eventName)
+    {
+        foreach (ReceivedDamageBase hit in (state.Actions ?? []).OfType<ReceivedDamageBase>())
+        {
+            if (MatchesDamageEvent(hit, eventName))
+            {
+                int? damage = hit.storeDamageDealt is { IsNone: false } dealt ? dealt.Value : null;
+                float? direction = hit.storeDirection is { IsNone: false } dir ? dir.Value : null;
+                float? magnitude = hit.storeMagnitudeMultiplier is { IsNone: false } mag ? mag.Value : null;
+                return (damage, direction, magnitude);
+            }
+        }
+        return (null, null, null);
     }
 
     private static bool IsUnrelayed(Fsm fsm) =>
@@ -388,6 +424,7 @@ internal sealed class EnemySync : Module
 
     public void ReportBattleStart(BattleScene battle)
     {
+        _startedBattles.Add(battle);
         if (!Applying && Coop.Rooms.PartnerHere)
         {
             int id = IdOf(battle.gameObject);
@@ -403,8 +440,11 @@ internal sealed class EnemySync : Module
             return;
         }
         int room = Coop.Rooms.CurrentHash;
+        SendRandomChildren(room);
+        SendArrivalStates();
         List<Tracked> alive = _enemies.Values
             .Where(enemy => enemy.Health && !SyncedObjects.IsShortLived(enemy.Health.name))
+            .OrderBy(enemy => FsmCreated.Contains(enemy.Health.gameObject))
             .ToList();
         for (int start = 0; start < alive.Count; start += SnapshotChunk)
         {
@@ -419,6 +459,64 @@ internal sealed class EnemySync : Module
             });
         }
         SendSpentHazards(room);
+    }
+
+    /// <summary>Non-HP room-setup FSMs (March Groups, Scales Plat arms) match the owner on arrival.</summary>
+    private void SendArrivalStates()
+    {
+        PlayMakerFSM[] fsms = Object.FindObjectsByType<PlayMakerFSM>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+        foreach (PlayMakerFSM fsm in fsms)
+        {
+            GameObject go = fsm.gameObject;
+            string? state = fsm.ActiveStateName;
+            if (!go.activeInHierarchy || !Coop.Rooms.Holds(go.scene) || string.IsNullOrEmpty(state))
+            {
+                continue;
+            }
+            string? parent = go.transform.parent ? go.transform.parent.name : null;
+            if (SyncedObjects.IsArrivalState(go.name, fsm.FsmName, state!))
+            {
+                SendState(IdOf(go), fsm.FsmName, state!, []);
+            }
+            else if (SyncedObjects.IsScalesArm(go.name, fsm.FsmName, parent))
+            {
+                SendScalesArmState(fsm, state!);
+            }
+        }
+    }
+
+    private void SendScalesArmState(PlayMakerFSM fsm, string state)
+    {
+        int id = IdOf(fsm.gameObject);
+        if (state == "Locked")
+        {
+            string? lockState = fsm.FsmVariables.FindFsmString("Lock Event")?.Value switch
+            {
+                "LOCK L" => "Lock L",
+                "LOCK M" => "Lock M",
+                "LOCK R" => "Lock R",
+                _ => null,
+            };
+            if (lockState is not null)
+            {
+                SendState(id, fsm.FsmName, lockState, []);
+            }
+            SendState(id, fsm.FsmName, "Locked", []);
+            return;
+        }
+        if (fsm.FsmVariables.FindFsmBool("Tilted L")?.Value == true)
+        {
+            SendState(id, fsm.FsmName, "Tink L", []);
+            SendState(id, fsm.FsmName, "Set", []);
+        }
+        else if (fsm.FsmVariables.FindFsmBool("Tilted R")?.Value == true)
+        {
+            SendState(id, fsm.FsmName, "Tink R", []);
+            SendState(id, fsm.FsmName, "Set", []);
+        }
+        SendState(id, fsm.FsmName, "Idle", []);
     }
 
     /// <summary>Hazards without HP that went already (a fallen boulder) are gone for the partner.</summary>
@@ -459,6 +557,102 @@ internal sealed class EnemySync : Module
         }
     }
 
+    /// <summary>Room-load random spawns (Coral_38 patterns, Crypt Worms) match the owner.</summary>
+    private void SendRandomChildren(int room)
+    {
+        List<(int Id, int Index)> picks = [];
+        ActivateRandomChild[] pickers = Object.FindObjectsByType<ActivateRandomChild>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+        foreach (ActivateRandomChild picker in pickers)
+        {
+            if (IsGameplayPicker(picker) && ChildrenOf(picker).Length > 0)
+            {
+                picks.Add((IdOf(picker.gameObject), ActiveChildIndex(picker)));
+            }
+        }
+        if (picks.Count == 0)
+        {
+            return;
+        }
+        Session?.Send(MessageType.RandomChildPicked, w =>
+        {
+            w.Int(room).Int(picks.Count);
+            picks.ForEach(pick => w.Int(pick.Id).Int(pick.Index));
+        });
+    }
+
+    private bool IsGameplayPicker(ActivateRandomChild picker)
+    {
+        if (!picker.gameObject.activeInHierarchy || !Coop.Rooms.Holds(picker.gameObject.scene))
+        {
+            return false;
+        }
+        return picker.GetComponentInChildren<HealthManager>(true)
+            || picker.GetComponentInChildren<PlayMakerFSM>(true);
+    }
+
+    private static int ActiveChildIndex(ActivateRandomChild picker)
+    {
+        Transform[] children = ChildrenOf(picker);
+        for (int i = 0; i < children.Length; i++)
+        {
+            if (children[i] && children[i].gameObject.activeSelf)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private static Transform[] ChildrenOf(ActivateRandomChild picker)
+    {
+        if (picker.children is { Length: > 0 } listed)
+        {
+            return listed;
+        }
+        int count = picker.transform.childCount;
+        Transform[] found = new Transform[count];
+        for (int i = 0; i < count; i++)
+        {
+            found[i] = picker.transform.GetChild(i);
+        }
+        return found;
+    }
+
+    private void OnRandomChildPicked(PacketReader reader)
+    {
+        bool forThisRoom = reader.Int() == Coop.Rooms.CurrentHash;
+        int count = reader.Int();
+        Dictionary<int, int> picks = [];
+        for (int i = 0; i < count; i++)
+        {
+            picks[reader.Int()] = reader.Int();
+        }
+        if (!forThisRoom || !Mirroring || picks.Count == 0)
+        {
+            return;
+        }
+        ActivateRandomChild[] pickers = Object.FindObjectsByType<ActivateRandomChild>(
+            FindObjectsInactive.Include,
+            FindObjectsSortMode.None);
+        foreach (ActivateRandomChild picker in pickers)
+        {
+            if (!IsGameplayPicker(picker) || !picks.TryGetValue(IdOf(picker.gameObject), out int chosen))
+            {
+                continue;
+            }
+            Transform[] children = ChildrenOf(picker);
+            for (int i = 0; i < children.Length; i++)
+            {
+                if (children[i])
+                {
+                    children[i].gameObject.SetActive(i == chosen);
+                }
+            }
+        }
+    }
+
     public static int IdOf(GameObject go)
     {
         for (Transform made = go.transform; made != null; made = made.parent)
@@ -481,6 +675,11 @@ internal sealed class EnemySync : Module
     /// </summary>
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (mode == LoadSceneMode.Single)
+        {
+            CreatedCounts.Clear();
+            FsmCreated.RemoveWhere(made => !made);
+        }
         IEnumerable<HealthManager> enemies = scene.GetRootGameObjects()
             .SelectMany(root => root.GetComponentsInChildren<HealthManager>(true));
         foreach (HealthManager health in enemies)
@@ -489,6 +688,35 @@ internal sealed class EnemySync : Module
             {
                 KeepId(health.gameObject);
             }
+        }
+    }
+
+    /// <summary>Enemies instantiated via PlayMaker CreateObject get deterministic maker-based ids.</summary>
+    public void OnObjectCreated(Fsm fsm, GameObject made)
+    {
+        GameObject maker = fsm.GameObject;
+        if (!made || !maker || maker.GetComponentInParent<HeroController>(true))
+        {
+            return;
+        }
+        HealthManager[] enemies = made.GetComponentsInChildren<HealthManager>(true);
+        if (enemies.Length == 0)
+        {
+            return;
+        }
+        (int MakerId, string Fsm, string State) key = (IdOf(maker), fsm.Name, fsm.ActiveStateName ?? "");
+        int seq = CreatedCounts.TryGetValue(key, out int prev) ? prev + 1 : 1;
+        CreatedCounts[key] = seq;
+        SpawnedIds[made] = Fnv.Hash($"{key.MakerId:x8}/{key.Fsm}/{key.State}/{seq}");
+        FsmCreated.Add(made);
+        foreach (HealthManager health in enemies)
+        {
+            if (_byHealth.TryGetValue(health, out Tracked? early))
+            {
+                _byHealth.Remove(health);
+                _enemies.Remove(early.Id);
+            }
+            Track(health);
         }
     }
 
@@ -522,6 +750,7 @@ internal sealed class EnemySync : Module
         _relayed.Clear();
         _localGates.Clear();
         _caughtUp.Clear();
+        _startedBattles.Clear();
         _rolls.Clear();
         AlertPatches.ClearActivationRanges();
         SpawnedIds.Keys.Where(made => !made).ToList().ForEach(made => SpawnedIds.Remove(made));
@@ -579,8 +808,9 @@ internal sealed class EnemySync : Module
             return FsmMode.Authority;
         }
         bool persistent = go.GetComponent<PersistentBoolItem>() || go.GetComponent<PersistentIntItem>();
+        string? parent = go.transform.parent ? go.transform.parent.name : null;
         bool named = fsm.Name == "BG Control" || SharedKeywords.Any(word => fsm.Name.Contains(word))
-            || SyncedObjects.IsEitherTriggers(go.name, fsm.Name);
+            || SyncedObjects.IsEitherTriggers(go.name, fsm.Name, parent);
         bool rescue = go.name.StartsWith(FleaRescue) && ReactsToHits(fsm);
         // A synced hero cutscene (Tut_01 Weakness Scene) has both games resetting each other.
         return (persistent || named || rescue) && !HeroCutscenes.Drives(fsm) ? FsmMode.Shared : FsmMode.None;
@@ -740,6 +970,9 @@ internal sealed class EnemySync : Module
         string fsmName = reader.String();
         string state = reader.String();
         string eventName = reader.String();
+        int? damage = reader.Bool() ? reader.Int() : IgnoreInt(reader);
+        float? direction = reader.Bool() ? reader.Float() : IgnoreFloat(reader);
+        float? magnitude = reader.Bool() ? reader.Float() : IgnoreFloat(reader);
         if (Mirroring || FindFsm(id, fsmName) is not { } component || component.ActiveStateName != state)
         {
             return;
@@ -750,7 +983,7 @@ internal sealed class EnemySync : Module
             AlertPatches.TrustPartner(component.gameObject);
             try
             {
-                SetRelayedDamager(component.Fsm, eventName);
+                SetRelayedDamager(component.Fsm, eventName, damage, direction, magnitude);
                 component.SendEvent(eventName);
             }
             finally
@@ -761,21 +994,56 @@ internal sealed class EnemySync : Module
         }
     }
 
-    /// <summary>
-    /// A relayed hit (Enemy Break Cage, 7.069) leaves ReceivedDamage's stored Damager null on the owner;
-    /// CheckTargetDirection then finishes without firing L/R and hangs the FSM. Fill it with the partner.
-    /// </summary>
-    private void SetRelayedDamager(Fsm fsm, string eventName)
+    private static int? IgnoreInt(PacketReader reader)
     {
-        if (Coop.Heroes.PartnerTransform is not { } partner || fsm.ActiveState is not { } state)
+        reader.Int();
+        return null;
+    }
+
+    private static float? IgnoreFloat(PacketReader reader)
+    {
+        reader.Float();
+        return null;
+    }
+
+    /// <summary>
+    /// A relayed hit (Enemy Break Cage 7.069, Wisp Pyre Effigy 10.17) leaves ReceivedDamage outputs unset on
+    /// the owner: Damager stays null (hanging CheckTargetDirection) and Damage Dealt stays zero. Fill them
+    /// from the partner and the mirror's hit payload.
+    /// </summary>
+    private void SetRelayedDamager(
+        Fsm fsm,
+        string eventName,
+        int? damage,
+        float? direction,
+        float? magnitude)
+    {
+        if (fsm.ActiveState is not { } state)
         {
             return;
         }
+        GameObject? partner = Coop.Heroes.PartnerTransform ? Coop.Heroes.PartnerTransform!.gameObject : null;
         foreach (ReceivedDamageBase hit in (state.Actions ?? []).OfType<ReceivedDamageBase>())
         {
-            if (MatchesDamageEvent(hit, eventName) && hit.storeGameObject is { IsNone: false } stored)
+            if (!MatchesDamageEvent(hit, eventName))
             {
-                stored.Value = partner.gameObject;
+                continue;
+            }
+            if (partner && hit.storeGameObject is { IsNone: false } stored)
+            {
+                stored.Value = partner;
+            }
+            if (damage.HasValue && hit.storeDamageDealt is { IsNone: false } dealt)
+            {
+                dealt.Value = damage.Value;
+            }
+            if (direction.HasValue && hit.storeDirection is { IsNone: false } dir)
+            {
+                dir.Value = direction.Value;
+            }
+            if (magnitude.HasValue && hit.storeMagnitudeMultiplier is { IsNone: false } mag)
+            {
+                mag.Value = magnitude.Value;
             }
         }
     }
@@ -852,7 +1120,7 @@ internal sealed class EnemySync : Module
         int id = reader.Int();
         BattleScene? battle = Object.FindObjectsByType<BattleScene>(FindObjectsSortMode.None)
             .FirstOrDefault(b => IdOf(b.gameObject) == id);
-        if (battle is null || battle.started)
+        if (battle is null || battle.started || !_startedBattles.Add(battle))
         {
             return;
         }
@@ -907,7 +1175,13 @@ internal sealed class EnemySync : Module
             if (forThisRoom && Mirroring && _enemies.TryGetValue(id, out Tracked? enemy) && enemy.Health)
             {
                 ApplySnapshot(enemy, dead, active, hp, position, scaleX);
-                states.ForEach(entry => SetState(FindFsm(entry.Object, entry.Fsm), entry.State));
+                foreach ((int objId, string fsmName, string state) in states)
+                {
+                    if (FindFsm(objId, fsmName) is { } fsm && fsm.ActiveStateName != state)
+                    {
+                        SetState(fsm, state);
+                    }
+                }
             }
         }
     }
@@ -952,6 +1226,12 @@ internal sealed class EnemySync : Module
             foreach (string step in StartChain(component.Fsm, state))
             {
                 EnterState(component, step);
+            }
+            if (state is "Call Pause" or "Call"
+                && component.Fsm.HasState("Wait")
+                && component.FsmVariables.FindFsmGameObject("Handmaiden") is { Value: null })
+            {
+                EnterState(component, "Wait");
             }
             EnterState(component, state);
         }
@@ -1024,6 +1304,8 @@ internal sealed class EnemySync : Module
     /// <summary>A death the partner already had, not reported back; loot drops here too.</summary>
     private static void DieQuietly(HealthManager health, float? direction, AttackTypes attack)
     {
+        bool special = health.hasSpecialDeath;
+        health.hasSpecialDeath = false;
         RemoteDeath = true;
         try
         {
@@ -1032,6 +1314,10 @@ internal sealed class EnemySync : Module
         finally
         {
             RemoteDeath = false;
+            if (health.deathReset)
+            {
+                health.hasSpecialDeath = special;
+            }
         }
     }
 

@@ -1,0 +1,3 @@
+# ReceivedDamageBase / ReceivedDamage [note by main 2026-12-27]
+PlayMaker action base (`ReceivedDamageBase.RespondToHit`) that subscribes via `ReceivedDamageProxy`, writes `storeGameObject`, `storeDamageDealt`, `storeDirection`, and `storeMagnitudeMultiplier` on the FSM, and fires `sendEvent` (plus `sendEventHeavy`/`Spikes`/`Lava`/`Lightning` when matched).
+In `Belltown_08`, `Wisp Pyre Effigy [Take Damage]` and `Brazier Arm BL..TR [wisp_brazier_arm]` are the only FSMs in the game that store `storeDamageDealt` and subtract it from an FSM `HP` int variable (`Brazier Arm`'s `Recover` state leaves `storeDamageDealt` unset and reuses the last stored `Damage Dealt` in `Hit`). Any relayed hit event must carry those stored outputs or the owner subtracts 0.

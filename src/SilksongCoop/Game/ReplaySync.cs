@@ -35,11 +35,12 @@ internal sealed class ReplaySync : Module
     public void OnSwitch(Fsm fsm, FsmState toState)
     {
         GameObject go = fsm.GameObject;
-        if (_applying || !go || !SyncedObjects.IsReplayed(go.name, fsm.Name, toState.Name))
+        if (_applying || !go
+            || SyncedObjects.ReplayedPartnerState(go.name, fsm.Name, toState.Name) is not { } partnerState)
         {
             return;
         }
-        (int Id, string Fsm, string State) key = (EnemySync.IdOf(go), fsm.Name, toState.Name);
+        (int Id, string Fsm, string State) key = (EnemySync.IdOf(go), fsm.Name, partnerState);
         if (!_entered.Add(key) || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(go.scene))
         {
             return;
@@ -130,6 +131,11 @@ internal sealed class ReplaySync : Module
         {
             // Already gone here (the wall exploded on an earlier visit).
             Coop.Log.LogInfo($"partner replayed {key.Fsm}/{key.State} ({key.Id:x8}); no copy here");
+            return;
+        }
+        if (target.TryGetComponent(out PlayMakerNPC activeNpc) && activeNpc.IsRunningDialogue)
+        {
+            // Leave an active local conversation to finish; jumping out would strand EndDialogue.
             return;
         }
         _applying = true;

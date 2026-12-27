@@ -23,6 +23,7 @@ internal static class HeroCutscenes
                 && HeroControl.IsControlCall(call.methodName.Value),
             SendMessage message => HeroControl.IsControlCall(message.functionCall?.FunctionName),
             HeroRelinquishControlDynamic => true,
+            RunDialogueBase => true,
             _ => false,
         });
     }

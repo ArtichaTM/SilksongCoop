@@ -42,6 +42,7 @@ internal sealed class LeverSync : Module
     {
         session.On(MessageType.LeverPulled, OnPulled);
         session.On(MessageType.ReceptacleUnlocked, OnReceptacleUnlocked);
+        session.On(MessageType.DialDoorRotated, OnDialDoorRotated);
     }
 
     public override void Dispose() => Coop.Rooms.Entered -= OnEntered;
@@ -60,6 +61,19 @@ internal sealed class LeverSync : Module
         {
             Send(MessageType.ReceptacleUnlocked, true, [EnemySync.IdOf(receptacle.gameObject)]);
         }
+    }
+
+    /// <summary>A rotating dial door started turning; partner turns to the same orientation.</summary>
+    public void OnLocalDialDoor(DialDoorBridge bridge, float direction)
+    {
+        if (Applying || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(bridge.gameObject.scene))
+        {
+            return;
+        }
+        int room = Coop.Rooms.CurrentHash;
+        int id = EnemySync.IdOf(bridge.gameObject);
+        bool target = bridge.isRotated;
+        Session?.Send(MessageType.DialDoorRotated, w => w.Int(room).Int(id).Float(direction).Bool(target));
     }
 
     /// <summary>Called by the game that was in the room first when the partner arrives.</summary>
@@ -121,6 +135,38 @@ internal sealed class LeverSync : Module
             {
                 Pull(plain, live);
             }
+        }
+    }
+
+    private void OnDialDoorRotated(PacketReader reader)
+    {
+        int room = reader.Int();
+        int id = reader.Int();
+        float direction = reader.Float();
+        bool target = reader.Bool();
+        DialDoorBridge? bridge = UnityEngine.Object
+            .FindObjectsByType<DialDoorBridge>(FindObjectsSortMode.None)
+            .FirstOrDefault(found => EnemySync.IdOf(found.gameObject) == id);
+        if (room != Coop.Rooms.CurrentHash || bridge is null || bridge.isRotated == target)
+        {
+            return;
+        }
+        Applying = true;
+        try
+        {
+            if (bridge.rotateRoutine != null)
+            {
+                bridge.moveRumble.CancelShake();
+                bridge.StopCoroutine(bridge.rotateRoutine);
+                bridge.rotateRoutine = null;
+                bridge.SetInitialRotation(!target);
+            }
+            bridge.isRotated = target;
+            bridge.rotateRoutine = bridge.StartCoroutine(bridge.MoveRotate(direction));
+        }
+        finally
+        {
+            Applying = false;
         }
     }
 

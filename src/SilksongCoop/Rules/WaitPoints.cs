@@ -31,6 +31,13 @@ internal static class WaitPoints
         ("Vampire Gnat Scene", "Control", "Idle", "ENTER"),
         ("Boss Scene", "Battle Control", "Idle", "ENTER"),
         ("Boss Scene", "Battle Control", "Start Tension", "ENTER"),
+        ("Boss Scene", "Control", "Encountered", "NEXT"),
+        ("Boss Scene", "Control", "Speak Ready", "SPOKEN"),
+        ("Zap Core Enemy", "Control", "Dormant", "ALERT"),
+        ("Coral Warrior Grey", "Control", "Sleep", "WAKE"),
+        ("Lace NPC Blasted Bridge", "Control", "Dormant", "ENTER"),
+        ("Wake Scene", "Control", "Idle", "ENTER"),
+        ("Lace NPC Citadel Meet", "Control", "Dormant", "ENTER"),
     ];
 
     public static bool Waits(string objectName, string fsm, string state, string fsmEvent) =>

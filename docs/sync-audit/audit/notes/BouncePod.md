@@ -2,3 +2,4 @@
 Bounce bloom: a nail/hit from the local hero pulls the hero to it and launches them (bouncePull -> DoBounce); it goes inert briefly, then re-arms. Static _currentBouncer ensures one pod at a time. HarpoonHook only raises hook start/end/cancel UnityEvents.
 Reads/writes only the local hero's motion; no PlayerData or scene bools.
 Coop angle: purely local per-hero movement; the only shared thing is the pod animation (replayed by HitResponseSync, without the inert time, tested 2026-10-26).
+Swamp exploding pods [main 2026-12-27]: in Bilewater (`Shadow_*`), `Swamp Bounce Pod` activates child `Antic Sprite` (`Do Explosion`), which plays a 0.7 s telegraph, triggers a damaging blast, and disables the pod collider in `Deactivate`. The collider is only re-enabled when `BouncePod.Update()` counts down `inertTimeLeft` (set by `BouncePod.DoBounce()` from `hitInertTime`), so activating `Antic Sprite` without setting `inertTimeLeft` leaves the pod collider disabled permanently.

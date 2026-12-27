@@ -1,3 +1,4 @@
 # TimedActivator (+ActivatorPlatform, CoralCrustTreeBranchStates) [note by agent 2.11]
 Hit (HitResponse or harpoon) on the activator makes its child ActivatingBase objects (tree branches, platforms, spike hazards) grow outward in distance-delayed waves for `duration` seconds, warn, then retract; deactivateOthers shuts other activators first. ActivatorPlatform platforms are breakable by hits (hitsToBreak).
 Touches: scene objects only (timers, colliders, hazards). No PlayerData, no persistence.
+Harpoon-only and cross-scene triggers [main 2026-12-27]: `StartActiveTimer()` is invoked from `HitResponse.OnHit` in most Coral rooms, from `HarpoonHook` without any `HitResponse` in `Memory_Coral_Tower`, and from bounce-pod/trigger events in `Clover_*` (44 uses across 13 scenes). `ActivatorPlatform` implements `IHitResponder` directly and resets its `hits` / `isBroken` counter in `OnActivate()` on each reactivation.

@@ -170,7 +170,9 @@ internal sealed class Pulls : Module
     /// <summary>D13 via F6: an arena's gates closing pulls an outside partner in.</summary>
     public void OnFsmSwitch(Fsm fsm, FsmState toState)
     {
-        bool closing = fsm.Name == "BG Control" && fsm.LastTransition?.EventName == "BG CLOSE";
+        bool isGate = fsm.Name == "BG Control"
+            || (fsm.GameObject && fsm.GameObject.name.Contains("Battle Gate"));
+        bool closing = isGate && fsm.LastTransition?.EventName == "BG CLOSE";
         bool exempt = EnemySync.Applying || PartnerWaits.Locking;
         if (!closing || !Coop.InCoop || exempt || Coop.Rooms.Current is not { } scene)
         {

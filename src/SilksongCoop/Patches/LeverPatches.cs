@@ -23,9 +23,27 @@ internal static class PlainLeverPatches
 {
     private static void Postfix(Lever __instance, IHitResponder.HitResponse __result)
     {
-        if (__result.response != IHitResponder.Response.None && Coop.Current is { InCoop: true } coop)
+        if (__result.response != IHitResponder.Response.None
+            && !__instance.GetComponentInParent<DialDoorBridge>()
+            && Coop.Current is { InCoop: true } coop)
         {
             coop.Levers.OnLocalPull(__instance);
+        }
+    }
+}
+
+/// <summary>Rotating dial bridges (Song_20b): sync the resulting orientation so hits never desync.</summary>
+[HarmonyPatch(typeof(DialDoorBridge), "OnLeverHitDelayed")]
+internal static class DialDoorBridgePatches
+{
+    private static void Prefix(DialDoorBridge __instance, out bool __state) =>
+        __state = __instance.rotateRoutine == null;
+
+    private static void Postfix(DialDoorBridge __instance, float rotateDirection, bool __state)
+    {
+        if (__state && __instance.rotateRoutine != null && Coop.Current is { InCoop: true } coop)
+        {
+            coop.Levers.OnLocalDialDoor(__instance, rotateDirection);
         }
     }
 }
