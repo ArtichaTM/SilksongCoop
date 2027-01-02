@@ -40,7 +40,6 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
     /// <summary>How long a partner's pause may wait for this game to allow pausing.</summary>
     private const float OpenGrace = 0.5f;
 
-    private bool _paused;
     private State _partner;
     private bool _partnerKnown;
     private State? _sent;
@@ -59,7 +58,6 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
     /// <summary>Called after the game paused or unpaused itself.</summary>
     public void OnLocalPause(bool paused)
     {
-        _paused = paused;
         if (!Coop.InCoop || GameRefs.Manager is not { } gm)
         {
             return;
@@ -105,7 +103,7 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
         {
             Send(state);
         }
-        if (Mode == PauseMode.Menu)
+        if (Mode == PauseMode.Menu && !GameRefs.InMenu && !Coop.Joining.Loading)
         {
             Follow(gm);
         }
@@ -113,6 +111,7 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
 
     public override void OnJoined()
     {
+        _partner = State.None;
         _sent = null;
         _partnerKnown = false;
         _want = Want.None;
@@ -120,7 +119,7 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
 
     public override void OnLeft()
     {
-        if (PartnerPaused && !_paused && Mode == PauseMode.Freeze && GameRefs.Manager is { } gm)
+        if (PartnerPaused && Mode == PauseMode.Freeze && GameRefs.Manager is { } gm && !IsPaused(gm))
         {
             Freeze(gm, false);
         }
@@ -139,7 +138,7 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
         {
             return;
         }
-        if (Mode == PauseMode.Freeze && was != PartnerPaused && !_paused)
+        if (Mode == PauseMode.Freeze && was != PartnerPaused && !IsPaused(gm))
         {
             Freeze(gm, PartnerPaused);
         }
@@ -166,9 +165,10 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
     /// <summary>Menu mode: opens or closes this menu after the partner's, once the game lets it.</summary>
     private void Follow(GameManager gm)
     {
+        bool paused = IsPaused(gm);
         if (_want == Want.Open)
         {
-            if (_paused)
+            if (paused)
             {
                 _want = Want.None;
             }
@@ -186,11 +186,11 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
         else if (_want == Want.Close)
         {
             // From a submenu the menu closes only once the player backs out to the pause screen.
-            if (!_paused)
+            if (!paused)
             {
                 _want = Want.None;
             }
-            else if (gm.ui.menuState == MainMenuState.PAUSE_MENU && gm.inputHandler.PauseAllowed)
+            else if (!IsSubmenu(gm.ui.menuState) && gm.inputHandler.PauseAllowed)
             {
                 _want = Want.None;
                 Toggle(gm);
@@ -220,10 +220,10 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
     private State Current(GameManager gm)
     {
         State state = State.None;
-        if (_paused)
+        if (IsPaused(gm))
         {
             state |= State.Paused;
-            if (gm.ui.menuState != MainMenuState.PAUSE_MENU)
+            if (IsSubmenu(gm.ui.menuState))
             {
                 state |= State.Submenu;
             }
@@ -233,6 +233,28 @@ internal sealed class PauseSync(Coop coop) : Module(coop)
             state |= State.CanPause;
         }
         return state;
+    }
+
+    private static bool IsPaused(GameManager gm) => gm.isPaused && gm.GameState == GameState.PAUSED;
+
+    private static bool IsSubmenu(MainMenuState menuState)
+    {
+        return menuState is
+            MainMenuState.OPTIONS_MENU
+            or MainMenuState.GAMEPAD_MENU
+            or MainMenuState.REMAP_GAMEPAD_MENU
+            or MainMenuState.ADVANCED_GAMEPAD_MENU
+            or MainMenuState.KEYBOARD_MENU
+            or MainMenuState.AUDIO_MENU
+            or MainMenuState.VIDEO_MENU
+            or MainMenuState.ADVANCED_VIDEO_MENU
+            or MainMenuState.OVERSCAN_MENU
+            or MainMenuState.BRIGHTNESS_MENU
+            or MainMenuState.GAME_OPTIONS_MENU
+            or MainMenuState.ACHIEVEMENTS_MENU
+            or MainMenuState.RESOLUTION_PROMPT
+            or MainMenuState.EXIT_PROMPT
+            or MainMenuState.QUIT_GAME_PROMPT;
     }
 
     /// <summary>The checks the game's Esc handling and <c>PauseGameToggle</c> make before opening.</summary>

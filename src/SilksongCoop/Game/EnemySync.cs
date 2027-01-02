@@ -461,7 +461,7 @@ internal sealed class EnemySync : Module
         SendSpentHazards(room);
     }
 
-    /// <summary>Non-HP room-setup FSMs (March Groups, Scales Plat arms) match the owner on arrival.</summary>
+    /// <summary>Non-HP synced FSMs match the owner on arrival so mirrors leave Pause/Init.</summary>
     private void SendArrivalStates()
     {
         PlayMakerFSM[] fsms = Object.FindObjectsByType<PlayMakerFSM>(
@@ -476,13 +476,17 @@ internal sealed class EnemySync : Module
                 continue;
             }
             string? parent = go.transform.parent ? go.transform.parent.name : null;
-            if (SyncedObjects.IsArrivalState(go.name, fsm.FsmName, state!))
-            {
-                SendState(IdOf(go), fsm.FsmName, state!, []);
-            }
-            else if (SyncedObjects.IsScalesArm(go.name, fsm.FsmName, parent))
+            if (SyncedObjects.IsScalesArm(go.name, fsm.FsmName, parent))
             {
                 SendScalesArmState(fsm, state!);
+            }
+            else if (SyncedObjects.IsArrivalState(go.name, fsm.FsmName, state!)
+                || (ModeOf(fsm.Fsm) != FsmMode.None
+                    && !go.GetComponentInParent<HealthManager>(true)
+                    && !_localGates.Contains(fsm.Fsm)
+                    && state != fsm.Fsm.StartState))
+            {
+                SendState(IdOf(go), fsm.FsmName, state!, []);
             }
         }
     }
