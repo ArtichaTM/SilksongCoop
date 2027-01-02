@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using HutongGames.PlayMaker;
 using HutongGames.PlayMaker.Actions;
@@ -267,7 +269,8 @@ internal static class AlertPatches
 
     private static void ScanActivationRanges(Coop coop)
     {
-        ActivationRange[] ranges = Object.FindObjectsByType<ActivationRange>(FindObjectsSortMode.None);
+        ActivationRange[] ranges =
+            UnityEngine.Object.FindObjectsByType<ActivationRange>(FindObjectsSortMode.None);
         foreach (ActivationRange range in ranges)
         {
             if (coop.Rooms.Holds(range.gameObject.scene)
@@ -298,21 +301,47 @@ internal static class AlertPatches
     [HarmonyPatch(typeof(CheckTrackTriggerCount), nameof(CheckTrackTriggerCount.CheckCount))]
     private static void TrackTriggerCount(CheckTrackTriggerCount __instance, ref bool __result)
     {
-        if (__instance.track is { } track && CountsPartner(__instance.Fsm, track))
+        if (__instance.track is not { } track)
         {
-            var test = (global::Extensions.IntTest)(object)__instance.test.Value;
-            __result = (track.InsideCount + 1).Test(test, __instance.count.Value);
+            return;
         }
+        var test = (global::Extensions.IntTest)(object)__instance.test.Value;
+        ApplyTrackTriggerCount(__instance.Fsm, track, test, __instance.count.Value, ref __result);
     }
 
     [HarmonyPostfix]
     [HarmonyPatch(typeof(CheckTrackTriggerCountV2), nameof(CheckTrackTriggerCountV2.CheckCount))]
     private static void TrackTriggerCountV2(CheckTrackTriggerCountV2 __instance, ref bool __result)
     {
-        if (__instance.track is { } track && CountsPartner(__instance.Fsm, track))
+        if (__instance.track is not { } track)
         {
-            var test = (global::Extensions.IntTest)(object)__instance.Test.Value;
-            __result = (track.InsideCount + 1).Test(test, __instance.Count.Value);
+            return;
+        }
+        var test = (global::Extensions.IntTest)(object)__instance.Test.Value;
+        ApplyTrackTriggerCount(__instance.Fsm, track, test, __instance.Count.Value, ref __result);
+    }
+
+    private static void ApplyTrackTriggerCount(
+        Fsm? fsm,
+        TrackTriggerObjects track,
+        global::Extensions.IntTest test,
+        int expected,
+        ref bool result)
+    {
+        if (fsm is not null && fsm.Name.StartsWith("breakable_wall"))
+        {
+            // One-way breakable walls: only the striker's side counts, never a partner on the other side.
+            if (!EnemySync.Relaying)
+            {
+                return;
+            }
+            int strikerCount = Partner is { } partner && Overlaps(track, partner.position) ? 1 : 0;
+            result = strikerCount.Test(test, expected);
+            return;
+        }
+        if (CountsPartner(fsm, track))
+        {
+            result = (track.InsideCount + 1).Test(test, expected);
         }
     }
 
@@ -372,5 +401,75 @@ internal static class AlertPatches
         public int LocalCount { get; set; }
 
         public bool PartnerInside { get; set; }
+    }
+}
+
+/// <summary>Act 3 BlackThreadState coroutines check distance to the nearer player on the owner.</summary>
+[HarmonyPatch]
+internal static class BlackThreadPatches
+{
+    private static readonly Dictionary<Type, (FieldInfo? Self, FieldInfo? Hero)> Fields = [];
+
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        string[] routines = ["WaitForInRange", "ThreadAttackTest"];
+        foreach (string name in routines)
+        {
+            if (AccessTools.Method(typeof(BlackThreadState), name) is { } method
+                && AccessTools.EnumeratorMoveNext(method) is { } moveNext)
+            {
+                yield return moveNext;
+            }
+        }
+    }
+
+    private static void Prefix(object __instance, out (FieldInfo? Field, Transform? Hero) __state)
+    {
+        __state = default;
+        if (Coop.Current is not { InCoop: true, Rooms.LocalOwns: true, Rooms.PartnerHere: true } coop)
+        {
+            return;
+        }
+        if (coop.Partner.Downed || GameRefs.Hero is not { } hero
+            || coop.Heroes.PartnerTransform is not { } partner)
+        {
+            return;
+        }
+        (FieldInfo? selfField, FieldInfo? heroField) = CachedFields(__instance.GetType());
+        if (selfField?.GetValue(__instance) is not BlackThreadState state || !state || heroField is null)
+        {
+            return;
+        }
+        if (heroField.GetValue(__instance) is not Transform current || current != hero.transform)
+        {
+            return;
+        }
+        Vector2 at = state.transform.position;
+        if (Vector2.Distance(at, partner.position) < Vector2.Distance(at, hero.transform.position))
+        {
+            __state = (heroField, hero.transform);
+            heroField.SetValue(__instance, partner);
+        }
+    }
+
+    private static void Finalizer(object __instance, (FieldInfo? Field, Transform? Hero) __state)
+    {
+        if (__state.Field is { } field)
+        {
+            field.SetValue(__instance, __state.Hero);
+        }
+    }
+
+    private static (FieldInfo? Self, FieldInfo? Hero) CachedFields(Type type)
+    {
+        if (!Fields.TryGetValue(type, out (FieldInfo? Self, FieldInfo? Hero) cached))
+        {
+            FieldInfo? self = AccessTools.Field(type, "<>4__this");
+            FieldInfo? hero = AccessTools.GetDeclaredFields(type)
+                .FirstOrDefault(f => f.FieldType == typeof(Transform) && f.Name.Contains("hero"));
+            cached = (self, hero);
+            Fields[type] = cached;
+        }
+        return cached;
     }
 }

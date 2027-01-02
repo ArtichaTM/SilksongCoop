@@ -89,10 +89,102 @@ internal static class ShopPatches
     private static void Postfix() => Coop.Current?.Shops.OnLocalPurchase();
 }
 
-/// <summary>Eva's Hunter crest upgrades (11.62) unlock for both players while loadout stays local.</summary>
+/// <summary>Crest unlocks share across players while equipped tools stay per-player.</summary>
 [HarmonyPatch(typeof(ToolCrest), nameof(ToolCrest.Unlock))]
 internal static class CrestUnlockPatches
 {
-    private static void Postfix(ToolCrest __instance) =>
-        Coop.Current?.World.OnLocalCrestUnlocked(__instance.name);
+    private static void Prefix(ToolCrest __instance, out bool __state) => __state = !__instance.IsUnlocked;
+
+    private static void Postfix(ToolCrest __instance, bool __state)
+    {
+        if (__state)
+        {
+            Coop.Current?.World.OnLocalCrestUnlocked(__instance.name);
+        }
+    }
+}
+
+/// <summary>Memory Locket crest-slot unlocks share across players without touching equipped tools.</summary>
+[HarmonyPatch(typeof(InventoryToolCrestSlot), nameof(InventoryToolCrestSlot.SaveData), MethodType.Setter)]
+internal static class CrestSlotUnlockPatches
+{
+    private static void Prefix(
+        InventoryToolCrestSlot __instance,
+        ToolCrestsData.SlotData value,
+        out bool __state)
+    {
+        bool normalSlot = __instance.setSavedDataOverride is null && __instance.Crest;
+        __state = normalSlot && value.IsUnlocked && !__instance.SaveData.IsUnlocked;
+    }
+
+    private static void Postfix(InventoryToolCrestSlot __instance, bool __state)
+    {
+        if (__state && __instance.Crest)
+        {
+            Coop.Current?.World.OnLocalCrestSlotUnlocked(__instance.Crest.name, __instance.SlotIndex);
+        }
+    }
+}
+
+/// <summary>Story, temp, and new crest auto-equips sync (deferred while partner is in memory).</summary>
+[HarmonyPatch(
+    typeof(ToolItemManager),
+    nameof(ToolItemManager.AutoEquip),
+    [typeof(ToolCrest), typeof(bool), typeof(bool)])]
+internal static class CrestAutoEquipPatches
+{
+    private static void Prefix(ToolCrest? crest, bool markTemp, out (bool Sync, string Name) __state)
+    {
+        bool sync = crest is null || markTemp || crest.IsHidden || crest.IsBaseVersion;
+        __state = (sync, crest is not null ? crest.name : "");
+    }
+
+    private static void Postfix(bool markTemp, bool removeTools, (bool Sync, string Name) __state)
+    {
+        if (__state.Sync)
+        {
+            Coop.Current?.World.OnLocalCrestAutoEquipped(__state.Name, markTemp, removeTools);
+        }
+    }
+}
+
+/// <summary>Tool replacements and removals apply to both players' local loadouts.</summary>
+[HarmonyPatch]
+internal static class ToolEquipUpdatePatches
+{
+    [HarmonyPostfix]
+    [HarmonyPatch(
+        typeof(ToolItemManager),
+        nameof(ToolItemManager.ReplaceToolEquips),
+        [typeof(ToolItem), typeof(ToolItem)])]
+    private static void Replaced(ToolItem? oldTool, ToolItem? newTool)
+    {
+        if (oldTool)
+        {
+            Coop.Current?.World.OnLocalToolEquipUpdated(oldTool!.name, newTool ? newTool!.name : "");
+        }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(ToolItemManager), nameof(ToolItemManager.RemoveToolFromAllCrests))]
+    private static void Removed(ToolItem? tool)
+    {
+        if (tool)
+        {
+            Coop.Current?.World.OnLocalToolEquipUpdated(tool!.name, "");
+        }
+    }
+}
+
+/// <summary>Timed delivery parcels keep one host clock and do not break when the friend joins.</summary>
+[HarmonyPatch]
+internal static class DeliveryQuestPatches
+{
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(DeliveryQuestItem), nameof(DeliveryQuestItem.BreakTimedNoEffects))]
+    private static bool SkipBreakOnFriendJoin() => Coop.Current?.IsFriend != true;
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(HeroController), "TickDeliveryItems")]
+    private static bool HostOnlyClock() => Coop.Current is not { InCoop: true, IsHost: false };
 }

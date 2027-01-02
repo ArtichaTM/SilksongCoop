@@ -1,4 +1,6 @@
+using System.Collections;
 using HarmonyLib;
+using SilksongCoop.Game;
 
 namespace SilksongCoop.Patches;
 
@@ -33,6 +35,42 @@ internal static class PlatePatches
         if (!__state)
         {
             Coop.Current?.Plates.OnLocalPress(__instance);
+        }
+    }
+
+    /// <summary>Hooks call plates before LiftControl.Awake to capture Y before CallTeleportPoint.</summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(LiftControl), "Awake")]
+    private static void LiftAwake(LiftControl __instance)
+    {
+        __instance.OnValidate();
+        if (__instance.stops is null)
+        {
+            return;
+        }
+        foreach (LiftControl.LiftStop stop in __instance.stops)
+        {
+            if (stop.CallPlates is null)
+            {
+                continue;
+            }
+            foreach (TempPressurePlate plate in stop.CallPlates)
+            {
+                if (plate)
+                {
+                    plate.Activated += () => PlateSync.RecordLiftOrigin(__instance);
+                }
+            }
+        }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(LiftControl), "MoveRoutine")]
+    private static void LiftMoveRoutine(LiftControl __instance, ref IEnumerator __result)
+    {
+        if (Coop.Current is { InCoop: true, Rooms.PartnerHere: true })
+        {
+            __result = PlateSync.SmoothCallGlide(__instance, __result);
         }
     }
 

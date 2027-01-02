@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Reflection.Emit;
 using GlobalEnums;
 using HarmonyLib;
 using HutongGames.PlayMaker;
@@ -176,6 +177,7 @@ internal static class EnemyPatches
             return false;
         }
         __state = __instance.hp;
+        Scaling.LastMirrorDamage = -1;
         EnemySync.LocalHit = true;
         return true;
     }
@@ -189,7 +191,10 @@ internal static class EnemyPatches
             return;
         }
         EnemySync.LocalHit = false;
-        int damage = __instance.isDead ? __state : __state - __instance.hp;
+        int damage = Scaling.LastMirrorDamage >= 0
+            ? Scaling.LastMirrorDamage
+            : __instance.isDead ? __state : __state - __instance.hp;
+        Scaling.LastMirrorDamage = -1;
         InCoop?.Enemies.ReportHit(__instance, damage, hitInstance);
     }
 
@@ -348,8 +353,82 @@ internal static class EnemyPatches
     [HarmonyPatch(typeof(BattleScene), "OnTriggerEnter2D")]
     private static bool BattleEntered(BattleScene __instance, Collider2D collision)
     {
-        bool hero = collision.CompareTag("Player") && collision.GetComponent<HeroController>();
+        bool hero = collision.CompareTag("Player")
+            && collision.GetComponent<HeroController>() is { isHeroInPosition: true };
         return !hero || InCoop?.Waits.HoldsBattle(__instance) != true;
+    }
+
+    /// <summary>Contact walls (Splinter Queen thorns) wait or bring a walled-out partner inside.</summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(ActivateChildrenOnContact), "OnTriggerEnter2D")]
+    private static bool WallChildrenEnter(
+        ActivateChildrenOnContact __instance,
+        Collider2D collision,
+        out HeroController? __state)
+    {
+        __state = null;
+        if (InCoop is not { } coop || !__instance.setActive || !collision.CompareTag("Player"))
+        {
+            return true;
+        }
+        if (collision.GetComponent<HeroController>() is not { } hero)
+        {
+            return true;
+        }
+        if (coop.Waits.HoldsWall(__instance))
+        {
+            return false;
+        }
+        __state = hero;
+        return true;
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(ActivateChildrenOnContact), "OnTriggerEnter2D")]
+    private static void WallChildrenAfter(ActivateChildrenOnContact __instance, HeroController? __state)
+    {
+        if (__state)
+        {
+            InCoop?.Pulls.OnWallChildrenActivated(__instance, __state!.transform.position);
+        }
+    }
+
+    private static readonly HashSet<string> BossWallNames =
+    [
+        "Battle Roof", "Gates", "Wall L", "Wall R", "Gate L", "Gate R",
+    ];
+
+    /// <summary>Boss walls activated via ActivateGameObject bring any walled-out partner inside.</summary>
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(ActivateGameObject), "DoActivateGameObject")]
+    private static void BossWallBefore(ActivateGameObject __instance, out GameObject? __state)
+    {
+        __state = null;
+        if (InCoop is null || !__instance.activate.Value)
+        {
+            return;
+        }
+        GameObject? target = __instance.Fsm.GetOwnerDefaultTarget(__instance.gameObject);
+        if (target && !target!.activeSelf && BossWallNames.Contains(target.name))
+        {
+            __state = target;
+        }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch(typeof(ActivateGameObject), "DoActivateGameObject")]
+    private static void BossWallAfter(GameObject? __state)
+    {
+        if (!__state || !__state!.activeInHierarchy)
+        {
+            return;
+        }
+        bool solid = __state.GetComponentsInChildren<Collider2D>()
+            .Any(c => c.gameObject.layer == 8 && !c.isTrigger);
+        if (solid)
+        {
+            InCoop?.Pulls.OnBossWallActivated(__state);
+        }
     }
 }
 
@@ -410,4 +489,45 @@ internal static class MirrorFacingPatches
 
     private static bool Prefix(FsmStateAction __instance) =>
         Coop.Current is not { InCoop: true } coop || !coop.Enemies.MirrorsFacing(__instance.Fsm);
+}
+
+/// <summary>Softens HP subtraction in TakeDamage and ApplyExtraDamage without altering max HP.</summary>
+[HarmonyPatch]
+internal static class ScalingDamagePatches
+{
+    private static readonly MethodInfo ApplyHit =
+        AccessTools.Method(typeof(Scaling), nameof(Scaling.ApplyHit));
+
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        yield return AccessTools.Method(typeof(HealthManager), "TakeDamage");
+        yield return AccessTools.Method(typeof(HealthManager), "ApplyExtraDamage", [typeof(int)]);
+        yield return AccessTools.Method(typeof(HealthManager), "ApplyExtraDamage", [typeof(HitInstance)]);
+    }
+
+    private static IEnumerable<CodeInstruction> Transpiler(
+        IEnumerable<CodeInstruction> code,
+        MethodBase original)
+    {
+        List<CodeInstruction> all = [.. code];
+        int count = 0;
+        for (int i = 0; i + 1 < all.Count; i++)
+        {
+            if (all[i].opcode != OpCodes.Sub || !all[i + 1].LoadsConstant(-1000))
+            {
+                continue;
+            }
+            List<Label> labels = all[i].labels;
+            all[i] = new CodeInstruction(OpCodes.Call, ApplyHit);
+            all.Insert(i, new CodeInstruction(OpCodes.Ldarg_0) { labels = labels });
+            i++;
+            count++;
+        }
+        int expected = original.Name == "TakeDamage" ? 2 : 1;
+        if (count != expected)
+        {
+            Coop.Current?.Log.LogError($"scaling transpiler matched {count}/{expected} in {original}");
+        }
+        return all;
+    }
 }

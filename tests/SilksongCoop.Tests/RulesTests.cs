@@ -37,6 +37,28 @@ public class RulesTests
     public void ScalingNeverKills() => Assert.Equal(1, HpScaling.Scale(1, 0.1f));
 
     [Fact]
+    public void SoftenCarriesFractionalDamageExactly()
+    {
+        float remainder = 0f;
+        int total = 0;
+        for (int i = 0; i < 3; i++)
+        {
+            total += HpScaling.Soften(5, 1.5f, ref remainder);
+        }
+        Assert.Equal(10, total);
+        Assert.InRange(remainder, -0.01f, 0.01f);
+    }
+
+    [Fact]
+    public void SoftenSkipsInstantKillsAndUnitFactor()
+    {
+        float remainder = 0f;
+        Assert.Equal(9999, HpScaling.Soften(9999, 2f, ref remainder));
+        Assert.Equal(7, HpScaling.Soften(7, 1f, ref remainder));
+        Assert.Equal(0f, remainder);
+    }
+
+    [Fact]
     public void ThresholdZeroDisablesTheBossFallback() => Assert.False(HpScaling.LooksLikeBoss(5000, 0));
 
     [Theory]

@@ -121,12 +121,13 @@ internal sealed class HeroSync(Coop coop) : Module(coop)
         }
         CaptureTools();
         SpriteFrame bodyFrame = SpriteFrame.Of(0, body);
+        bool needolin = HeroPerformanceRegion._instance is { isPerforming: true };
         byte sequence = ++_sentSequence;
         int effectParts = Parts(_effectFrames.Count);
         int parts = effectParts + Parts(_toolFrames.Count);
         Session!.SendFast(MessageType.HeroFrame, w =>
         {
-            w.Int(Coop.Rooms.CurrentHash).Bool(shown).Byte(sequence).Byte((byte)parts);
+            w.Int(Coop.Rooms.CurrentHash).Bool(shown).Bool(needolin).Byte(sequence).Byte((byte)parts);
             bodyFrame.Write(w);
         });
         for (int part = 0; part < parts; part++)
@@ -281,19 +282,22 @@ internal sealed class HeroSync(Coop coop) : Module(coop)
     {
         int room = reader.Int();
         bool shown = reader.Bool();
+        bool needolin = reader.Bool();
         byte sequence = reader.Byte();
         int parts = reader.Byte();
         SpriteFrame body = SpriteFrame.Read(reader);
         Coop.Partner.Position = body.Position;
         if (room != Coop.Rooms.CurrentHash || Coop.Rooms.Current is null)
         {
+            Coop.Partner.PerformingNeedolin = false;
             _puppet?.Hide();
             return;
         }
+        bool down = Coop.Partner.Downed;
+        Coop.Partner.PerformingNeedolin = needolin && !down;
         _puppet ??= new Puppet(Coop.Partner.Name, Coop.Config.Tint.Value);
         _puppet.SetTint(Coop.Config.Tint.Value);
         // Some moves (tool throws, Plasmium) hide the body and draw Hornet with an attached sprite.
-        bool down = Coop.Partner.Downed;
         _puppet.ShowBody(shown && !down, !down, body);
         _receiving = sequence;
         _partsMissing = parts;

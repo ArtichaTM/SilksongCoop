@@ -31,6 +31,9 @@ internal sealed class MemorySync : Module
     /// <summary>Friend side: a memory reward runs here and in the host's game; the host's counts.</summary>
     public bool HostGrants => _orbScene is not null || Time.unscaledTime < _grantUntil;
 
+    /// <summary>This player is inside a memory orb sequence right now.</summary>
+    public bool InMemory => _orbScene is not null;
+
     public override void Register(Session session) => session.On(MessageType.MemoryOrbTaken, OnOrbTaken);
 
     public override void Dispose() => Coop.Rooms.Entered -= OnEntered;

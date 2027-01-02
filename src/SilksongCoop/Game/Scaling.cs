@@ -1,59 +1,88 @@
 using System.Runtime.CompilerServices;
 using SilksongCoop.Rules;
+using UnityEngine;
 
 namespace SilksongCoop.Game;
 
 /// <summary>
-/// D22, D41, D50: an enemy is scaled once at spawn and a boss again at its title, only while a friend is
-/// connected; joins and leaves never rescale what is already alive.
+/// D22, D41, D50: keeps enemies' vanilla HP so hardcoded boss phase thresholds and mid-fight AddHP stay
+/// exact, scaling incoming damage down on the room owner with a fractional remainder instead.
 /// </summary>
 internal static class Scaling
 {
-    private static readonly ConditionalWeakTable<HealthManager, Applied> Scaled = new();
+    private const int InstantKillFloor = 1000;
+    private static readonly ConditionalWeakTable<HealthManager, State> States = new();
+
+    /// <summary>Exact raw damage a local hit computed on a mirrored enemy before clamping.</summary>
+    public static int LastMirrorDamage { get; set; } = -1;
+
+    /// <summary>Set when TakeDamage applied a softened hit on the owner so OnHit skips fallback.</summary>
+    public static bool TookDamage { get; set; }
 
     public static void OnSpawn(HealthManager health, CoopConfig config)
     {
-        if (Scaled.TryGetValue(health, out _))
+        HealthManager actual = TargetOf(health);
+        if (!States.TryGetValue(actual, out _))
         {
-            return;
+            bool boss = HpScaling.LooksLikeBoss(actual.hp, config.BossHpThreshold.Value);
+            States.Add(actual, new State { Boss = boss });
         }
-        bool boss = HpScaling.LooksLikeBoss(health.hp, config.BossHpThreshold.Value);
-        float factor = boss ? config.BossHp.Value : config.EnemyHp.Value;
-        Apply(health, 1f, factor);
-        Scaled.Add(health, new Applied(factor, boss));
     }
 
     public static void OnBossTitle(HealthManager health, CoopConfig config)
     {
-        float applied = 1f;
-        if (Scaled.TryGetValue(health, out Applied? before))
-        {
-            if (before.Boss)
-            {
-                return;
-            }
-            applied = before.Factor;
-            Scaled.Remove(health);
-        }
-        float factor = config.BossHp.Value;
-        Apply(health, applied, factor);
-        Scaled.Add(health, new Applied(factor, true));
+        HealthManager actual = TargetOf(health);
+        State state = StateOf(actual, config);
+        state.Boss = true;
     }
 
-    private static void Apply(HealthManager health, float applied, float wanted)
+    public static int Soften(HealthManager health, int damage, CoopConfig config)
     {
-        if (applied == wanted || health.isDead)
-        {
-            return;
-        }
-        health.hp = HpScaling.Rescale(health.hp, applied, wanted);
-        health.initHp = HpScaling.Rescale(health.initHp, applied, wanted);
+        HealthManager actual = TargetOf(health);
+        State state = StateOf(actual, config);
+        float factor = state.Boss ? config.BossHp.Value : config.EnemyHp.Value;
+        return HpScaling.Soften(damage, factor, ref state.Remainder);
     }
 
-    private sealed class Applied(float factor, bool boss)
+    /// <summary>Replaces <c>hp - damage</c> inside HealthManager.TakeDamage and ApplyExtraDamage.</summary>
+    public static int ApplyHit(int hp, int damage, HealthManager enemy)
     {
-        public float Factor { get; } = factor;
+        if (Coop.Current is not { InCoop: true } coop)
+        {
+            return hp - damage;
+        }
+        HealthManager actual = TargetOf(enemy);
+        if (coop.Enemies.IsMirrored(actual))
+        {
+            LastMirrorDamage = damage;
+            float factor = FactorOf(actual, coop.Config);
+            bool holdKill = factor > 1f && damage > 0 && damage < InstantKillFloor && hp - damage <= 0;
+            return holdKill ? 1 : hp - damage;
+        }
+        TookDamage = true;
+        return hp - Soften(actual, damage, coop.Config);
+    }
 
-        public bool Boss { get; } = boss;
+    private static HealthManager TargetOf(HealthManager health) =>
+        health.sendDamageTo ? health.sendDamageTo : health;
+
+    private static float FactorOf(HealthManager actual, CoopConfig config) =>
+        StateOf(actual, config).Boss ? config.BossHp.Value : config.EnemyHp.Value;
+
+    private static State StateOf(HealthManager actual, CoopConfig config)
+    {
+        if (!States.TryGetValue(actual, out State? state))
+        {
+            int baseHp = Mathf.Max(actual.initHp, actual.hp);
+            state = new State { Boss = HpScaling.LooksLikeBoss(baseHp, config.BossHpThreshold.Value) };
+            States.Add(actual, state);
+        }
+        return state;
+    }
+
+    private sealed class State
+    {
+        public bool Boss;
+        public float Remainder;
     }
 }

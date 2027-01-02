@@ -23,6 +23,8 @@ internal sealed class Partner
 
     public bool Downed { get; set; }
 
+    public bool PerformingNeedolin { get; set; }
+
     public Vector2 Cocoon { get; set; }
 
     public Vector3 Position { get; set; }
@@ -49,5 +51,6 @@ internal sealed class Partner
         Gates = [];
         Neighbours = [];
         Downed = false;
+        PerformingNeedolin = false;
     }
 }

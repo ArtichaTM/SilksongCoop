@@ -20,5 +20,10 @@ internal static class TransitionPatches
 
     [HarmonyPrefix]
     [HarmonyPatch(typeof(GameManager), nameof(GameManager.BeginSceneTransition))]
-    private static void SceneChange(GameManager.SceneLoadInfo info) => Pulls?.OnSceneTransition(info);
+    private static void SceneChange(GameManager __instance, GameManager.SceneLoadInfo info) =>
+        Pulls?.OnSceneTransition(__instance, info);
+
+    [HarmonyPrefix]
+    [HarmonyPatch(typeof(GameManager), nameof(GameManager.PlayerDead))]
+    private static void PlayerDead() => Pulls?.OnPlayerDead();
 }

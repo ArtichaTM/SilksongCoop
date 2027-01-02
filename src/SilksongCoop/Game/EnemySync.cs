@@ -1095,7 +1095,6 @@ internal sealed class EnemySync : Module
             DieQuietly(health, direction, attack);
             return;
         }
-        int expected = health.hp - damage;
         HitInstance hit = new()
         {
             Source = HitSource(),
@@ -1106,11 +1105,13 @@ internal sealed class EnemySync : Module
             MagnitudeMultiplier = 1f,
             SilkGeneration = HitSilkGeneration.None,
         };
+        Scaling.TookDamage = false;
         health.Hit(hit);
-        if (!health.isDead && health.hp > expected)
+        if (!health.isDead && !Scaling.TookDamage)
         {
-            health.hp = expected;
-            if (expected <= 0)
+            int dealt = Scaling.Soften(health, damage, Coop.Config);
+            health.hp = Mathf.Max(health.hp - dealt, -1000);
+            if (health.hp <= 0)
             {
                 health.Die(direction, attack, true);
             }

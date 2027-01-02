@@ -18,13 +18,19 @@ internal sealed class DownedState : Module
     private const float CocoonRadius = 0.6f;
     private const float Skin = 0.02f;
     private const float FriendDeathWait = 4f;
+    private const float DownedReloadDelay = 0.65f;
+    private const float PlatformProbe = 2.5f;
     private const int SelfReviveHealth = 1;
+    private const string RoarFsmName = "Roar and Wound States";
 
     private GameObject? _ownCocoon;
     private bool _rolling;
     private GameObject? _partnerCocoon;
     private Vector2 _spot;
     private float _spawnHeight;
+    private Transform? _under;
+    private Vector3 _underAt;
+    private Vector2 _lastSpot;
     private bool _nonLethal;
     private bool _frost;
     private bool _downThroughPull;
@@ -69,6 +75,7 @@ internal sealed class DownedState : Module
             AimCamera(hero, _watchPartner ? Coop.Heroes.PartnerTransform : null);
             // Built here, not in GoDown: a death inside a physics callback can't strip the copy's logic.
             _ownCocoon ??= CocoonVisual.Spawn(_spot, Coop.Config.PlayerName.Value);
+            RidePlatform(hero);
             Roll(hero);
             GetUpWhenQuiet(hero);
         }
@@ -213,11 +220,25 @@ internal sealed class DownedState : Module
         }
         _spot = to;
         _spawnHeight = to.y;
+        _under = null;
+        _lastSpot = to;
         hero.transform.position = new Vector3(to.x, to.y, hero.transform.position.z);
         if (_ownCocoon)
         {
             _ownCocoon!.transform.position = new Vector3(to.x, to.y, 0.01f);
         }
+    }
+
+    /// <summary>Dynamic arena floor shifted (rising lava): move a downed cocoon to safe ground.</summary>
+    public void OnHazardRespawnMoved(HeroController hero, Vector3 position)
+    {
+        if (!IsDown || !Coop.InCoop || Coop.Rooms.Current is not { } scene)
+        {
+            return;
+        }
+        Vector2 safe = hero.FindGroundPoint(position, true);
+        MoveDown(safe);
+        Session?.Send(MessageType.Downed, w => w.String(scene).Float(safe.x).Float(safe.y));
     }
 
     /// <summary>D36c: a pull moves a downed player along; the hero is thawed for the trip.</summary>
@@ -242,9 +263,18 @@ internal sealed class DownedState : Module
     private void OnEntered(string scene)
     {
         RespawningTogether = false;
+        _under = null;
         if (_downThroughPull && GameRefs.Hero is { } hero)
         {
             _downThroughPull = false;
+            if (GameRefs.Manager is { } gm && gm.IsMemoryScene())
+            {
+                // Entering a memory restores the downed player instead of carrying a body into a memory.
+                Session?.Send(MessageType.GotUp);
+                hero.playerData.health = 0;
+                hero.AddHealth(ForcedHealth(hero));
+                return;
+            }
             GoDown(hero, hero.transform.position);
         }
     }
@@ -257,13 +287,73 @@ internal sealed class DownedState : Module
         _watchPartner = false;
         _spot = CocoonSpot(deathPosition);
         _spawnHeight = _spot.y;
+        _under = null;
+        _lastSpot = _spot;
         Freeze(hero);
         hero.transform.position = new Vector3(_spot.x, _spot.y, hero.transform.position.z);
         _rolling = Coop.Config.CocoonMoves.Value;
         Vector2 spot = _spot;
         string scene = Coop.Rooms.Current ?? "";
         Session?.Send(MessageType.Downed, w => w.String(scene).Float(spot.x).Float(spot.y));
+        Coop.Plugin.StartCoroutine(UnblockWorldAfterDown(hero, scene));
         Coop.Hints.Show($"Down: {Coop.Partner.Name} can revive you with Bind on your cocoon", 5f);
+    }
+
+    /// <summary>Going down skips room reload; notify cogs, grabbers, and HAZARD RELOAD listeners.</summary>
+    private IEnumerator UnblockWorldAfterDown(HeroController hero, string room)
+    {
+        yield return new WaitForSeconds(DownedReloadDelay);
+        if (!IsDown || Coop.Rooms.Current != room)
+        {
+            yield break;
+        }
+        PlayMakerFSM.BroadcastEvent("HAZARD RELOAD");
+        EventRegister.SendEvent(EventRegisterEvents.HazardReload);
+        foreach (CogMultiHitter cog in Object.FindObjectsByType<CogMultiHitter>(FindObjectsSortMode.None))
+        {
+            if (cog && hero && cog.damagingHc == hero)
+            {
+                cog.OnHeroHazardRespawn();
+            }
+        }
+        foreach (PlayMakerFSM fsm in PlayMakerFSM.FsmList.ToArray())
+        {
+            if (fsm && fsm.isActiveAndEnabled
+                && fsm.ActiveStateName == "Kill Hornet"
+                && fsm.Fsm.GetState("Throw Hero") != null)
+            {
+                fsm.SetState("Throw Hero");
+            }
+        }
+    }
+
+    /// <summary>Keeps a downed cocoon riding along with a moving raft, boat, or lift beneath it.</summary>
+    private void RidePlatform(HeroController hero)
+    {
+        const int Terrain = 1 << (int)PhysLayers.TERRAIN;
+        if (_under && _spot == _lastSpot)
+        {
+            Vector3 delta = _under!.position - _underAt;
+            if (delta.sqrMagnitude > 0f)
+            {
+                _spot += (Vector2)delta;
+                _spawnHeight += delta.y;
+                hero.transform.position = new Vector3(_spot.x, _spot.y, hero.transform.position.z);
+                if (_ownCocoon)
+                {
+                    _ownCocoon!.transform.position = new Vector3(_spot.x, _spot.y, 0.01f);
+                }
+            }
+        }
+        else
+        {
+            _under = Physics2D.Raycast(_spot, Vector2.down, PlatformProbe, Terrain).transform;
+        }
+        if (_under)
+        {
+            _underAt = _under!.position;
+        }
+        _lastSpot = _spot;
     }
 
     /// <summary>D44: where the game would put its own cocoon for a death here.</summary>
@@ -423,6 +513,11 @@ internal sealed class DownedState : Module
     private static void Freeze(HeroController hero)
     {
         EventRegister.SendEvent(EventRegisterEvents.FsmCancel);
+        PlayMakerFSM? roars = FSMUtility.LocateFSM(hero.gameObject, RoarFsmName);
+        if (roars && roars.ActiveStateName is { } state && state.StartsWith("Hero Grab"))
+        {
+            roars.SendEvent("ROAR WOUND CANCEL");
+        }
         hero.RelinquishControl();
         hero.rb2d.linearVelocity = Vector2.zero;
         hero.AffectedByGravity(false);

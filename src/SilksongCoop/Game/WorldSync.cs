@@ -17,7 +17,7 @@ namespace SilksongCoop.Game;
 /// friend's edits (integer counters as deltas, so rosaries and ammo add up) and sends back the result;
 /// the friend adopts what the host sends. Loadout and per-player fields stay local (D20).
 /// </summary>
-internal sealed class WorldSync(Coop coop) : Module(coop)
+internal sealed class WorldSync : Module
 {
     private const float Interval = 0.5f;
     private const int FloodLimit = 200;
@@ -36,6 +36,11 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
     private bool _flooded;
     private bool _flushingSave;
     private bool _partnerSaving;
+    private bool _applyingCrest;
+    private (string Crest, bool MarkTemp, bool RemoveTools)? _pendingAutoEquip;
+
+    public WorldSync(Coop coop)
+        : base(coop) => coop.Rooms.Entered += OnRoomEntered;
 
     private enum SceneKind : byte
     {
@@ -64,21 +69,101 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
         session.On(MessageType.SaveRequest, reader => OnSaveRequest(reader.Bool()));
         session.On(MessageType.TimePasses, _ => OnTimePasses());
         session.On(MessageType.CrestUnlocked, OnCrestUnlocked);
+        session.On(MessageType.CrestSlotUnlocked, OnCrestSlotUnlocked);
+        session.On(MessageType.CrestAutoEquipped, OnCrestAutoEquipped);
+        session.On(MessageType.ToolEquipUpdated, OnToolEquipUpdated);
     }
 
-    private bool _applyingCrest;
+    public override void Dispose() => Coop.Rooms.Entered -= OnRoomEntered;
 
-    /// <summary>Eva's Hunter upgrades (11.62): shared so binding Eva never locks the partner out.</summary>
+    private bool DeferCrestSwitch
+    {
+        get
+        {
+            return Coop.Memories.InMemory
+                || GameRefs.Manager is { } gm && gm.IsMemoryScene()
+                || !GameRefs.HeroInControl;
+        }
+    }
+
+    /// <summary>Any crest unlocked here unlocks for both players while equipped tools stay local.</summary>
     public void OnLocalCrestUnlocked(string crestName)
     {
-        bool evaUpgrade = crestName is "Hunter_v2" or "Hunter_v3";
-        if (!_applyingCrest && evaUpgrade && Running && Coop.InCoop)
+        if (!_applyingCrest && Running && Coop.InCoop)
         {
             Session?.Send(MessageType.CrestUnlocked, w => w.String(crestName));
         }
     }
 
-    private void OnCrestUnlocked(PacketReader reader) => UnlockCrest(reader.String());
+    /// <summary>Opening a crest slot (Memory Locket) unlocks the same slot for both players.</summary>
+    public void OnLocalCrestSlotUnlocked(string crestName, int slotIndex)
+    {
+        if (!_applyingCrest && Running && Coop.InCoop)
+        {
+            Session?.Send(MessageType.CrestSlotUnlocked, w => w.String(crestName).Int(slotIndex));
+        }
+    }
+
+    /// <summary>Forced, story, or newly acquired crests equip for the partner once out of a memory.</summary>
+    public void OnLocalCrestAutoEquipped(string crestName, bool markTemp, bool removeTools)
+    {
+        if (_pendingAutoEquip is { } pending && pending.Crest == crestName)
+        {
+            _pendingAutoEquip = null;
+        }
+        if (!_applyingCrest && Running && Coop.InCoop)
+        {
+            Session?.Send(MessageType.CrestAutoEquipped, w =>
+                w.String(crestName).Bool(markTemp).Bool(removeTools));
+        }
+    }
+
+    public void OnLocalToolEquipUpdated(string oldTool, string newTool)
+    {
+        if (!_applyingCrest && Running && Coop.InCoop)
+        {
+            Session?.Send(MessageType.ToolEquipUpdated, w => w.String(oldTool).String(newTool));
+        }
+    }
+
+    private void OnCrestUnlocked(PacketReader reader)
+    {
+        string crestName = reader.String();
+        Deliver(() => UnlockCrest(crestName));
+    }
+
+    private void OnCrestSlotUnlocked(PacketReader reader)
+    {
+        string crestName = reader.String();
+        int slotIndex = reader.Int();
+        Deliver(() => UnlockCrestSlot(crestName, slotIndex));
+    }
+
+    private void OnCrestAutoEquipped(PacketReader reader)
+    {
+        string crestName = reader.String();
+        bool markTemp = reader.Bool();
+        bool removeTools = reader.Bool();
+        Deliver(() => HandleCrestAutoEquipped(crestName, markTemp, removeTools));
+    }
+
+    private void OnToolEquipUpdated(PacketReader reader)
+    {
+        string oldTool = reader.String();
+        string newTool = reader.String();
+        Deliver(() => ApplyToolEquipUpdate(oldTool, newTool));
+    }
+
+    private void OnRoomEntered(string scene) => TryFlushPendingAutoEquip();
+
+    private void TryFlushPendingAutoEquip()
+    {
+        if (_pendingAutoEquip is { } pending && !DeferCrestSwitch)
+        {
+            _pendingAutoEquip = null;
+            ApplyAutoEquip(pending.Crest, pending.MarkTemp, pending.RemoveTools);
+        }
+    }
 
     private void UnlockCrest(string crestName)
     {
@@ -95,6 +180,128 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
         {
             _applyingCrest = false;
         }
+    }
+
+    private void UnlockCrestSlot(string crestName, int slotIndex)
+    {
+        if (!SameSave() || slotIndex < 0)
+        {
+            return;
+        }
+        ToolCrestsData equips = PlayerData.instance.ToolEquips;
+        ToolCrestsData.Data data = equips.GetData(crestName);
+        data.Slots ??= [];
+        while (data.Slots.Count <= slotIndex)
+        {
+            data.Slots.Add(default);
+        }
+        ToolCrestsData.SlotData slot = data.Slots[slotIndex];
+        if (slot.IsUnlocked)
+        {
+            return;
+        }
+        slot.IsUnlocked = true;
+        data.Slots[slotIndex] = slot;
+        equips.SetData(crestName, data);
+        ToolItemManager.IncrementVersion();
+    }
+
+    private void HandleCrestAutoEquipped(string crestName, bool markTemp, bool removeTools)
+    {
+        if (!SameSave())
+        {
+            return;
+        }
+        // Defer forced crest switches while this player is in a memory or mid-cutscene.
+        if (DeferCrestSwitch)
+        {
+            _pendingAutoEquip = (crestName, markTemp, removeTools);
+            Coop.Log.LogInfo($"deferred crest switch to '{crestName}' until free from memory/cutscene");
+            return;
+        }
+        ApplyAutoEquip(crestName, markTemp, removeTools);
+    }
+
+    private void ApplyAutoEquip(string crestName, bool markTemp, bool removeTools)
+    {
+        if (!SameSave())
+        {
+            return;
+        }
+        PlayerData data = PlayerData.instance;
+        if (string.IsNullOrEmpty(crestName))
+        {
+            bool forced = data.IsCurrentCrestTemp || IsHiddenCrest(data.CurrentCrestID);
+            if (!forced)
+            {
+                return;
+            }
+            RunCrestChange(() => ToolItemManager.AutoEquip(null, false, false));
+            return;
+        }
+        if (ToolItemManager.GetCrestByName(crestName) is not { } crest)
+        {
+            return;
+        }
+        if (WearingOrUpgraded(data.CurrentCrestID, crest))
+        {
+            return;
+        }
+        RunCrestChange(() =>
+        {
+            if (!crest.IsUnlocked)
+            {
+                crest.Unlock();
+            }
+            ToolItemManager.AutoEquip(crest, markTemp, removeTools);
+        });
+    }
+
+    private void ApplyToolEquipUpdate(string oldToolName, string newToolName)
+    {
+        if (!SameSave() || ToolItemManager.GetToolByName(oldToolName) is not { } oldTool)
+        {
+            return;
+        }
+        RunCrestChange(() =>
+        {
+            if (string.IsNullOrEmpty(newToolName))
+            {
+                ToolItemManager.RemoveToolFromAllCrests(oldTool);
+            }
+            else if (ToolItemManager.GetToolByName(newToolName) is { } newTool)
+            {
+                ToolItemManager.ReplaceToolEquips(oldTool, newTool);
+            }
+        });
+    }
+
+    private void RunCrestChange(Action change)
+    {
+        _applyingCrest = true;
+        try
+        {
+            change();
+        }
+        finally
+        {
+            _applyingCrest = false;
+        }
+    }
+
+    private static bool IsHiddenCrest(string? crestId) =>
+        !string.IsNullOrEmpty(crestId) && ToolItemManager.GetCrestByName(crestId) is { IsHidden: true };
+
+    private static bool WearingOrUpgraded(string? currentId, ToolCrest target)
+    {
+        for (ToolCrest? c = target; c != null; c = c.upgradedVersion)
+        {
+            if (c.name == currentId)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     /// <summary>
@@ -187,6 +394,7 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
 
     public override void Update()
     {
+        TryFlushPendingAutoEquip();
         if (!Running || !Coop.InCoop || Time.unscaledTime < _next)
         {
             return;
@@ -266,6 +474,7 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
     {
         Running = false;
         _early.Clear();
+        _pendingAutoEquip = null;
     }
 
     /// <summary>
@@ -410,6 +619,11 @@ internal sealed class WorldSync(Coop coop) : Module(coop)
         {
             UnlockCrest("Hunter_v2");
             UnlockCrest("Hunter_v3");
+        }
+        if (name == nameof(PlayerData.Collectables))
+        {
+            GameRefs.Hero?.SetupDeliveryItems();
+            EventRegister.SendEvent(EventRegisterEvents.DeliveryHudRefresh);
         }
         RefreshInventory();
         ShowCurrency(name, field);

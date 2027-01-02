@@ -42,6 +42,11 @@ internal static class HeroPatches
     [HarmonyPostfix]
     [HarmonyPatch(nameof(HeroController.CocoonBroken), [typeof(bool), typeof(bool)])]
     private static void CocoonBroken() => Coop.Current?.Downed.OnCocoonBroken();
+
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(HeroController.SetHazardRespawn), [typeof(Vector3), typeof(bool)])]
+    private static void HazardRespawnMoved(HeroController __instance, Vector3 position) =>
+        Coop.Current?.Downed.OnHazardRespawnMoved(__instance, position);
 }
 
 /// <summary>Matches TakeDamage with or without the trailing playWoundAudio parameter.</summary>

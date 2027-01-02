@@ -15,15 +15,27 @@ internal static class ReplayPatches
     }
 }
 
-/// <summary>A crank platform's climb reached its end (not a save load): the partner's copy too.</summary>
-[HarmonyPatch(typeof(CrankPlat), nameof(CrankPlat.SetComplete))]
+/// <summary>A crank platform's climb completed or started returning for a hero below.</summary>
+[HarmonyPatch(typeof(CrankPlat))]
 internal static class CrankPatches
 {
-    private static void Postfix(CrankPlat __instance)
+    [HarmonyPostfix]
+    [HarmonyPatch(nameof(CrankPlat.SetComplete))]
+    private static void Completed(CrankPlat __instance)
     {
         if (__instance.hitRoutine != null && Coop.Current is { InCoop: true } coop)
         {
-            coop.Replays.OnLocalCrank(__instance);
+            coop.Replays.OnLocalCrank(__instance, returning: false);
+        }
+    }
+
+    [HarmonyPostfix]
+    [HarmonyPatch("SetCrankEnabled")]
+    private static void Returned(CrankPlat __instance, bool value)
+    {
+        if (value && __instance.returnOnHeroBelow && Coop.Current is { InCoop: true } coop)
+        {
+            coop.Replays.OnLocalCrank(__instance, returning: true);
         }
     }
 }

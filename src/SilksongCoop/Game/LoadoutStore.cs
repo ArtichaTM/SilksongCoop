@@ -34,12 +34,12 @@ internal static class LoadoutStore
     }
 
     /// <summary>
-    /// Puts the stored loadout into a save before it loads; false when there is none yet. A loadout using
-    /// anything the host's save has locked is deleted: the friend takes the host's, as on a first join.
+    /// Puts the stored loadout into a save before it loads; false when there is none yet. Keeps the host's
+    /// unlock flags intact and strips only unavailable tools or crests instead of discarding the whole file.
     /// </summary>
-    public static bool Restore(string file, PlayerData data, out string? mismatch)
+    public static bool Restore(string file, PlayerData data, out string? adjusted)
     {
-        mismatch = null;
+        adjusted = null;
         if (!File.Exists(file))
         {
             return false;
@@ -52,109 +52,126 @@ internal static class LoadoutStore
         ToolCrestsData equips = Read<ToolCrestsData>(nameof(PlayerData.ToolEquips)) ?? new();
         FloatingCrestSlotsData extra = Read<FloatingCrestSlotsData>(nameof(PlayerData.ExtraToolEquips))
             ?? new();
-        mismatch = Mismatch(data, [current, previous], equips, extra);
-        if (mismatch is not null)
+        List<string> notes = [];
+        RestoreCrestChoice(data, current, previous, notes);
+        EquipCrests(data, equips, notes);
+        EquipExtra(data, extra, notes);
+        if (notes.Count > 0)
         {
-            File.Delete(file);
-            return false;
-        }
-        data.CurrentCrestID = string.IsNullOrEmpty(current) ? data.CurrentCrestID : current;
-        data.PreviousCrestID = previous;
-        EquipCrests(data.ToolEquips, equips);
-        foreach (string slot in extra.GetValidNames())
-        {
-            ToolCrestsData.SlotData hosts = data.ExtraToolEquips.GetData(slot);
-            hosts.EquippedTool = extra.GetData(slot).EquippedTool;
-            data.ExtraToolEquips.SetData(slot, hosts);
+            adjusted = string.Join(", ", notes);
         }
         return true;
     }
 
-    /// <summary>What the stored loadout has unlocked that the host's save doesn't, or null.</summary>
-    private static string? Mismatch(
+    private static void RestoreCrestChoice(
         PlayerData host,
-        string?[] crests,
-        ToolCrestsData equips,
-        FloatingCrestSlotsData extra
-    )
+        string? storedCurrent,
+        string? storedPrevious,
+        List<string> notes)
     {
-        foreach (string? crest in crests)
+        bool hostForced = host.IsCurrentCrestTemp || IsHidden(host.CurrentCrestID);
+        if (hostForced)
         {
-            if (!string.IsNullOrEmpty(crest) && !host.ToolEquips.GetData(crest).IsUnlocked)
+            if (UsableCrest(host, storedCurrent))
             {
-                return $"crest {crest} is locked";
+                host.PreviousCrestID = PromoteUpgraded(host, storedCurrent!);
             }
+            return;
         }
-        foreach (string crest in equips.GetValidNames())
+        if (UsableCrest(host, storedCurrent) && !IsHidden(storedCurrent))
         {
-            ToolCrestsData.Data mine = equips.GetData(crest);
-            ToolCrestsData.Data hosts = host.ToolEquips.GetData(crest);
-            if (mine.IsUnlocked && !hosts.IsUnlocked)
-            {
-                return $"crest {crest} is locked";
-            }
-            List<ToolCrestsData.SlotData> slots = mine.Slots ?? [];
-            for (int index = 0; index < slots.Count; index++)
-            {
-                bool hostUnlocked = index < (hosts.Slots?.Count ?? 0) && hosts.Slots![index].IsUnlocked;
-                if (slots[index].IsUnlocked && !hostUnlocked)
-                {
-                    return $"slot {index} of crest {crest} is locked";
-                }
-                if (LockedTool(host, slots[index]) is { } tool)
-                {
-                    return $"tool {tool} is locked";
-                }
-            }
+            host.CurrentCrestID = PromoteUpgraded(host, storedCurrent!);
         }
-        foreach (string slot in extra.GetValidNames())
+        else if (!string.IsNullOrEmpty(storedCurrent))
         {
-            ToolCrestsData.SlotData mine = extra.GetData(slot);
-            if (mine.IsUnlocked && !host.ExtraToolEquips.GetData(slot).IsUnlocked)
-            {
-                return $"extra slot {slot} is locked";
-            }
-            if (LockedTool(host, mine) is { } tool)
-            {
-                return $"tool {tool} is locked";
-            }
+            notes.Add($"crest {storedCurrent} unavailable");
         }
-        return null;
+        if (UsableCrest(host, storedPrevious))
+        {
+            host.PreviousCrestID = PromoteUpgraded(host, storedPrevious!);
+        }
     }
 
-    private static string? LockedTool(PlayerData host, ToolCrestsData.SlotData slot)
+    private static bool UsableCrest(PlayerData host, string? crest) =>
+        !string.IsNullOrEmpty(crest) && host.ToolEquips.GetData(crest!).IsUnlocked;
+
+    private static bool IsHidden(string? crest) =>
+        !string.IsNullOrEmpty(crest) && ToolItemManager.GetCrestByName(crest!) is { IsHidden: true };
+
+    private static string PromoteUpgraded(PlayerData host, string crestId)
     {
-        string tool = slot.EquippedTool;
-        return string.IsNullOrEmpty(tool) || host.Tools.GetData(tool).IsUnlocked ? null : tool;
+        ToolCrest? crest = ToolItemManager.GetCrestByName(crestId);
+        while (crest?.upgradedVersion is { } next && host.ToolEquips.GetData(next.name).IsUnlocked)
+        {
+            crest = next;
+        }
+        return crest ? crest!.name : crestId;
     }
 
-    /// <summary>Only the equipped tools move over; unlock flags stay the host's, it may have more.</summary>
-    private static void EquipCrests(ToolCrestsData host, ToolCrestsData equips)
+    private static bool UsableTool(PlayerData host, string? tool)
+    {
+        if (string.IsNullOrEmpty(tool))
+        {
+            return false;
+        }
+        ToolItemsData.Data saved = host.Tools.GetData(tool!);
+        return saved.IsUnlocked && !saved.IsHidden;
+    }
+
+    /// <summary>Moves equipped tools into unlocked host slots while keeping the host's unlocks.</summary>
+    private static void EquipCrests(PlayerData host, ToolCrestsData equips, List<string> notes)
     {
         foreach (string crest in equips.GetValidNames())
         {
-            List<ToolCrestsData.SlotData>? slots = equips.GetData(crest).Slots;
-            if (slots is null)
+            if (!host.ToolEquips.GetData(crest).IsUnlocked)
             {
                 continue;
             }
-            ToolCrestsData.Data hosts = host.GetData(crest);
-            hosts.Slots ??= new List<ToolCrestsData.SlotData>(slots.Count);
-            for (int index = 0; index < slots.Count; index++)
+            List<ToolCrestsData.SlotData>? stored = equips.GetData(crest).Slots;
+            ToolCrestsData.Data hosts = host.ToolEquips.GetData(crest);
+            if (stored is null || hosts.Slots is null)
             {
-                string tool = slots[index].EquippedTool;
-                if (index < hosts.Slots.Count)
+                continue;
+            }
+            for (int i = 0; i < hosts.Slots.Count; i++)
+            {
+                ToolCrestsData.SlotData slot = hosts.Slots[i];
+                string wanted = i < stored.Count ? stored[i].EquippedTool : "";
+                if (!slot.IsUnlocked || string.IsNullOrEmpty(wanted))
                 {
-                    ToolCrestsData.SlotData slot = hosts.Slots[index];
-                    slot.EquippedTool = tool;
-                    hosts.Slots[index] = slot;
+                    slot.EquippedTool = "";
+                }
+                else if (UsableTool(host, wanted))
+                {
+                    slot.EquippedTool = wanted;
                 }
                 else
                 {
-                    hosts.Slots.Add(new ToolCrestsData.SlotData { EquippedTool = tool });
+                    slot.EquippedTool = "";
+                    notes.Add($"stripped locked tool {wanted}");
                 }
+                hosts.Slots[i] = slot;
             }
-            host.SetData(crest, hosts);
+            host.ToolEquips.SetData(crest, hosts);
+        }
+    }
+
+    private static void EquipExtra(PlayerData host, FloatingCrestSlotsData extra, List<string> notes)
+    {
+        foreach (string name in extra.GetValidNames())
+        {
+            ToolCrestsData.SlotData hosts = host.ExtraToolEquips.GetData(name);
+            string wanted = extra.GetData(name).EquippedTool;
+            if (string.IsNullOrEmpty(wanted) || UsableTool(host, wanted))
+            {
+                hosts.EquippedTool = wanted;
+            }
+            else
+            {
+                hosts.EquippedTool = "";
+                notes.Add($"stripped locked tool {wanted}");
+            }
+            host.ExtraToolEquips.SetData(name, hosts);
         }
     }
 

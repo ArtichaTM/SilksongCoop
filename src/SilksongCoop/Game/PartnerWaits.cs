@@ -23,6 +23,7 @@ internal sealed class PartnerWaits : Module
     private const float HintInterval = 2.5f;
     private const int FinishedChainDepth = 8;
     private const string GatesClose = "BG CLOSE";
+    private const string GatesQuickClose = "BG QUICK CLOSE";
 
     private readonly Dictionary<(Fsm Fsm, string State, string Event), Start> _starts = [];
     private Held? _held;
@@ -120,7 +121,8 @@ internal sealed class PartnerWaits : Module
     /// <summary>The local hero walked into a battle: true holds the start back.</summary>
     public bool HoldsBattle(BattleScene battle)
     {
-        bool fresh = !battle.started && !battle.completed && battle.currentWave == 0;
+        bool fresh = !battle.started && !battle.completed && battle.currentWave == 0
+            && battle.loopsUntilDeactivate <= 0;
         if (_replaying || !fresh || !MustWait())
         {
             return false;
@@ -128,6 +130,56 @@ internal sealed class PartnerWaits : Module
         Func<bool> pending = () => battle && !battle.started && !battle.completed;
         Hold(new Held(battle.name, pending, battle.StartBattle, battle.LockInBattle), false);
         return true;
+    }
+
+    /// <summary>A solid wall trigger (e.g. Splinter Queen thorns) waits when the partner is away.</summary>
+    public bool HoldsWall(ActivateChildrenOnContact trigger)
+    {
+        if (_replaying || !trigger.setActive || !MustWait() || GameRefs.Hero is not { } hero)
+        {
+            return false;
+        }
+        if (!HasInactiveSolidWall(trigger.transform))
+        {
+            return false;
+        }
+        string name = $"{trigger.name} [Wall]";
+        Func<bool> pending = () => trigger && HasInactiveSolidWall(trigger.transform);
+        Hold(new Held(name, pending, () => ActivateWall(trigger, hero), null), false);
+        return true;
+    }
+
+    private static bool HasInactiveSolidWall(Transform root)
+    {
+        foreach (Transform child in root)
+        {
+            bool solid = child.gameObject.layer == 8
+                && child.GetComponent<Collider2D>() is { isTrigger: false };
+            if (!child.gameObject.activeSelf && solid)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void ActivateWall(ActivateChildrenOnContact trigger, HeroController hero)
+    {
+        trigger.activated = true;
+        foreach (Transform child in trigger.transform)
+        {
+            child.gameObject.SetActive(trigger.setActive);
+        }
+        if (trigger.circleCollider != null)
+        {
+            trigger.circleCollider.enabled = false;
+        }
+        if (trigger.boxCollider != null)
+        {
+            trigger.boxCollider.enabled = false;
+        }
+        trigger.onContact?.Invoke();
+        Coop.Current?.Pulls.OnWallChildrenActivated(trigger, hero.transform.position);
     }
 
     /// <summary>Whether taking this event starts what the partner must not miss, and its gates.</summary>
@@ -257,17 +309,19 @@ internal sealed class PartnerWaits : Module
         return null;
     }
 
-    /// <summary>Only the gate part of the start: the same "BG CLOSE" send, or the battle's lock.</summary>
+    /// <summary>Only the gate part of the start: the same gate-close send, or the battle's lock.</summary>
     private static void CloseGates(FsmStateAction closer)
     {
         switch (closer)
         {
             case SendEventByName send when send.eventTarget?.target != FsmEventTarget.EventTarget.Self:
-                send.Fsm.Event(send.eventTarget, GatesClose);
+                send.Fsm.Event(send.eventTarget, send.sendEvent?.Value ?? GatesClose);
                 break;
-            case SendEventToRegister:
-            case SendEventToRegisterV2:
-                EventRegister.SendEvent(GatesClose);
+            case SendEventToRegister register:
+                EventRegister.SendEvent(register.eventName?.Value ?? GatesClose);
+                break;
+            case SendEventToRegisterV2 registerV2:
+                EventRegister.SendEvent(registerV2.EventName?.Value ?? GatesClose);
                 break;
             case CallMethodProper call when call.Fsm.GetOwnerDefaultTarget(call.gameObject) is { } go:
                 LockBattle(go);
@@ -293,14 +347,16 @@ internal sealed class PartnerWaits : Module
     {
         return action.Enabled && action switch
         {
-            SendEventByName send => send.sendEvent?.Value == GatesClose,
-            SendEventToRegister register => register.eventName?.Value == GatesClose,
-            SendEventToRegisterV2 registerV2 => registerV2.EventName?.Value == GatesClose,
+            SendEventByName send => IsGateCloseEvent(send.sendEvent?.Value),
+            SendEventToRegister register => IsGateCloseEvent(register.eventName?.Value),
+            SendEventToRegisterV2 registerV2 => IsGateCloseEvent(registerV2.EventName?.Value),
             CallMethodProper call => StartsBattle(call.behaviour.Value, call.methodName.Value),
             SendMessage send => StartsBattle(send),
             _ => false,
         };
     }
+
+    private static bool IsGateCloseEvent(string? name) => name is GatesClose or GatesQuickClose;
 
     private static bool StartsBattle(string behaviour, string method) =>
         IsBattleStart(method) && behaviour == nameof(BattleScene);

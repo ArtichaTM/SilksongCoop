@@ -5,19 +5,33 @@ namespace SilksongCoop.Game;
 
 /// <summary>
 /// The partner's Hornet (D23, D36): plain tk2d sprites that copy the partner's body, attached effects and
-/// thrown tools frame by frame, in the configured tint, with a name tag. No colliders, no game logic.
+/// thrown tools frame by frame, with a name tag. Recolors the cloak via Hornet's <c>_HueShift</c> shader
+/// derived from the configured tint so her mask and body keep their natural colours.
 /// </summary>
 internal sealed class Puppet
 {
     private const float TagHeight = 2.4f;
+    private const float GrayscaleSaturation = 0.05f;
+    private const float MutedSaturation = 0.25f;
+    private const float WhiteValue = 0.95f;
+    private static readonly int HueProp = Shader.PropertyToID("_HueShift");
+    private static readonly int DesatProp = Shader.PropertyToID("_Desaturation");
+    private static readonly int BlackThreadProp = Shader.PropertyToID("_BlackThreadAmount");
+
     private readonly GameObject _root;
     private readonly tk2dSprite _body;
+    private readonly MeshRenderer _bodyRenderer;
     private readonly Transform _tag;
     private readonly Dictionary<int, tk2dSprite> _effects = [];
     private readonly Dictionary<int, tk2dSprite> _tools = [];
     private readonly Dictionary<int, SpriteRenderer> _flatTools = [];
+    private readonly Dictionary<Material, Material> _cloakMaterials = [];
     private readonly HashSet<int> _seen = [];
     private Color _tint;
+    private Color _cloakTint;
+    private Material? _cloakSource;
+    private Material? _cloakApplied;
+    private Shader? _dyeShader;
     private bool _effectsShown;
     private float _z;
     private int _sortingLayer;
@@ -29,6 +43,7 @@ internal sealed class Puppet
         _root = new GameObject("SilksongCoop Partner");
         Object.DontDestroyOnLoad(_root);
         _body = NewSprite("Body", _root.transform);
+        _bodyRenderer = _body.GetComponent<MeshRenderer>();
         _tag = NewTag(name);
         _root.SetActive(false);
     }
@@ -40,7 +55,6 @@ internal sealed class Puppet
     public void SetTint(Color tint)
     {
         _tint = tint;
-        _body.color = tint;
         foreach (tk2dSprite sprite in _effects.Values)
         {
             sprite.color = tint;
@@ -58,7 +72,11 @@ internal sealed class Puppet
         _z = GameRefs.Hero is { } hero ? hero.transform.position.z + 0.001f : 0f;
         _root.transform.position = new Vector3(body.Position.x, body.Position.y, _z);
         // A pose from a collection not loaded here keeps the last known pose rather than vanishing.
-        bool drawn = body.ApplyTo(_body, _z, _tint) || _body.Collection;
+        bool drawn = body.ApplyTo(_body, _z, Color.white) || _body.Collection;
+        if (!PaintCloak(_bodyRenderer))
+        {
+            _body.color = (Color)body.Color * _tint;
+        }
         _body.gameObject.SetActive(bodyShown && drawn);
         _tag.position = new Vector3(body.Position.x, body.Position.y + TagHeight, _z);
     }
@@ -66,7 +84,7 @@ internal sealed class Puppet
     /// <summary>The effects and tools of the frame whose body was drawn last.</summary>
     public void ShowExtras(List<SpriteFrame> effects, List<SpriteFrame> tools)
     {
-        // The tint marks the body and tk2d attacks; plain sprites (glows, lights, tools) keep their colours.
+        // The tint marks tk2d attacks; plain sprites (glows, lights, tools) keep their colours.
         int order = _sortingOrder + 1;
         Sync(_effects, effects.FindAll(frame => !frame.IsFlat), _effectsShown, _tint, order);
         Sync(_tools, tools.FindAll(frame => !frame.IsFlat), true, Color.white, order, report: true);
@@ -78,7 +96,118 @@ internal sealed class Puppet
         SyncFlat(flat);
     }
 
-    public void Destroy() => Object.Destroy(_root);
+    public void Destroy()
+    {
+        ClearCloakMaterials();
+        Object.Destroy(_root);
+    }
+
+    /// <summary>Applies Hornet's cloak-only hue/desaturation shader from <see cref="_tint"/>.</summary>
+    private bool PaintCloak(MeshRenderer renderer)
+    {
+        Material? current = renderer.sharedMaterial;
+        if (!current)
+        {
+            return false;
+        }
+        if (current == _cloakApplied)
+        {
+            if (_cloakTint == _tint)
+            {
+                return true;
+            }
+            if (_cloakSource)
+            {
+                current = _cloakSource;
+            }
+        }
+        Shader? dye = DyeShader();
+        if (!current!.HasProperty(HueProp) && !dye)
+        {
+            return false;
+        }
+        Color.RGBToHSV(_tint, out float hue, out float sat, out float val);
+        if (sat < GrayscaleSaturation && val >= WhiteValue)
+        {
+            _cloakSource = current;
+            _cloakApplied = current;
+            _cloakTint = _tint;
+            renderer.sharedMaterial = current;
+            return true;
+        }
+        if (!_cloakMaterials.TryGetValue(current, out Material? own) || !own)
+        {
+            own = new Material(current);
+            _cloakMaterials[current] = own;
+        }
+        else
+        {
+            own.shader = current.shader;
+            own.CopyPropertiesFromMaterial(current);
+        }
+        if (!own.HasProperty(HueProp) && dye)
+        {
+            own.shader = dye;
+        }
+        if (sat < GrayscaleSaturation)
+        {
+            own.DisableKeyword("CAN_HUESHIFT");
+            own.EnableKeyword("CAN_DESATURATE");
+            own.SetFloat(DesatProp, 1f);
+        }
+        else
+        {
+            own.EnableKeyword("CAN_HUESHIFT");
+            own.SetFloat(HueProp, hue);
+            if (sat < MutedSaturation)
+            {
+                own.EnableKeyword("CAN_DESATURATE");
+                own.SetFloat(DesatProp, 1f - (sat / MutedSaturation));
+            }
+            else
+            {
+                own.DisableKeyword("CAN_DESATURATE");
+            }
+        }
+        if (own.IsKeywordEnabled("BLACKTHREAD")
+            && own.HasProperty(BlackThreadProp)
+            && own.GetFloat(BlackThreadProp) < 0.8f)
+        {
+            own.DisableKeyword("BLACKTHREAD");
+        }
+        _cloakSource = current;
+        _cloakApplied = own;
+        _cloakTint = _tint;
+        renderer.sharedMaterial = own;
+        return true;
+    }
+
+    private Shader? DyeShader()
+    {
+        if (!_dyeShader && GameRefs.Hero is { } hero && hero.TryGetComponent(out MeshRenderer renderer))
+        {
+            Material? material = renderer.sharedMaterial;
+            if (material && material.HasProperty(HueProp))
+            {
+                _dyeShader = material.shader;
+            }
+        }
+        return _dyeShader;
+    }
+
+    private void ClearCloakMaterials()
+    {
+        foreach (Material material in _cloakMaterials.Values)
+        {
+            if (material)
+            {
+                Object.Destroy(material);
+            }
+        }
+        _cloakMaterials.Clear();
+        _cloakSource = null;
+        _cloakApplied = null;
+    }
 
     private void Sync(
         Dictionary<int, tk2dSprite> shown,

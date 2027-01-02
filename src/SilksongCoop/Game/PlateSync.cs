@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using SilksongCoop.Net;
 using UnityEngine;
 
@@ -15,6 +17,11 @@ namespace SilksongCoop.Game;
 internal sealed class PlateSync : Module
 {
     private const float ReindexCooldown = 1f;
+    private const float GlideAcceleration = 60f;
+    private const float GlideMaxSpeed = 25f;
+
+    private static readonly ConditionalWeakTable<LiftControl, StrongBox<(float Y, int Frame)>> CallOrigins =
+        new();
 
     private readonly Dictionary<int, PressurePlateBase> _plates = [];
     private readonly Dictionary<int, LiftControl> _lifts = [];
@@ -174,6 +181,7 @@ internal sealed class PlateSync : Module
             {
                 if (fromCall && lift.stops![stop].CallTeleportPoint.IsEnabled)
                 {
+                    RecordLiftOrigin(lift);
                     lift.transform.SetPositionY(lift.stops[stop].CallTeleportPoint.Value);
                 }
                 lift.MoveToStop(stop, isControllingCamera: false);
@@ -182,6 +190,41 @@ internal sealed class PlateSync : Module
         finally
         {
             _applyingLift = false;
+        }
+    }
+
+    /// <summary>Captures a lift's Y before a call plate snaps it to CallTeleportPoint.</summary>
+    public static void RecordLiftOrigin(LiftControl lift) =>
+        CallOrigins.GetOrCreateValue(lift).Value = (lift.transform.position.y, Time.frameCount);
+
+    /// <summary>Replaces a call-plate snap with a fast smooth glide so riders stay on the lift.</summary>
+    public static IEnumerator SmoothCallGlide(LiftControl lift, IEnumerator then)
+    {
+        if (!CallOrigins.TryGetValue(lift, out StrongBox<(float Y, int Frame)>? origin)
+            || origin.Value.Frame != Time.frameCount)
+        {
+            return then;
+        }
+        float fromY = origin.Value.Y;
+        float toY = lift.transform.position.y;
+        return Mathf.Abs(toY - fromY) > 0.1f ? GlideThenMove(lift, fromY, toY, then) : then;
+    }
+
+    private static IEnumerator GlideThenMove(LiftControl lift, float fromY, float toY, IEnumerator then)
+    {
+        Transform body = lift.transform;
+        body.SetPositionY(fromY);
+        float speed = 0f;
+        while (lift && !Mathf.Approximately(body.position.y, toY))
+        {
+            speed = Mathf.Min(speed + GlideAcceleration * Time.deltaTime, GlideMaxSpeed);
+            body.SetPositionY(Mathf.MoveTowards(body.position.y, toY, speed * Time.deltaTime));
+            lift.PositionUpdated();
+            yield return null;
+        }
+        while (then.MoveNext())
+        {
+            yield return then.Current;
         }
     }
 

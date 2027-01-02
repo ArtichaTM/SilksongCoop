@@ -171,13 +171,12 @@ internal sealed class JoinFlow(Coop coop) : Module(coop)
             packed.Write(chunk, 0, chunk.Length);
         }
         SaveGameData data = SaveDataUtility.DeserializeSaveData<SaveGameData>(Decompress(packed.ToArray()));
-        string? mismatch = null;
+        string? adjusted = null;
         bool restored = _loadoutFile is not null
-            && LoadoutStore.Restore(_loadoutFile, data.playerData, out mismatch);
-        if (mismatch is not null)
+            && LoadoutStore.Restore(_loadoutFile, data.playerData, out adjusted);
+        if (adjusted is not null)
         {
-            Coop.Log.LogWarning($"stored loadout reset, {mismatch} in the host's save");
-            Coop.Hints.Show("Your loadout was reset: it doesn't match the host's save", 8f);
+            Coop.Log.LogInfo($"adjusted stored loadout to match host save: {adjusted}");
         }
         Coop.Log.LogInfo(restored ? "restored own loadout" : "using the host's loadout");
         _loading = true;

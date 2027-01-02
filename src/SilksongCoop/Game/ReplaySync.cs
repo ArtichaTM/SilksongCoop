@@ -18,6 +18,7 @@ internal sealed class ReplaySync : Module
 {
     private readonly HashSet<(int Id, string Fsm, string State)> _entered = [];
     private readonly HashSet<CrankPlat> _forced = [];
+    private readonly HashSet<CrankPlat> _forcedReturn = [];
     private bool _applying;
 
     public ReplaySync(Coop coop)
@@ -65,16 +66,17 @@ internal sealed class ReplaySync : Module
         Session?.Send(MessageType.PlatformCut, w => w.Int(room).Int(id));
     }
 
-    /// <summary>A crank platform reached its end here, by a hit or the partner's completion.</summary>
-    public void OnLocalCrank(CrankPlat plat)
+    /// <summary>A crank platform reached its end or began returning for a player below.</summary>
+    public void OnLocalCrank(CrankPlat plat, bool returning = false)
     {
-        if (_forced.Remove(plat) || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(plat.gameObject.scene))
+        HashSet<CrankPlat> guard = returning ? _forcedReturn : _forced;
+        if (guard.Remove(plat) || !Coop.Rooms.PartnerHere || !Coop.Rooms.Holds(plat.gameObject.scene))
         {
             return;
         }
         int room = Coop.Rooms.CurrentHash;
         int id = EnemySync.IdOf(plat.gameObject);
-        Session?.Send(MessageType.CrankCompleted, w => w.Int(room).Int(id));
+        Session?.Send(MessageType.CrankCompleted, w => w.Int(room).Int(id).Bool(returning));
     }
 
     public bool BlocksLocalTicker(TimedTicker ticker)
@@ -134,6 +136,7 @@ internal sealed class ReplaySync : Module
     {
         _entered.Clear();
         _forced.Clear();
+        _forcedReturn.Clear();
     }
 
     private void OnPartnerCut(PacketReader reader)
@@ -161,9 +164,31 @@ internal sealed class ReplaySync : Module
     {
         int room = reader.Int();
         int id = reader.Int();
+        bool returning = reader.Bool();
         CrankPlat? plat = Object.FindObjectsByType<CrankPlat>(FindObjectsSortMode.None)
-            .FirstOrDefault(found => !found.isComplete && EnemySync.IdOf(found.gameObject) == id);
+            .FirstOrDefault(found => EnemySync.IdOf(found.gameObject) == id);
         if (room != Coop.Rooms.CurrentHash || plat is null)
+        {
+            return;
+        }
+        if (returning)
+        {
+            if (!plat.isComplete || !plat.returnOnHeroBelow)
+            {
+                return;
+            }
+            if (plat.hitRoutine != null)
+            {
+                plat.StopCoroutine(plat.hitRoutine);
+            }
+            plat.posT = Mathf.Min(plat.posT, 0.99f);
+            plat.isComplete = false;
+            _forcedReturn.Add(plat);
+            plat.SetCrankEnabled(true);
+            plat.hitRoutine = plat.StartCoroutine(plat.HitRoutine());
+            return;
+        }
+        if (plat.isComplete)
         {
             return;
         }
