@@ -126,7 +126,7 @@ internal static class EnemyPatches
 
     /// <summary>Seth Offer (9.24): only the room owner answers DialogueYesNo; mirror follows state.</summary>
     [HarmonyPrefix]
-    [HarmonyPatch(typeof(DialogueYesNo), nameof(DialogueYesNo.OnEnter))]
+    [HarmonyPatch(typeof(DialogueYesNo), nameof(DialogueYesNo.DoOpen))]
     private static bool MirrorYesNo(DialogueYesNo __instance)
     {
         if (EnemySync.Applying)

@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Linq;
+using System.Reflection;
 using GlobalEnums;
+using HarmonyLib;
 using SilksongCoop.Net;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -23,6 +25,11 @@ internal sealed class DownedState : Module
     private const int SelfReviveHealth = 1;
     private const string RoarFsmName = "Roar and Wound States";
 
+    private static readonly MethodInfo? DieMethod = AccessTools.Method(
+        typeof(HeroController),
+        nameof(HeroController.Die)
+    );
+
     private GameObject? _ownCocoon;
     private bool _rolling;
     private GameObject? _partnerCocoon;
@@ -31,8 +38,7 @@ internal sealed class DownedState : Module
     private Transform? _under;
     private Vector3 _underAt;
     private Vector2 _lastSpot;
-    private bool _nonLethal;
-    private bool _frost;
+    private object[]? _dieArgs;
     private bool _downThroughPull;
     private bool _watchPartner;
     private bool _breakingForPartner;
@@ -116,7 +122,7 @@ internal sealed class DownedState : Module
     }
 
     /// <summary>H1: replaces the death routine; false lets the real <c>Die</c> run.</summary>
-    public bool TryGoDown(HeroController hero, bool nonLethal, bool frost, out IEnumerator? routine)
+    public bool TryGoDown(HeroController hero, object[] dieArgs, out IEnumerator? routine)
     {
         routine = null;
         if (!Coop.InCoop || AllowRealDie)
@@ -138,8 +144,7 @@ internal sealed class DownedState : Module
             RespawningTogether = true;
             return false;
         }
-        _nonLethal = nonLethal;
-        _frost = frost;
+        _dieArgs = (object[])dieArgs.Clone();
         GoDown(hero, hero.transform.position);
         routine = Nothing();
         return true;
@@ -499,7 +504,10 @@ internal sealed class DownedState : Module
         AllowRealDie = true;
         try
         {
-            hero.StartCoroutine(hero.Die(_nonLethal, _frost));
+            if (DieMethod?.Invoke(hero, _dieArgs) is IEnumerator die)
+            {
+                hero.StartCoroutine(die);
+            }
         }
         finally
         {

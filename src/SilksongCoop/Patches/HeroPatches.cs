@@ -16,13 +16,12 @@ internal static class HeroPatches
     [HarmonyPatch(nameof(HeroController.Die))]
     private static bool Die(
         HeroController __instance,
-        bool nonLethal,
-        bool frostDeath,
+        object[] __args,
         ref IEnumerator? __result
     )
     {
         Game.DownedState? downed = Coop.Current?.Downed;
-        if (downed?.TryGoDown(__instance, nonLethal, frostDeath, out IEnumerator? routine) != true)
+        if (downed?.TryGoDown(__instance, __args, out IEnumerator? routine) != true)
         {
             return true;
         }
